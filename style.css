@@ -1224,6 +1224,36 @@ button.entry-icon-btn:hover{border-color:var(--accent);color:var(--accent);}
   margin:0 0 var(--space-1);
 }
 .entry-detail dd{margin:0;color:var(--text-secondary);}
+/* Deux paragraphes d'une même rubrique : un peu d'air entre eux. */
+.entry-detail dd + dd{margin-top:var(--space-6);}
+/* Sous-titre à l'intérieur d'une rubrique (ex. « Aujourd'hui, Auditor, c'est... »). */
+.entry-detail dt.entry-subhead{margin-top:var(--space-10);}
+/* Bouton « Versions précédentes » : un <details> natif habillé comme les
+   boutons « + » (même bordure, même rayon, même survol, même icône qui pivote). */
+.entry-versions-prev{margin-top:var(--space-4);}
+.entry-more{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-2);
+  min-height:var(--min-hit);
+  padding:0 var(--space-4);
+  box-sizing:border-box;
+  background:transparent;
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-md);
+  color:var(--text-body);
+  cursor:pointer;
+  list-style:none;
+}
+.entry-more::-webkit-details-marker{display:none;}
+.entry-more:hover{border-color:var(--accent);color:var(--accent);}
+.entry-more-icon{transition:transform .2s ease;}
+.entry-versions-prev[open] .entry-more-icon{transform:rotate(45deg);}
+.entry-versions-prev ul{margin:var(--space-4) 0 0;}
+.entry-versions-prev li + li{margin-top:var(--space-4);}
+@media (prefers-reduced-motion:reduce){
+  .entry-more-icon{transition:none;}
+}
 .entry-freeform{
   margin:var(--space-4) 0 0;
   padding-top:var(--space-4);

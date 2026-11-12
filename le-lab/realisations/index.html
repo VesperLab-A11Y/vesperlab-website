@@ -159,11 +159,105 @@
 <section class="hero">
   <h1>Projets</h1>
   <p class="lead-body">Mes diagnostics fictifs et mes projets personnels,
-    ouverts au public. Plusieurs catégories, un seul principe : le principal
-    se lit sans rien ouvrir, les détails sont pour les curieux.</p>
+    ouverts au public. Plusieurs catégories, un seul terrain de jeu. Le principal est visible,
+     les détails sont pour les curieux.</p>
 </section>
 
 <ul class="entry-list">
+  <li class="entry-card">
+    <div class="entry-badges">
+      <span class="entry-badge entry-badge--category">Projet pro</span>
+      <span class="entry-badge">En constante évolution</span>
+    </div>
+    <div class="entry-main">
+      <div class="entry-text">
+        <h2>Vesper Auditor</h2>
+        <p class="entry-tagline">Mon propre logiciel d'audit, adapté à mes besoins, mes services, et ma manière de fonctionner. Relié à la (<a href="https://github.com/VesperLab-A11Y/Vesper-Compass/blob/main/assets/wcag22-public.json">database Vesper</a>),
+          il dispose d'un éditeur de texte HTML pour l'écriture de mes rapports, d'un lecteur de scans des (<a href="https://toolkit.vesperlab.dev/">bookmarklets Vesper</a>), et des indicateurs de progression adaptés à chaque prestation.  
+        </p>
+        <ul class="entry-stats">
+          <li>67<span>commits</span></li>
+          <li>18<span>modifications majeures</span></li>
+          <li>4854<span>lignes de test</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="entry-controls">
+      <span class="entry-icon-btn entry-link-icon entry-link-icon--none" aria-hidden="true">
+        <svg class="entry-icon-btn-svg" viewBox="0 0 512 512" focusable="false"><path fill="currentColor" transform="translate(85.333333, 64.000000)" d="M128,63.999444 L128,106.666444 L42.6666667,106.666667 L42.6666667,320 L256,320 L256,234.666444 L298.666,234.666444 L298.666667,362.666667 L4.26325641e-14,362.666667 L4.26325641e-14,64 L128,63.999444 Z M362.666667,1.42108547e-14 L362.666667,170.666667 L320,170.666667 L320,72.835 L143.084945,249.751611 L112.915055,219.581722 L289.83,42.666 L192,42.6666667 L192,1.42108547e-14 L362.666667,1.42108547e-14 Z"/></svg>
+      </span>
+      <button type="button" class="entry-icon-btn entry-toggle" aria-expanded="false" aria-controls="panel-auditor" aria-label="Plus de détails sur Vesper Auditor" data-label-open="Plus de détails sur Vesper Auditor" data-label-close="Masquer les détails sur Vesper Auditor">
+        <svg class="entry-icon-btn-svg entry-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    <div class="entry-panel-wrap">
+      <div class="entry-panel-inner">
+        <div class="entry-panel" id="panel-auditor" hidden>
+          <dl class="entry-detail">
+            <div>
+              <dt>L'épicentre de ma pratique</dt>
+              <dd>Le mot d'ordre : praticité. Avec Auditor, tout est relié, lisible et utilisable au clavier. Un scan depuis un bookmarklet devient
+                une liste de constats, les champs se remplissent en important depuis une base de données écrite par mes soins, des cases cochées font 
+                apparaître des fonctions spécifiques, et chaque détail est adapté à mes besoins et à ma pratique. Même les raccourcis sont programmés en
+                fonction de la taille de mes ongles.
+              </dd>
+            </div>
+            <div>
+              <dt>Une démonstration plurale</dt>
+              <dd>Auditor est né d'un cahier des charges qui, avec l'existant, ne cochait pas toutes les cases sans me rajouter de multiples étapes supplémentaires.
+                Il me fallait combiner une exportation accessible et robuste (avec tous les questionnements de format que ça implique), avec un endroit pour taper mon rapport,
+                 présenter les résultats de manière ludique et complète, le tout sans faire d'innombrables allers-retours entre les fenêtres ou ajouter des dizaines de pages 
+                 d'annexes illisibles (elles-mêmes à mettre en page). Enfin, j'ai dû prendre en compte mes propres préférences (beaucoup de travail au clavier, nécessité
+                 d'avoir des éléments visuels, un mode sombre pour les longues sessions d'écran), avec mes considérations d'accessibilité (utilisation de VoiceOver, du clavier,
+                 du contrôle vocal...) et des recherches techniques (comment on fait un logiciel, en fait ?). En m'utilisant comme persona et en ajoutant, dès le début,
+                  des considérations d'accessibilité, j'ai pu mettre à profit mes connaissances en UX/UI design et comprendre en direct comment intégrer l'accessibilité 
+                  dans les différentes phases d'un projet. 
+              </dd>
+              <dd>Si Auditor répond exactement à mes besoins, en tant que sa cible unique, c'est peut-être la limitation qu'on peut lui accorder. Contrairement à mes autres 
+                outils, il n'est pas open-source et donc, je ne le construis pas en gardant en tête un public potentiel. Dans son design, l'interface est adaptée à une 
+                personne unique (moi), ses raccourcis ou sa construction pourraient ne pas sembler logique dans un userflow, et il est possible qu'il soit, dans les faits, 
+                totalement inadapté à la pratique de l'auditing en accessibilité web pour n'importe quel(le) autre consultant(e). C'est aussi dans ce constat que je trouve une 
+                certaine satisfaction ! La réalité est que, lorsque j'ai commencé à construire Auditor dans mon esprit, je n'avais aucune idée de comment auditer un site web, de 
+                comment les autres travaillaient, des rapports qu'ils et elles proposaient. Je ne savais pas vraiment ce dont j'avais besoin, je savais surtout ce que je voulais éviter.
+              </dd>
+            </div>
+            <div>
+              <dt>Des évolutions constantes</dt>
+              <dd>Au premier commit, Auditor, c'est 2000 lignes de code. Le problème que j'essayais de solutionner était qu'il me fallait créer un template 
+                 pour présenter mes résultats de manière accessible, mais que pour ce faire, j'allais multiplier les formats, les traitements de texte, les sources... Et adapter ainsi les templates
+                  de tous les résultats, pour tous mes outils. L'idée était donc d'automatiser le processus du remplissage dudit template, via beaucoup de champs texte, et une exportation au même format que les annexes, pour
+                   enfin tout rassembler dans le même document. Quand j'ai pris la décision de changer mon format d'export, de nouvelles portes se sont ouvertes à moi. En effet, le HTML me permettait enfin de jouer 
+                   avec le design du rapport final, et il était bien plus facile pour moi d'automatiser le remplissage en accordant le format des sources. J'y ai ainsi ajouté, au fil de mes entrainements et 
+                   de mes observations, de multiples choses pour me faciliter la vie : la possibilité de coller directement les résultats de mes bookmarklets pour créer des constats, l'import de screenshots directement depuis ma machine (et d'y ajouter un texte 
+                   alternatif pour l'export), un tableau de bord qui m'indique quand j'ai oublié de remplir des champs, des notes privées, des raccourcis clavier... 
+              </dd>
+              <dt class="entry-subhead">Aujourd'hui, Auditor, c'est...</dt>
+              
+              <dd class="entry-versions">
+                <p><strong>En ce moment · refonte de l'interface.</strong> Je réorganise Auditor autour de quatre onglets (au lieu de six), avec un tableau de bord visuel qui se réduit au défilement, une barre de menus avec des raccourcis et un journal, et des volets latéraux. J'introduis aussi dans mon design la notion de responsiveness (soit s'adapter à plusieurs tailles d'écran), car je remarque que j'utilise mon logiciel autant en mi-écran qu'en plein écran. Je dois éviter les longs scrolls horizontaux et verticaux, dans ce cas.</p>
+                <p><strong>Pourquoi ?</strong> Aujourd'hui, Auditor produit des rapports très complets. Mais pour remplir toutes ces cases, les scrolls sont longs, et je fais des aller-retours entre les onglets. Ne pas avoir tout "sous les yeux", c'est l'assurance pour moi d'oublier quelque chose, ce qui me provoque un signalement de l'oubli (parce que je me connais), et la nécessité de chercher d'où viennent les oublis. Or, en réorganisant le contenu, je peux prévenir les oublis. Tout simplement.</p>
+                <p><strong>Version actuelle · V6 · début novembre.</strong> L'éditeur de rapport passe du markdown au HTML, idée née de mon article <a href="/blog/reinventer-exportation/">Réinventer l'exportation</a>. Avec donc : des sections verrouillées et de blocs de texte types nées de mes erreurs passées, la possibilité de générer une synthèse, un rapport des faux positifs pour ajouter en pédagogie, une architecture accessible et modifiable, et une nouvelle liberté pour utiliser les tags pour une exportation en PDF.</p>
+                <details class="entry-versions-prev">
+                  <summary class="entry-more">
+                    <svg class="entry-icon-btn-svg entry-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                    Versions précédentes
+                  </summary>
+                  <ul>
+                    <li><strong>V5 · début novembre.</strong> Auditor devient une application de bureau : un dossier par audit, des sauvegardes qui restent compatibles d'une mise à jour à l'autre, la fin des problèmes de navigation privée et une importation des screenshots facilitée.</li>
+                    <li><strong>V4 · octobre.</strong> Nouveau système de sauvegarde sur disque avec historique de versions après un regrettable incident de rafraîchissement de page impromptu, plan de correction, possibilité d'importer des rapports précédents (notamment après un changement de version...).</li>
+                    <li><strong>V3 · fin septembre.</strong> L'ajout de tests page par page pour éviter d'en oublier, des fiches pour les critères A et AA, une navigation et des raccourcis pensés pour mon clavier AZERTY français, mon Macbook bidouillé et la taille de mes ongles.</li>
+                    <li><strong>V2 · septembre.</strong> Un export HTML robuste, puis amélioré (thème clair ou sombre, version pédagogique ou pratique, des raccourcis), des annexes qui se remplissent à l'import d'un scan.</li>
+                    <li><strong>V1 · août et septembre.</strong> Les bases : le concept, les champs, la base WCAG embarquée, des constats d'abord ludiques puis bilingues, la conformité critère par critère (avec un pense-bête intégré), la déclaration d'accessibilité.</li>
+                  </ul>
+                </details>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </li>
+
   <li class="entry-card">
     <div class="entry-badges">
       <span class="entry-badge entry-badge--category">Diagnostic</span>
