@@ -1685,6 +1685,22 @@ main#main .post-toc h2{margin-bottom:var(--space-3);}
    mockups d'outils/projets, photos À propos, images d'article de blog (voir
    le commentaire en tête du script pour ce qui est exclu et pourquoi). */
 .lightbox-trigger{cursor:zoom-in;}
+/* Focus visible sur l'image qui ouvre l'agrandissement (WCAG 2.4.7).
+   Le contour par défaut de l'image était coupé : .entry-mockup a
+   overflow:hidden et l'image remplit sa boîte ; .apropos-figure img porte
+   un masque en fondu qui efface aussi son contour. On dessine donc le
+   contour sur le conteneur (jamais rogné par son propre overflow), à
+   l'extérieur de l'image, et on retire celui de l'image pour éviter un
+   doublon. */
+.entry-mockup:has(.lightbox-trigger:focus-visible),
+.apropos-figure:has(.lightbox-trigger:focus-visible){
+  outline:2px solid #BDCFA9;
+  outline-color:var(--focus-ring);
+  outline-offset:4px;
+  border-radius:var(--radius-md);
+}
+.entry-mockup .lightbox-trigger:focus-visible,
+.apropos-figure .lightbox-trigger:focus-visible{outline:none;}
 /* <dialog> natif : centré par le navigateur (position par défaut de
    l'algorithme "top layer"), ::backdrop pour l'assombrissement — pas de
    JS pour ça. */
