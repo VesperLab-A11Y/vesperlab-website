@@ -158,9 +158,8 @@
 
 <section class="hero">
   <h1>Projets</h1>
-  <p class="lead-body">Mes diagnostics fictifs et mes projets personnels,
-    ouverts au public. Plusieurs catégories, un seul terrain de jeu. Le principal est visible,
-     les détails sont pour les curieux.</p>
+  <p class="lead-body">Mon logiciel d'audit, mes diagnostics fictifs et mes projets personnels :
+    ce que je construis, et ce que j'apprends en chemin. Plusieurs catégories, un seul terrain de jeu.</p>
 </section>
 
 <ul class="entry-list">
@@ -176,11 +175,12 @@
           il dispose d'un éditeur de texte HTML pour l'écriture de mes rapports, d'un lecteur de scans des (<a href="https://toolkit.vesperlab.dev/">bookmarklets Vesper</a>), et des indicateurs de progression adaptés à chaque prestation.  
         </p>
         <ul class="entry-stats">
-          <li>67<span>commits</span></li>
-          <li>18<span>modifications majeures</span></li>
-          <li>4854<span>lignes de test</span></li>
+          <li>122<span>commits</span></li>
+          <li>7<span>versions</span></li>
+          <li>12062<span>lignes de test</span></li>
         </ul>
       </div>
+      <div class="entry-mockup"><img src="/assets/img/lelab/mockup-auditor.png" alt="Vesper Auditor, onglet Rapport : l'éditeur du rapport, sa barre d'outils à droite et le menu « Aller à » ouvert."></div>
     </div>
     <div class="entry-controls">
       <span class="entry-icon-btn entry-link-icon entry-link-icon--none" aria-hidden="true">
@@ -234,20 +234,22 @@
               <dt class="entry-subhead">Aujourd'hui, Auditor, c'est...</dt>
               
               <dd class="entry-versions">
-                <p><strong>En ce moment · refonte de l'interface.</strong> Je réorganise Auditor autour de quatre onglets (au lieu de six), avec un tableau de bord visuel qui se réduit au défilement, une barre de menus avec des raccourcis et un journal, et des volets latéraux. J'introduis aussi dans mon design la notion de responsiveness (soit s'adapter à plusieurs tailles d'écran), car je remarque que j'utilise mon logiciel autant en mi-écran qu'en plein écran. Je dois éviter les longs scrolls horizontaux et verticaux, dans ce cas.</p>
-                <p><strong>Pourquoi ?</strong> Aujourd'hui, Auditor produit des rapports très complets. Mais pour remplir toutes ces cases, les scrolls sont longs, et je fais des aller-retours entre les onglets. Ne pas avoir tout "sous les yeux", c'est l'assurance pour moi d'oublier quelque chose, ce qui me provoque un signalement de l'oubli (parce que je me connais), et la nécessité de chercher d'où viennent les oublis. Or, en réorganisant le contenu, je peux prévenir les oublis. Tout simplement.</p>
-                <p><strong>Version actuelle · V6 · début novembre.</strong> L'éditeur de rapport passe du markdown au HTML, idée née de mon article <a href="/blog/reinventer-exportation/">Réinventer l'exportation</a>. Avec donc : des sections verrouillées et de blocs de texte types nées de mes erreurs passées, la possibilité de générer une synthèse, un rapport des faux positifs pour ajouter en pédagogie, une architecture accessible et modifiable, et une nouvelle liberté pour utiliser les tags pour une exportation en PDF.</p>
+                <p><strong>En ce moment · exportation et robustesse.</strong> Écrire directement en langage HTML permet ainsi, avec les bonnes commandes, de baliser efficacement le contenu que je produis. Maintenant, je dois faire en sorte de l'exporter dans un HTML parfaitement balisé qui viserait à lui seul le niveau WCAG AA. Dans la continuité, la sémantique utilisée me serait très utile pour baliser le rapport au format PDF associé (qui n'existe pas encore).</p>
+                <p><strong>Pourquoi ?</strong> L'un des principaux moteurs de mon travail sur Auditor est de pouvoir exporter les résultats de manière lisible, pratique, accessible, et avec un design de marque reconnaissable. À l'instant T, l'export HTML remplit sa mission, mais ce n'est pas suffisant quand le PDF reste toujours le format principalement utilisé, en particulier dans le milieu professionnel. Il est possible d'obtenir le rapport en PDF en passant par l'impression de la page, ce qui donne un PDF mal balisé. Or, toute la sémantique dont j'ai besoin pour créer un PDF balisé correctement est déjà dans l'HTML... 
+                  Il ne reste plus qu'à relier efficacement les deux, et ainsi laisser le choix du format préférentiel à ma clientèle. Le défi ici est de conserver une partie du design original, sans qu'il n'impacte l'accessibilité au lecteur d'écran, et sans avoir besoin de modifier manuellement le fichier après sa sortie. Un raccourci direct pour exporter en PDF balisé depuis le rapport HTML, en somme. </p>
+                <p><strong>Version actuelle · V7 (2.1) · fin novembre.</strong> Après une refonte de l'interface en quatre onglets (au lieu de six) et une réorganisation en fonction des prestations, j'ai créé une interface ludique avec une barre de menus, des volets latéraux, un tableau de bord visuel, et ai fait une refonte générale du design en introduisant le responsive. Grâce à cette nouvelle interface, l'éditeur HTML a maintenant une barre d'outils accessible au clavier, sur le modèle d'un traitement de texte. </p>
                 <details class="entry-versions-prev">
                   <summary class="entry-more">
                     <svg class="entry-icon-btn-svg entry-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
                     Versions précédentes
                   </summary>
                   <ul>
+                    <li><strong>V6 (2.0) · mi-novembre.</strong> L'éditeur de rapport est passé du Markdown au HTML (idée née de mon article <a href="/blog/reinventer-exportation/">Réinventer l'exportation</a>). Créations de sections verrouillées, blocs de texte types, rapport de faux-positifs, génération de synthèse, et une nouvelle liberté pour utiliser les tags pour une exportation en PDF. </li>
                     <li><strong>V5 · début novembre.</strong> Auditor devient une application de bureau : un dossier par audit, des sauvegardes qui restent compatibles d'une mise à jour à l'autre, la fin des problèmes de navigation privée et une importation des screenshots facilitée.</li>
                     <li><strong>V4 · octobre.</strong> Nouveau système de sauvegarde sur disque avec historique de versions après un regrettable incident de rafraîchissement de page impromptu, plan de correction, possibilité d'importer des rapports précédents (notamment après un changement de version...).</li>
                     <li><strong>V3 · fin septembre.</strong> L'ajout de tests page par page pour éviter d'en oublier, des fiches pour les critères A et AA, une navigation et des raccourcis pensés pour mon clavier AZERTY français, mon Macbook bidouillé et la taille de mes ongles.</li>
                     <li><strong>V2 · septembre.</strong> Un export HTML robuste, puis amélioré (thème clair ou sombre, version pédagogique ou pratique, des raccourcis), des annexes qui se remplissent à l'import d'un scan.</li>
-                    <li><strong>V1 · août et septembre.</strong> Les bases : le concept, les champs, la base WCAG embarquée, des constats d'abord ludiques puis bilingues, la conformité critère par critère (avec un pense-bête intégré), la déclaration d'accessibilité.</li>
+                    <li><strong>V1 (1.0) · août et septembre.</strong> Les bases : le concept, les champs, la base WCAG embarquée, des constats d'abord ludiques puis bilingues, la conformité critère par critère (avec un pense-bête intégré), la déclaration d'accessibilité.</li>
                   </ul>
                 </details>
               </dd>
@@ -464,12 +466,12 @@
         <h2>Mes autres projets</h2>
         <ul>
           <li>
-            <p class="footer-project-title">La dernière tasse de Caroline</p>
-            <p class="footer-project-desc">Jeu de mystère tiré du jeu Stardew Valley. Bientôt.</p>
+            <p class="footer-project-title">Vesper Auditor</p>
+            <p class="footer-project-desc">Mon logiciel d'audit d'accessibilité, fait sur mesure pour ma pratique. En constante évolution.</p>
           </li>
           <li>
-            <p class="footer-project-title">BR?AN</p>
-            <p class="footer-project-desc">Application Android open-source de marque-pages pour les esprits qui s'égarent. Bientôt.</p>
+            <p class="footer-project-title">La dernière tasse de Caroline</p>
+            <p class="footer-project-desc">Jeu de mystère tiré du jeu Stardew Valley. Bientôt.</p>
           </li>
         </ul>
       </div>
@@ -502,6 +504,7 @@
       <div class="footer-a11y-statement">
         <h2>Accessibilité</h2>
         <p>Ce site vise les critères d'accessibilité WCAG 2.2 AA. <a href="/declaration-accessibilite/">Diagnostic et déclaration d'accessibilité</a>.</p>
+        <p>Nov-Déc 2026 : Mise en conformité effectuée, ré-audit du site en cours.</p>
       </div>
 
       <div class="footer-a11y-controls" id="a11y-options">

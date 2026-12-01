@@ -15,13 +15,104 @@
 
 <section class="hero">
   <h1>Portfolio</h1>
-  <p class="lead-body">My fictional diagnostics and personal projects,
-    open to the public. Several categories, one principle: the
-    essentials read without opening anything, the details are for the
-    curious.</p>
+  <p class="lead-body">My audit software, my fictional diagnostics and my personal projects:
+    what I build, and what I learn along the way. Several categories, one playground.</p>
 </section>
 
 <ul class="entry-list">
+  <li class="entry-card">
+    <div class="entry-badges">
+      <span class="entry-badge entry-badge--category">Pro project</span>
+      <span class="entry-badge">Constantly evolving</span>
+    </div>
+    <div class="entry-main">
+      <div class="entry-text">
+        <h2>Vesper Auditor</h2>
+        <p class="entry-tagline">My own audit software, built around my needs, my services and the way I work. Connected to the (<a href="https://github.com/VesperLab-A11Y/Vesper-Compass/blob/main/assets/wcag22-public.json">Vesper database</a>),
+          it includes an HTML text editor for writing my reports, a reader for scans from the (<a href="https://toolkit.vesperlab.dev/">Vesper bookmarklets</a>), and progress indicators tailored to each service.
+        </p>
+        <ul class="entry-stats">
+          <li>122<span>commits</span></li>
+          <li>7<span>versions</span></li>
+          <li>12062<span>lines of tests</span></li>
+        </ul>
+      </div>
+      <div class="entry-mockup"><img src="/assets/img/lelab/mockup-auditor.png" alt="Vesper Auditor on the Report tab: the report editor, its toolbar on the right and the “Go to” menu open (interface in French)."></div>
+    </div>
+    <div class="entry-controls">
+      <span class="entry-icon-btn entry-link-icon entry-link-icon--none" aria-hidden="true">
+        <svg class="entry-icon-btn-svg" viewBox="0 0 512 512" focusable="false"><path fill="currentColor" transform="translate(85.333333, 64.000000)" d="M128,63.999444 L128,106.666444 L42.6666667,106.666667 L42.6666667,320 L256,320 L256,234.666444 L298.666,234.666444 L298.666667,362.666667 L4.26325641e-14,362.666667 L4.26325641e-14,64 L128,63.999444 Z M362.666667,1.42108547e-14 L362.666667,170.666667 L320,170.666667 L320,72.835 L143.084945,249.751611 L112.915055,219.581722 L289.83,42.666 L192,42.6666667 L192,1.42108547e-14 L362.666667,1.42108547e-14 Z"/></svg>
+      </span>
+      <button type="button" class="entry-icon-btn entry-toggle" aria-expanded="false" aria-controls="panel-auditor" aria-label="More details about Vesper Auditor" data-label-open="More details about Vesper Auditor" data-label-close="Hide details about Vesper Auditor">
+        <svg class="entry-icon-btn-svg entry-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    <div class="entry-panel-wrap">
+      <div class="entry-panel-inner">
+        <div class="entry-panel" id="panel-auditor" hidden>
+          <dl class="entry-detail">
+            <div>
+              <dt>The epicenter of my practice</dt>
+              <dd>The watchword: practicality. With Auditor, everything is connected, readable and usable from the keyboard. A scan from a bookmarklet becomes a list of findings,
+                fields fill themselves in by importing from a database I wrote myself, ticking boxes brings up specific features, and every detail is adapted to my needs and my
+                practice. Even the shortcuts are programmed around the size of my fingernails.
+              </dd>
+            </div>
+            <div>
+              <dt>A many-sided demonstration</dt>
+              <dd>Auditor came out of a set of requirements that existing tools couldn't meet without adding multiple extra steps. I needed an accessible, robust export (with all the
+                format questions that raises), a place to type my report, and a playful yet complete way to present results, all without endless back-and-forth between windows or dozens of
+                pages of unreadable appendices (which would themselves need laying out). On top of that, I had to factor in my own preferences (lots of keyboard work, the need for visual
+                elements, a dark mode for long screen sessions), my accessibility considerations (using VoiceOver, the keyboard, voice control...) and technical research (how do you
+                actually build software?). By using myself as a persona and building accessibility in from the start, I was able to put my UX/UI design knowledge to work and see
+                first-hand how to integrate accessibility into the different phases of a project.
+              </dd>
+              <dd>If Auditor meets my needs exactly, as its one and only target, that may be its limitation. Unlike my other tools, it isn't open source, so I don't build it with a
+                potential audience in mind. In its design, the interface is tailored to one person (me), its shortcuts or structure may not seem logical in a user flow, and it may well be
+                completely unsuited to web accessibility auditing for any other consultant. That's also where I find a certain satisfaction! The truth is that when I started building
+                Auditor in my head, I had no idea how to audit a website, how others worked, or what reports they offered. I didn't really know what I needed; mostly, I knew what I wanted
+                to avoid.
+              </dd>
+            </div>
+            <div>
+              <dt>Constant evolution</dt>
+              <dd>At the first commit, Auditor is 2000 lines of code. The problem I was trying to solve was that I needed a template to present my results accessibly, but doing so meant
+                multiplying formats, word processors and sources... and so adapting the templates for every result, for all my tools. The idea was to automate filling in that template,
+                through lots of text fields and an export in the same format as the appendices, to finally bring everything together in one document. When I decided to change my export
+                format, new doors opened. HTML finally let me play with the design of the final report, and it was much easier to automate the filling by aligning the format of the
+                sources. Over time, through practice and observation, I added many things to make my life easier: pasting the results of my bookmarklets directly to create findings,
+                importing screenshots straight from my machine (and adding alt text for the export), a dashboard that tells me when I've forgotten to fill in fields, private notes,
+                keyboard shortcuts...
+              </dd>
+              <dt class="entry-subhead">Today, Auditor is...</dt>
+
+              <dd class="entry-versions">
+                <p><strong>Right now · export and robustness.</strong> Writing directly in HTML means that, with the right commands, I can mark up the content I produce effectively. Now I have to make sure it exports as perfectly tagged HTML that would aim for WCAG AA on its own. Along the same lines, the semantics I use would be very useful for tagging the matching PDF report (which doesn't exist yet).</p>
+                <p><strong>Why?</strong> One of the main drivers of my work on Auditor is exporting results in a way that is readable, practical, accessible, and with a recognizable brand design. For now, the HTML export does its job, but that isn't enough when PDF is still the format people use most, especially in professional settings. You can get the report as a PDF by printing the page, which gives a poorly tagged PDF. Yet all the semantics I need to build a properly tagged PDF are already in the HTML...
+                  All that's left is to link the two effectively, and let my clients choose their preferred format. The challenge here is to keep part of the original design, without it affecting screen reader accessibility, and without having to edit the file by hand after it comes out. A direct shortcut to export a tagged PDF from the HTML report, in short.</p>
+                <p><strong>Current version · V7 (2.1) · late November.</strong> After redesigning the interface into four tabs (instead of six) and reorganizing it around my services, I built a playful interface with a menu bar, side panels and a visual dashboard, and gave the whole design an overhaul that introduces responsive layout. Thanks to this new interface, the HTML editor now has a toolbar you can use from the keyboard, modeled on a word processor.</p>
+                <details class="entry-versions-prev">
+                  <summary class="entry-more">
+                    <svg class="entry-icon-btn-svg entry-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                    Previous versions
+                  </summary>
+                  <ul>
+                    <li><strong>V6 (2.0) · mid-November.</strong> The report editor moved from Markdown to HTML (an idea born from my article <a href="/blog/reinventer-exportation/" lang="fr">Réinventer l'exportation</a>, in French). Creation of locked sections, standard text blocks, a false-positives report, summary generation, and new freedom to use tags for PDF export.</li>
+                    <li><strong>V5 · early November.</strong> Auditor becomes a desktop app: one folder per audit, saves that stay compatible from one update to the next, the end of private-browsing problems, and easier screenshot import.</li>
+                    <li><strong>V4 · October.</strong> A new save-to-disk system with version history after a regrettable incident involving an untimely page refresh, a correction plan, and the ability to import previous reports (notably after a version change...).</li>
+                    <li><strong>V3 · late September.</strong> Page-by-page tests so I forget nothing, sheets for the A and AA criteria, and navigation and shortcuts designed for my French AZERTY keyboard, my tinkered-with MacBook and the size of my fingernails.</li>
+                    <li><strong>V2 · September.</strong> A robust HTML export, later improved (light or dark theme, educational or practical version, shortcuts), and appendices that fill themselves in when a scan is imported.</li>
+                    <li><strong>V1 (1.0) · August and September.</strong> The basics: the concept, the fields, the embedded WCAG database, findings that were playful at first and then bilingual, criterion-by-criterion conformance (with a built-in reminder), the accessibility statement.</li>
+                  </ul>
+                </details>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </li>
+
   <li class="entry-card">
     <div class="entry-badges">
       <span class="entry-badge entry-badge--category">Diagnostic</span>
