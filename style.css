@@ -1295,6 +1295,9 @@ button.entry-icon-btn:hover{border-color:var(--accent);color:var(--accent);}
    toujours l'accessibilité, pas juste la largeur 0). Contour sauge fin sur
    le bouton loupe ; le champ reste sur le contour neutre par défaut, sinon
    les deux contours sauge côte à côte se confondent. */
+/* Bouton RSS + recherche sur une même ligne : la barre s'ouvre à droite de la
+   loupe sans rien déplacer (demande Pauline du 2026-12-02). */
+.blog-actions{align-items:center;}
 .blog-search{
   display:flex;
   align-items:center;
@@ -1343,7 +1346,9 @@ button.entry-icon-btn:hover{border-color:var(--accent);color:var(--accent);}
   font:inherit;
   font-size:var(--font-size-body-sm);
 }
-.blog-search-panel input[type="search"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+/* Contour à l'intérieur du champ : le panneau coupe ce qui dépasse (overflow:hidden
+   pour l'animation d'ouverture), un contour extérieur serait rogné. */
+.blog-search-panel input[type="search"]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
 .blog-search-submit{
   display:inline-flex;
   align-items:center;

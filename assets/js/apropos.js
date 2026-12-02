@@ -1,4 +1,4 @@
-// apropos.js — 3 boutons à bascule (L'humain / L'esprit / L'entité) qui font
+// apropos.js — 3 boutons à bascule (L'humain / La muse / Le Lab) qui font
 // apparaître UN des panneaux de .apropos-frame à la fois. Recliquer le
 // bouton actif referme tout. Passer d'un onglet à l'autre referme d'abord la
 // frame puis rejoue l'animation d'ouverture avec le nouveau contenu (plutôt
