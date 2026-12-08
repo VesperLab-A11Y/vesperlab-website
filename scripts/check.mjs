@@ -31,6 +31,15 @@ const EXPORTS = new Set(['/declaration-accessibilite/', '/en/accessibility-state
 const sitemap = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].replace(SITE, ''));
 const fileOf = (p) => join(ROOT, p.replace(/^\//, ''), p.endsWith('/') ? 'index.html' : '');
+// Adresses qui n'existent plus comme fichier mais redirigent (fichier _redirects) :
+// un lien vers elles n'est pas cassé (ex. « Pages testées » des audits publiés).
+const REDIRECTED = new Set(
+  existsSync(join(ROOT, '_redirects'))
+    ? readFileSync(join(ROOT, '_redirects'), 'utf8').split('\n')
+        .map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))
+        .map((l) => l.split(/\s+/)[0])
+    : []
+);
 const exists = (p) => { const f = fileOf(p); return existsSync(f) && statSync(f).isFile(); };
 
 // 0. Le sitemap décrit des pages qui existent, et toutes les pages existantes y sont.
@@ -91,7 +100,7 @@ for (const [u, raw] of Object.entries(pages)) {
     const abs = pathPart.startsWith('/') ? pathPart : new URL(pathPart, 'https://x' + u).pathname;
     const clean = abs.split('?')[0];
     const ok = existsSync(join(ROOT, clean)) && (statSync(join(ROOT, clean)).isFile() || existsSync(join(ROOT, clean, 'index.html')));
-    ok ? pass() : fail(u, 'lien interne cassé : ' + href);
+    (ok || REDIRECTED.has(clean)) ? pass() : fail(u, 'lien interne cassé : ' + href);
   }
 
   if (isExport) continue;

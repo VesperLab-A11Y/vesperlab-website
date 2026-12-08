@@ -1,4 +1,4 @@
-<!-- En-tête : logo, nav 5 entrées (LAB = lien + sous-menu), bascule de langue,
+<!-- En-tête : logo, nav 3 entrées (Le Lab = lien + sous-menu à sa droite), bascule de langue,
      bouton « options d'accessibilité », burger mobile. Le fondu au scroll et
      l'ouverture des menus sont pilotés par assets/js/header.js (progressive
      enhancement : sans JS, tout reste visible et cliquable). -->
@@ -18,22 +18,21 @@
     <nav class="site-nav" aria-label="{{i18n.navAria}}">
       <ul>
         <li><a href="{{home}}"{{aria.accueil}}>{{i18n.navAccueil}}</a></li>
-        <li><a href="{{nav.apropos}}"{{aria.apropos}}>{{i18n.navApropos}}</a></li>
         <li class="nav-lab">
           <span class="nav-lab-row">
             <a href="{{nav.lelab}}"{{aria.lelab}}>{{i18n.navLeLab}}</a>
             <button type="button" class="lab-toggle" id="lab-toggle" aria-expanded="false" aria-controls="lab-submenu">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
               <span class="visually-hidden">{{i18n.navLabToggle}}</span>
             </button>
           </span>
+          <ul class="lab-submenu" id="lab-submenu">
+            <li><a href="{{nav.lelab-outils}}"{{aria.lelab-outils}}>{{i18n.navLabTools}}</a></li>
+            <li><a href="{{nav.lelab-realisations}}"{{aria.lelab-realisations}}>{{i18n.navLabPortfolio}}</a></li>
+            <li><a href="{{nav.blog}}"{{aria.blog}}>{{i18n.navBlog}}</a></li>
+          </ul>
         </li>
         <li><a href="{{nav.contact}}"{{aria.contact}}>{{i18n.navContact}}</a></li>
-      </ul>
-      <ul class="lab-submenu" id="lab-submenu">
-        <li><a href="{{nav.lelab-outils}}"{{aria.lelab-outils}}>{{i18n.navLabTools}}</a></li>
-        <li><a href="{{nav.lelab-realisations}}"{{aria.lelab-realisations}}>{{i18n.navLabPortfolio}}</a></li>
-        <li><a href="{{nav.blog}}"{{aria.blog}}>{{i18n.navBlog}}</a></li>
       </ul>
     </nav>
 

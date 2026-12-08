@@ -16,15 +16,35 @@
     fit much better. Sticky notes everywhere, the eternal "500 Internal
     Server Error," and my virtual lab coat: I publish it all in the open,
     in French and English.</p>
-  <!-- Libellés visibles volontairement différents des vrais noms d'onglets
-       (ton du Lab) ; aria-label restaure le nom réel là où ça diverge, pour
-       rester cohérent avec les libellés utilisés ailleurs dans la nav
-       (identification cohérente, WCAG 2.4.4/3.2.4). -->
+  <!-- Le nom de l'onglet reste le texte principal du bouton ; la touche
+       d'humour est un sous-titre DANS le même lien (WCAG 2.5.3 Label in
+       Name : le nom accessible contient le texte visible). Même principe
+       que la version FR. -->
   <div class="button-row">
     <a class="button button-ghost" href="{{nav.lelab-outils}}">Vesper Tools</a>
-    <a class="button button-ghost" href="{{nav.lelab-realisations}}" aria-label="Projects">Assorted projects</a>
-    <a class="button button-ghost" href="{{nav.blog}}" aria-label="Blog">Post-it digest</a>
+    <a class="button button-ghost" href="{{nav.lelab-realisations}}">Projects <span class="button-aside">unsorted</span></a>
+    <a class="button button-ghost" href="{{nav.blog}}"><span class="button-aside button-aside--avant">Posts from the</span>Blog</a>
   </div>
+</section>
+
+<section id="behind-the-lab" class="lab-vespere mp-card" aria-labelledby="h-vespere">
+  <div class="card-head">
+    <svg class="engagement-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    <h2 id="h-vespere">Behind the Lab</h2>
+  </div>
+  <p>The vesper bat, which gave the Lab its name, is a species of bat:
+        Savi's pipistrelle (<i lang="la">Hypsugo savii</i>). Bats have long
+        suffered from the stigma of disability. The consensus on their
+        blindness took shape through experiments that deliberately blinded
+        them, to see how they found their way without sight. It was
+        unthinkable that anyone could live independently with the lights
+        off. We only discovered echolocation much later, and realized they
+        could see perfectly well after all. Symbolically, it challenges our
+        view of what is, what should be, and how to live together around
+        what already exists. The vesper bat was excluded from a norm
+        designed without it, when it was its environment and other
+        people's behavior that limited it, and that misled us about what it
+        could really do.</p>
 </section>
 
 <section class="engagements mp-card" aria-labelledby="h-commitments">
@@ -82,31 +102,74 @@
         with your eyes closed.</p>
     </li>
   </ul>
+  <p class="engagements-note">This site is audited against WCAG 2.2 criteria,
+    and its known limitations are published in its
+    <a href="{{nav.declaration}}">accessibility statement</a>. I write in
+    gender-inclusive French, following the OQLF's recommendations, and I'm
+    working on my CPACC certification.</p>
 </section>
 
 <section class="lab-ideas mp-card" aria-labelledby="h-coming">
   <h2 id="h-coming">What's happening</h2>
   <ul class="blog-grid">
     <li>
-      <a class="blog-card" href="https://visible.vesperlab.dev/">
-        <h3>Vesper Visible</h3>
-        <p>One site, two pages: one built accessible, the other
-          improvised. Spot the differences for yourself.</p>
+      <a class="blog-card" href="{{nav.lelab-realisations}}">
+        <h3>Vesper Auditor</h3>
+        <p>My own audit software: scan reader, progress indicators and
+          report editor.</p>
       </a>
     </li>
     <li>
       <a class="blog-card" href="https://compass.vesperlab.dev/">
-        <h3>Vesper Compass and Sonar</h3>
+        <h3>Vesper Compass</h3>
         <p>The WCAG 2.2 reference, in French and English, to understand
           the real needs behind every criterion.</p>
       </a>
     </li>
     <li>
-      <a class="blog-card" href="{{nav.blog}}essayer-evoluer-recommencer/">
-        <h3>Essayer, évoluer, recommencer</h3>
-        <p>Evolving is good. Putting what you learned to use is even
-          better: revisiting one of my old projects.</p>
+      <a class="blog-card" href="{{nav.blog}}reinventer-exportation/">
+        <h3>Réinventer l'exportation</h3>
+        <p>PDF remains the exchange format, but making it accessible is an
+          obstacle course. What if we started from HTML?</p>
       </a>
     </li>
   </ul>
+</section>
+
+<section id="behind-the-keyboard" class="lab-personne mp-card" aria-labelledby="h-clavier">
+  <div class="card-head">
+    <svg class="engagement-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg>
+    <h2 id="h-clavier">Behind the keyboard</h2>
+  </div>
+  <p>I spent six years in emergency medicine, mostly as a paramedic.
+        Meeting people with singular stories, listening to them, and
+        watching how the world treated them is what pulled me toward the
+        social sciences. From the back of the ambulance, I wrote my
+        thesis on bias and stereotyping among caregivers, and its real
+        effect on how people get treated in an emergency.</p>
+  <div class="apropos-row">
+    <div class="apropos-text">
+      <p>Visiting hospitals, I kept running into signage no one could
+        read, ramps that wobbled underfoot, and websites that fought me
+        when I searched for the right department from my phone. I moved
+        into web design, with a focus on health organizations, then into
+        development, so I could carry my ideas all the way through.</p>
+      <p>After that, I worked evaluating AI systems: flagging harmful
+    content, correcting bias, adapting content across cultures,
+    fact-checking, and writing in gender-inclusive French. Same instinct
+    as everywhere else: ask who the system serves badly.</p>
+    </div>
+    <figure class="apropos-figure apropos-figure--fondue">
+      <img src="/assets/img/apropos-lab-fondu.png" alt="Line illustration in white on black: a shelf holding a clock, books, a bird, and a mirror." loading="lazy">
+    </figure>
+  </div>
+  <p>I moved from France to Québec, and now work in both French and
+    English, across two regulatory frameworks. What ties all of it
+    together is the same way of looking at things: noticing what no
+    one else flags, and wanting to understand why it's there.</p>
+  <div class="button-row">
+    <a class="button button-ghost" href="{{nav.contact}}"><svg class="button-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Get in touch</a>
+    <a class="button button-ghost" href="{{nav.blog}}"><svg class="button-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Read me</a>
+    <a class="button button-ghost" href="https://www.linkedin.com/in/paulinechevalliot"><svg class="button-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Let's talk</a>
+  </div>
 </section>

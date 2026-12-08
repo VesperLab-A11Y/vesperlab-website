@@ -1,0 +1,6 @@
+# Anciennes pages À propos : fusionnées dans la page Le Lab (décembre 2026).
+# 301 = définitif, les moteurs de recherche transfèrent la page vers la nouvelle.
+/a-propos      /le-lab/#derriere-le-clavier        301
+/a-propos/     /le-lab/#derriere-le-clavier        301
+/en/about      /en/the-lab/#behind-the-keyboard    301
+/en/about/     /en/the-lab/#behind-the-keyboard    301

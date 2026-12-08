@@ -375,7 +375,12 @@ main#main{animation:lever .5s ease-out both;}
 .lab-submenu a:hover{color:var(--accent-hover);}
 .site-nav a[aria-current="page"]{border-bottom-color:var(--accent);}
 
-.nav-lab{position:relative;}
+.nav-lab{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:var(--space-6);
+}
 .nav-lab-row{display:inline-flex;align-items:center;gap:2px;}
 .lab-toggle{
   display:inline-flex;
@@ -389,6 +394,8 @@ main#main{animation:lever .5s ease-out both;}
   cursor:pointer;
 }
 .lab-toggle svg{width:14px;height:14px;transition:transform .15s ease;}
+/* Chevron vers la droite (le sous-menu s'ouvre à droite du titre) ; il se
+   retourne vers la gauche une fois ouvert. Sur mobile : bas puis haut. */
 .lab-toggle[aria-expanded="true"] svg{transform:rotate(180deg);}
 @media (prefers-reduced-motion:reduce){
   .lab-toggle svg{transition:none;}
@@ -398,12 +405,11 @@ main#main{animation:lever .5s ease-out both;}
    révéler les trois pages, dans le même style typo que les entrées du haut. */
 .lab-submenu{
   list-style:none;
-  margin:var(--space-2) 0 0;
+  margin:0;
   padding:0;
   display:flex;
-  flex-wrap:wrap;
+  flex-wrap:nowrap;
   gap:var(--space-6);
-  width:100%;
 }
 
 .header-tools{
@@ -460,6 +466,9 @@ main#main{animation:lever .5s ease-out both;}
     padding-top:var(--space-4);
   }
   .site-nav ul{flex-direction:column;gap:0;}
+  .nav-lab{flex-direction:column;align-items:flex-start;gap:0;}
+  .lab-toggle svg{transform:rotate(90deg);}
+  .lab-toggle[aria-expanded="true"] svg{transform:rotate(-90deg);}
   .lab-submenu{flex-direction:column;gap:0;padding-left:var(--space-6);}
   .header-tools{align-items:center;flex-direction:row;gap:var(--space-6);}
 
@@ -991,7 +1000,17 @@ main#main h3{
    Pauline le 2026-09-16) : 15px de chaque côté du filet, et la même marge
    (15px, pas de filet) sous le dernier engagement pour marquer la fin du
    bloc, symétrique avec l'espace au-dessus du titre. */
-main#main > .engagements{padding-top:15px;}
+main#main > .engagements,
+main#main > .lab-vespere,
+main#main > .lab-ideas,
+main#main > .lab-personne{padding-top:15px;}
+.engagements-note{
+  margin:0 0 15px;
+  color:var(--text-secondary);
+  font-size:var(--font-size-body-sm);
+}
+.button-aside{font-weight:400;opacity:.8;margin-left:.4em;}
+.button-aside--avant{margin-left:0;margin-right:.4em;}
 .engagements h2{
   margin:0 0 15px;
   padding-bottom:15px;
@@ -1018,7 +1037,8 @@ main#main > .engagements{padding-top:15px;}
   display:flex;
   align-items:center;
   gap:var(--space-3);
-  margin-bottom:var(--space-3);
+  /* + 8px : compense la marge basse que le h3 avait avant d'être remise à 0 */
+  margin-bottom:calc(var(--space-3) + 8px);
 }
 .engagement-icon{
   width:28px;
@@ -1742,3 +1762,35 @@ main#main .post-toc h2{margin-bottom:var(--space-3);}
   cursor:pointer;
 }
 .lightbox-close:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ---- Illustration de la page Le Lab sur fond de lune ----
+   PNG au fond rendu transparent (le trait flotte sur la lune, plus de
+   rectangle noir). Le masque en ellipse de .apropos-figure img est retiré :
+   il n'a plus de bord à fondre. */
+.apropos-figure--fondue img{
+  mask-image:none;
+  -webkit-mask-image:none;
+}
+
+/* ---- Titres de cartes avec icône + filet (Derrière le Lab / le clavier) ----
+   Même motif que « Ce à quoi je tiens » : icône sauge à gauche du titre, filet
+   dessous. Les boutons du bas de page portent une petite icône avant le texte. */
+.card-head{
+  display:flex;
+  align-items:center;
+  gap:var(--space-3);
+  margin:0 0 15px;
+  padding-bottom:15px;
+  border-bottom:1px solid var(--border-default);
+}
+/* main#main h2 impose une marge basse : sans cette spécificité, le titre
+   est décalé vers le haut par rapport à l'icône (centrage faussé). */
+main#main .card-head h2{margin:0;}
+main#main .engagement-head h3{margin:0;}
+.button-svg{
+  width:18px;
+  height:18px;
+  flex:none;
+  margin-right:.55em;
+}
+.lab-personne > .button-row{margin-top:var(--space-10);justify-content:center;}

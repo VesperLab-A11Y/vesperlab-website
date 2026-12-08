@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://vesperlab.dev/</loc></url>
-  <url><loc>https://vesperlab.dev/a-propos/</loc></url>
   <url><loc>https://vesperlab.dev/le-lab/</loc></url>
   <url><loc>https://vesperlab.dev/le-lab/realisations/</loc></url>
   <url><loc>https://vesperlab.dev/le-lab/outils/</loc></url>
@@ -10,7 +9,6 @@
   <url><loc>https://vesperlab.dev/declaration-accessibilite/</loc></url>
   <url><loc>https://vesperlab.dev/diagnostic-accessibilite/</loc></url>
   <url><loc>https://vesperlab.dev/en/</loc></url>
-  <url><loc>https://vesperlab.dev/en/about/</loc></url>
   <url><loc>https://vesperlab.dev/en/the-lab/</loc></url>
   <url><loc>https://vesperlab.dev/en/the-lab/case-studies/</loc></url>
   <url><loc>https://vesperlab.dev/en/the-lab/tools/</loc></url>

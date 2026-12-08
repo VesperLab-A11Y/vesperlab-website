@@ -14,15 +14,36 @@
     disséminés, l'éternel « 500 Internal Server Error » et ma blouse de
     chimiste virtuelle, je publie en accès libre, en français et en
     anglais.</p>
-  <!-- Libellés visibles volontairement différents des vrais noms d'onglets
-       (ton du Lab) ; aria-label restaure le nom réel là où ça diverge, pour
-       rester cohérent avec les libellés utilisés ailleurs dans la nav
-       (identification cohérente, WCAG 2.4.4/3.2.4). -->
+  <!-- Le nom de l'onglet reste le texte principal du bouton ; la touche
+       d'humour est un sous-titre DANS le même lien. Le nom accessible
+       contient donc le texte visible (WCAG 2.5.3 Label in Name), sans
+       aria-label qui diverge. -->
   <div class="button-row">
     <a class="button button-ghost" href="{{nav.lelab-outils}}">Vesper Tools</a>
-    <a class="button button-ghost" href="{{nav.lelab-realisations}}" aria-label="Projets">Projets en vrac</a>
-    <a class="button button-ghost" href="{{nav.blog}}" aria-label="Blog">Condensé de post-its</a>
+    <a class="button button-ghost" href="{{nav.lelab-realisations}}">Projets <span class="button-aside">en vrac</span></a>
+    <a class="button button-ghost" href="{{nav.blog}}"><span class="button-aside button-aside--avant">Billets de</span>Blog</a>
   </div>
+</section>
+
+<section id="derriere-le-lab" class="lab-vespere mp-card" aria-labelledby="h-vespere">
+  <div class="card-head">
+    <svg class="engagement-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    <h2 id="h-vespere">Derrière le Lab</h2>
+  </div>
+  <p>La vespère, qui a donné son nom au Lab, est une espèce de
+        chauve-souris, la vespère de Savi (<i lang="la">Hypsugo savii</i>). Les
+        chauves-souris ont longtemps souffert de la stigmatisation du
+        handicap. Le consensus sur leur cécité s'est formé au détour
+        d'expériences qui consistaient à les aveugler sciemment, pour observer
+        comment elles se repéraient sans la vue. Il était impensable de
+        pouvoir vivre en autonomie avec la lumière éteinte. Nous n'avons
+        découvert l'écholocalisation que bien plus tard, avant de réaliser
+        qu'elles voyaient, en fait, parfaitement bien. Symboliquement, elle
+        remet en question notre vision de ce qui est, ce qui devrait être, et
+        comment vivre ensemble autour de ce qui existe déjà. La vespère a été
+        exclue d'une norme qui a été conçue sans elle, alors que c'est son
+        environnement et les comportements des autres qui la limitaient, et qui
+        nous ont induits en erreur sur ses véritables capacités.</p>
 </section>
 
 <section class="engagements mp-card" aria-labelledby="h-engagements">
@@ -82,31 +103,76 @@
         être accessibles, pratiques, et utilisables les yeux fermés.</p>
     </li>
   </ul>
+  <p class="engagements-note">Ce site est audité selon les critères WCAG 2.2, et
+    ses limites connues sont publiées dans sa
+    <a href="{{nav.declaration}}">déclaration d'accessibilité</a>. J'écris en
+    français épicène, en suivant les recommandations de l'OQLF, et je travaille
+    sur ma certification CPACC.</p>
 </section>
 
 <section class="lab-ideas mp-card" aria-labelledby="h-ideas">
   <h2 id="h-ideas">Mes dernières idées</h2>
   <ul class="blog-grid">
     <li>
-      <a class="blog-card" href="https://visible.vesperlab.dev/">
-        <h3>Vesper Visible</h3>
-        <p>Un même site, deux pages : l'une pensée accessible, l'autre
-          improvisée. À vous de trouver les différences.</p>
+      <a class="blog-card" href="{{nav.lelab-realisations}}">
+        <h3>Vesper Auditor</h3>
+        <p>Mon propre logiciel d'audit : lecteur de scans, indicateurs de
+          progression et éditeur de rapport.</p>
       </a>
     </li>
     <li>
       <a class="blog-card" href="https://compass.vesperlab.dev/">
-        <h3>Vesper Compass et Sonar</h3>
+        <h3>Vesper Compass</h3>
         <p>Le référentiel WCAG 2.2, en français et en anglais, pour
           comprendre les besoins réels derrière chaque critère.</p>
       </a>
     </li>
     <li>
-      <a class="blog-card" href="{{nav.blog}}essayer-evoluer-recommencer/">
-        <h3>Essayer, évoluer, recommencer</h3>
-        <p>Évoluer, c'est bien. Mettre à profit ce qu'on a appris, c'est
-          encore mieux : retour sur un de mes anciens projets.</p>
+      <a class="blog-card" href="{{nav.blog}}reinventer-exportation/">
+        <h3>Réinventer l'exportation</h3>
+        <p>Le PDF reste le format d'échange, mais le rendre accessible tient
+          du parcours du combattant. Et si on partait du HTML ?</p>
       </a>
     </li>
   </ul>
+</section>
+
+<section id="derriere-le-clavier" class="lab-personne mp-card" aria-labelledby="h-clavier">
+  <div class="card-head">
+    <svg class="engagement-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg>
+    <h2 id="h-clavier">Derrière le clavier</h2>
+  </div>
+  <p>J'ai passé six ans dans le milieu médical d'urgence, principalement
+        comme ambulancière. C'est en rencontrant des personnes uniques, en
+        écoutant leur histoire et en observant comment le monde interagissait
+        avec elles que je suis tombée dans les sciences sociales. Depuis la
+        cellule de l'ambulance, j'ai consacré mon mémoire aux biais et aux
+        stéréotypes des soignantes et soignants, et à leur effet concret sur la
+        prise en charge des personnes en situation d'urgence.</p>
+  <div class="apropos-row">
+    <div class="apropos-text">
+      <p>En visitant les hôpitaux, je me suis arrêtée devant des signalisations
+        illisibles, j'ai trébuché sur des rampes bancales, et j'ai buté sur des
+        sites web en cherchant le bon service depuis mon téléphone. J'ai
+        réorienté mon travail vers la conception web, avec un intérêt
+        particulier pour les organismes de santé, puis vers le développement,
+        pour pouvoir mener mes idées jusqu'au bout.</p>
+      <p>J'ai ensuite travaillé à l'évaluation de systèmes d'intelligence
+    artificielle : détection des contenus nuisibles, correction des biais,
+    adaptation culturelle, vérification des faits, et rédaction en français
+    épicène. Le même réflexe qu'ailleurs, chercher qui le système sert mal.</p>
+    </div>
+    <figure class="apropos-figure apropos-figure--fondue">
+      <img src="/assets/img/apropos-lab-fondu.png" alt="Illustration au trait blanc sur fond noir : une étagère avec une horloge, des livres, un oiseau et un miroir." loading="lazy">
+    </figure>
+  </div>
+  <p>Arrivée de France au Québec, je travaille aujourd'hui en français et en
+    anglais, entre deux cadres réglementaires. Ce qui relie tout ça, c'est
+    une même façon de regarder : remarquer ce que personne ne relève, et
+    vouloir comprendre pourquoi c'est là.</p>
+  <div class="button-row">
+    <a class="button button-ghost" href="{{nav.contact}}"><svg class="button-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Me contacter</a>
+    <a class="button button-ghost" href="{{nav.blog}}"><svg class="button-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Me lire</a>
+    <a class="button button-ghost" href="https://www.linkedin.com/in/paulinechevalliot"><svg class="button-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Discuter</a>
+  </div>
 </section>

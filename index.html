@@ -62,7 +62,7 @@
 
 <a class="skip-link" href="#main">Aller au contenu</a>
 
-<!-- En-tête : logo, nav 5 entrées (LAB = lien + sous-menu), bascule de langue,
+<!-- En-tête : logo, nav 3 entrées (Le Lab = lien + sous-menu à sa droite), bascule de langue,
      bouton « options d'accessibilité », burger mobile. Le fondu au scroll et
      l'ouverture des menus sont pilotés par assets/js/header.js (progressive
      enhancement : sans JS, tout reste visible et cliquable). -->
@@ -85,22 +85,21 @@
     <nav class="site-nav" aria-label="Navigation principale">
       <ul>
         <li><a href="/" aria-current="page">Accueil</a></li>
-        <li><a href="/a-propos/">À propos</a></li>
         <li class="nav-lab">
           <span class="nav-lab-row">
             <a href="/le-lab/">Le Lab</a>
             <button type="button" class="lab-toggle" id="lab-toggle" aria-expanded="false" aria-controls="lab-submenu">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
               <span class="visually-hidden">Sous-menu Le Lab</span>
             </button>
           </span>
+          <ul class="lab-submenu" id="lab-submenu">
+            <li><a href="/le-lab/outils/">Vesper Tools</a></li>
+            <li><a href="/le-lab/realisations/">Projets</a></li>
+            <li><a href="/blog/">Blog</a></li>
+          </ul>
         </li>
         <li><a href="/contact/">Contact</a></li>
-      </ul>
-      <ul class="lab-submenu" id="lab-submenu">
-        <li><a href="/le-lab/outils/">Vesper Tools</a></li>
-        <li><a href="/le-lab/realisations/">Projets</a></li>
-        <li><a href="/blog/">Blog</a></li>
       </ul>
     </nav>
 
@@ -236,7 +235,7 @@
     qu'on a éteint.</p>
   <p>Vesper Lab est né de ces angles morts, et de l'envie d'y voir clair. Je
     travaille depuis Montréal, en français et en anglais.</p>
-  <a class="button button-ghost" href="/a-propos/">Rencontrer Vesper</a>
+  <a class="button button-ghost" href="/le-lab/#derriere-le-clavier">Rencontrer Vesper</a>
 </section>
 
 <section class="contact-teaser mp-card" aria-labelledby="h-contact">
@@ -314,7 +313,6 @@
       <h2>Plan du site</h2>
       <ul>
         <li><a href="/">Accueil</a></li>
-        <li><a href="/a-propos/">À propos</a></li>
         <li><a href="/le-lab/">Le Lab</a></li>
         <li><a href="/le-lab/outils/">Vesper Tools</a></li>
         <li><a href="/le-lab/realisations/">Projets</a></li>
@@ -367,7 +365,6 @@
 
 <script defer src="/assets/js/site.js"></script>
 <script defer src="/assets/js/moon.js"></script>
-<script defer src="/assets/js/apropos.js"></script>
 <script defer src="/assets/js/entries.js"></script>
 <script defer src="/assets/js/blog-search.js"></script>
 <script defer src="/assets/js/lightbox.js"></script>
