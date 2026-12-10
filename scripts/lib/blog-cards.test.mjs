@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { postType, hasPage, inFeed, filterGroup, splitPinned, pickLatest, renderCard } from './blog-cards.mjs';
+import { postType, hasPage, inFeed, filterGroup, splitPinned, pickLatest, renderCard, cardSize } from './blog-cards.mjs';
 import { parsePost } from './blog-content.mjs';
 
 let failures = 0;
@@ -10,13 +10,12 @@ function test(name, fn) {
 
 const P = (date, slug, meta) => ({ date, slug, meta, body: '' });
 const labels = {
+  articleKicker: 'Article de blog',
   actu: 'Actu', pinned: 'Épinglé', note: 'Post-it · En cours', updated: 'Mis à jour le',
   trouvaille: 'Trouvaille', external: 'site externe', aParaitre: 'À paraître',
-  notify: 'Me prévenir à la sortie :', rss: 'flux RSS', or: 'ou', byMail: 'par courriel',
 };
 const ctx = {
-  labels, blogRoot: '/blog/', human: (d) => d, wide: false,
-  feedHref: '/blog/feed.xml', mailto: (t) => 'mailto:contact@vesperlab.dev?subject=' + encodeURIComponent('Prévenez-moi : ' + t),
+  labels, blogRoot: '/blog/', human: (d) => d,
 };
 
 test('postType : défaut article, type inconnu = article', () => {
@@ -91,20 +90,28 @@ test('renderCard trouvaille : refuse un lien non http(s)', () => {
   assert.throws(() => renderCard(P('2026-12-09', 't', { type: 'trouvaille', title: 'X' }), ctx));
 });
 
+test('taille : formats courts = petite colonne, article = grande', () => {
+  assert.equal(cardSize('article'), 'big');
+  for (const t of ['actu', 'trouvaille', 'en-cours', 'a-paraitre']) assert.equal(cardSize(t), 'small');
+  assert.match(renderCard(P('2026-12-09', 'n', { type: 'en-cours', title: 'X' }), ctx), /data-size="small"/);
+});
+
 test('renderCard en-cours et à paraître', () => {
   const note = renderCard(P('2026-12-09', 'n', { type: 'en-cours', title: 'CPACC', maj: '2026-12-10' }), ctx);
   assert.match(note, /Post-it · En cours/);
   assert.match(note, /Mis à jour le <time datetime="2026-12-10">/);
   assert.ok(!/<a /.test(note));
   const soon = renderCard(P('2026-12-09', 's', { type: 'a-paraitre', title: 'Chauve-souris' }), ctx);
-  assert.match(soon, /href="\/blog\/feed\.xml">flux RSS<\/a> ou <a href="mailto:contact@vesperlab\.dev\?subject=Pr%C3%A9venez-moi%20%3A%20Chauve-souris">par courriel/);
+  assert.ok(!/Me prévenir|mailto|feed\.xml/.test(soon), 'plus de « me prévenir à la sortie »');
 });
 
-test('renderCard article : lien vers la page, classe large', () => {
-  const html = renderCard(P('2026-10-09', 'reinventer', { title: 'Réinventer', category: 'Réflexions', tags: 'pdf, html' }), { ...ctx, wide: true });
-  assert.match(html, /^<li class="blog-entry blog-entry--wide mp-card" data-type="article"/);
+test('renderCard article : lien vers la page, grande colonne', () => {
+  const html = renderCard(P('2026-10-09', 'reinventer', { title: 'Réinventer', category: 'Réflexions', tags: 'pdf, html' }), ctx);
+  assert.match(html, /^<li class="blog-entry mp-card" data-size="big" data-type="article"/);
   assert.match(html, /<a href="\/blog\/reinventer\/">Réinventer<\/a>/);
   assert.match(html, /blog-tag">pdf</);
+  assert.match(html, /<p class="blog-kicker">Article de blog<\/p>/);
+  assert.ok(!/entry-badge--category/.test(html), 'plus de pastille de catégorie');
 });
 
 process.exit(failures ? 1 : 0);

@@ -59,7 +59,6 @@ const blogPage = site.pages.find((p) => p.key === 'blog');
 const backIcon = read('assets/icons/back-arrow.svg').trim();
 const DATE_FMT = { fr: 'fr-CA', en: 'en-CA' };
 const compassData = JSON.parse(read('assets/data/compass-critere.json'));
-const CONTACT_EMAIL = 'contact@vesperlab.dev'; // « Me prévenir à la sortie »
 const LABEL = {
   fr: {
     published: 'Publié le', updated: 'Mis à jour le', empty: 'Aucun article pour le moment.',
@@ -68,14 +67,12 @@ const LABEL = {
     // Cartes du mur (voir lib/blog-cards.mjs)
     actu: 'Actu', pinned: 'Épinglé', note: 'Post-it · En cours', updated2: 'Mis à jour le',
     trouvaille: 'Trouvaille', external: 'site externe', aParaitre: 'À paraître',
-    notify: 'Me prévenir à la sortie :', rss: 'flux RSS', or: 'ou', byMail: 'par courriel',
-    mailSubject: 'Prévenez-moi : ',
-    latestActu: 'Dernière actu', latestTrouvaille: 'Dernière trouvaille', latestArticle: 'Dernier article', article: 'Article',
+    latestActu: 'Dernière actu', latestTrouvaille: 'Dernière trouvaille', latestArticle: 'Dernier article', article: 'Article', articleKicker: 'Article de blog',
     filtersLabel: 'Filtrer le mur',
     filters: { all: 'Tout', articles: 'Articles', actus: 'Actus', notes: 'Notes et trouvailles', compass: 'Critère de la semaine' },
     msgOne: '1 résultat.', msgMany: '{n} résultats.', msgNone: 'Aucun résultat.',
-    critere: { kicker: 'Critère de la semaine', source: 'Fiche tirée de Vesper Compass', level: 'Niveau', wcag: 'Ce que disent les WCAG', plain: 'En clair', concerns: 'Concerne', open: 'Ouvrir la fiche dans Compass', tools: 'Découvrir les outils Vesper', homeTitle: 'Le critère de la semaine', via: 'via', more: 'En savoir plus', moreSr: 'sur le critère' },
-    compassHref: 'https://compass.vesperlab.dev/', toolsHref: '/le-lab/outils/',
+    critere: { kicker: 'Critère de la semaine', level: 'Niveau', wcag: 'Ce que disent les WCAG', plain: 'En clair', concerns: 'Concerne', open: 'Ouvrir la fiche dans Compass', tools: 'Découvrir les outils Vesper', homeTitle: 'Le critère de la semaine', via: 'via', more: 'En savoir plus', moreSr: 'sur le critère' },
+    toolsHref: '/le-lab/outils/',
   },
   en: {
     published: 'Published', updated: 'Updated', empty: 'No articles yet.',
@@ -83,14 +80,12 @@ const LABEL = {
     back: 'All articles', ctaText: 'Questions or comments? Get in touch.', ctaHref: '/en/contact/',
     actu: 'News', pinned: 'Pinned', note: 'Sticky note · In progress', updated2: 'Updated',
     trouvaille: 'Find', external: 'external site', aParaitre: 'Coming soon',
-    notify: 'Get notified when it is out:', rss: 'RSS feed', or: 'or', byMail: 'by email',
-    mailSubject: 'Let me know: ',
-    latestActu: 'Latest news', latestTrouvaille: 'Latest find', latestArticle: 'Latest article', article: 'Article',
+    latestActu: 'Latest news', latestTrouvaille: 'Latest find', latestArticle: 'Latest article', article: 'Article', articleKicker: 'Blog article',
     filtersLabel: 'Filter the wall',
     filters: { all: 'All', articles: 'Articles', actus: 'News', notes: 'Notes and finds', compass: 'Criterion of the week' },
     msgOne: '1 result.', msgMany: '{n} results.', msgNone: 'No results.',
-    critere: { kicker: 'Criterion of the week', source: 'Page from Vesper Compass', level: 'Level', wcag: 'What the WCAG say', plain: 'In plain words', concerns: 'Affects', open: 'Open the page in Compass', tools: 'Discover the Vesper tools', homeTitle: 'Criterion of the week', via: 'via', more: 'Learn more', moreSr: 'about criterion' },
-    compassHref: 'https://compass.vesperlab.dev/?lang=en', toolsHref: '/en/the-lab/tools/',
+    critere: { kicker: 'Criterion of the week', level: 'Level', wcag: 'What the WCAG say', plain: 'In plain words', concerns: 'Affects', open: 'Open the page in Compass', tools: 'Discover the Vesper tools', homeTitle: 'Criterion of the week', via: 'via', more: 'Learn more', moreSr: 'about criterion' },
+    toolsHref: '/en/the-lab/tools/',
   },
 };
 
@@ -212,31 +207,37 @@ for (const lang of ['fr', 'en']) {
   // variantes de taille des cartes sont gérées en CSS pur (nth-child), pas de
   // champ à remplir dans le front matter pour ça.
   // Ordre du mur : actu épinglée, puis (plus tard) critère de la semaine, puis
-  // tout le reste par date décroissante. Une carte article sur 7 occupe 4
-  // colonnes (choix au build, voir .blog-entry--wide dans style.css).
+  // tout le reste par date décroissante. Le placement en colonnes (1/3 et 2/3)
+  // est fait par assets/js/blog-mur.js, d'après data-size.
   const cardCtx = {
     labels: { ...L, updated: L.updated2 },
     blogRoot,
     human: (d) => new Date(d + 'T12:00:00Z').toLocaleDateString(DATE_FMT[lang], { year: 'numeric', month: 'long', day: 'numeric' }),
-    feedHref: '/blog/feed.xml',
-    mailto: (t) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(L.mailSubject + t)}`,
   };
   const { pinned, rest } = splitPinned(posts);
-  let articleIdx = 0;
-  const cardHtml = (p) => {
-    const wide = postType(p.meta) === 'article' && articleIdx++ % 7 === 0;
-    return '  ' + renderCard(p, { ...cardCtx, wide });
-  };
-  // Critère de la semaine : carte du jour du build (le navigateur la met à jour
-  // si la semaine a changé, voir assets/js/critere-semaine.js).
-  const critereCfg = { lang, labels: L.critere, compassHref: L.compassHref, toolsHref: L.toolsHref, tagLabels: compassData.tagLabels[lang] };
+  const cardHtml = (p) => '  ' + renderCard(p, cardCtx);
+  // Critère de la semaine : carte du jour du build, plus celle de la semaine
+  // dernière (historique, pour remplir le mur). Le navigateur les met à jour si
+  // la semaine a changé depuis le build, voir assets/js/critere-semaine.js.
+  const critereCfg = { lang, labels: L.critere, toolsHref: L.toolsHref, tagLabels: compassData.tagLabels[lang] };
   const nowBuild = new Date();
-  const w = currentCriterion(compassData, nowBuild);
-  const critereCard =
-    `  <li class="blog-entry blog-entry--critere blog-entry--wide mp-card" id="critere-semaine" data-type="critere" data-group="compass" data-critere-slot="blog" data-week="${weekNumber(nowBuild)}" data-search="${esc((w.id + ' ' + w.criterion.name[lang]).toLowerCase())}">\n` +
-    renderCritereBlog(w, critereCfg) + `\n  </li>`;
-  const critereConfig = `<script type="application/json" id="critere-config">${JSON.stringify({ lang, labels: L.critere, compassHref: L.compassHref, toolsHref: L.toolsHref, blogHref: blogRoot + '#critere-semaine', dataUrl: '/assets/data/compass-critere.json' }).replace(/</g, '\\u003c')}</script>`;
-  const cards = [pinned ? cardHtml(pinned) : null, critereCard, ...rest.map((p) => cardHtml(p))].filter(Boolean);
+  const critereLi = (offset) => {
+    const cw = currentCriterion(compassData, nowBuild, offset);
+    return {
+      date: cw.range.monday,
+      html: `  <li class="blog-entry blog-entry--critere mp-card" data-size="big"${offset === 0 ? ' id="critere-semaine"' : ''} data-type="critere" data-group="compass" data-critere-slot="blog" data-offset="${offset}" data-week="${weekNumber(nowBuild)}" data-search="${esc((cw.id + ' ' + cw.criterion.name[lang]).toLowerCase())}">\n` +
+        renderCritereBlog(cw, critereCfg) + `\n  </li>`,
+    };
+  };
+  const critereConfig = `<script type="application/json" id="critere-config">${JSON.stringify({ lang, labels: L.critere, toolsHref: L.toolsHref, blogHref: blogRoot + '#critere-semaine', dataUrl: '/assets/data/compass-critere.json' }).replace(/</g, '\\u003c')}</script>`;
+  // Ordre : actu épinglée, critère de cette semaine, puis tout par date
+  // décroissante ; le critère de la semaine dernière s'intercale à la date de
+  // son lundi.
+  const prev = critereLi(-1);
+  const restCards = rest.map((p) => ({ date: p.date, html: cardHtml(p) }));
+  const at = restCards.findIndex((c) => c.date < prev.date);
+  restCards.splice(at === -1 ? restCards.length : at, 0, prev);
+  const cards = [pinned ? cardHtml(pinned) : null, critereLi(0).html, ...restCards.map((c) => c.html)].filter(Boolean);
   const gallery = `<ul class="blog-gallery">\n` + cards.join('\n') + `\n</ul>\n${critereConfig}` + (posts.length ? '' : `\n<p>${L.empty}</p>`);
 
   // Filtres + zone d'annonce du nombre de résultats (voir assets/js/blog-search.js).
@@ -289,7 +290,7 @@ for (const lang of ['fr', 'en']) {
     const picks = pickLatest(posts);
     home = fill(home, 'blog', picks.map((p) => renderHomeCard(p, cardCtx)).join('\n'));
     const hw = currentCriterion(compassData, nowBuild);
-    const homeCfg = { lang, labels: L.critere, compassHref: L.compassHref, toolsHref: L.toolsHref, blogHref: blogRoot + '#critere-semaine', tagLabels: compassData.tagLabels[lang] };
+    const homeCfg = { lang, labels: L.critere, toolsHref: L.toolsHref, blogHref: blogRoot + '#critere-semaine', tagLabels: compassData.tagLabels[lang] };
     home = fill(home, 'critere', renderCritereHome(hw, homeCfg));
     home = fill(home, 'config', critereConfig); // hors de l'emplacement : le navigateur remplace son contenu
     home = home.replace(/data-critere-slot="home" data-week="[^"]*"/, `data-critere-slot="home" data-week="${weekNumber(nowBuild)}"`);

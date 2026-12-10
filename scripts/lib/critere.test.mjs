@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { weekNumber, weekIndex, weekRange, formatRange, currentCriterion, renderCritereBlog } from '../../assets/js/critere-calcul.js';
+import { weekNumber, weekIndex, weekRange, formatRange, currentCriterion, renderCritereBlog, compassUrl } from '../../assets/js/critere-calcul.js';
 
 let failures = 0;
 function test(name, fn) {
@@ -51,15 +51,29 @@ test('plage de la semaine : lundi au dimanche', () => {
   assert.equal(formatRange({ monday: '2026-12-07', sunday: '2026-12-13' }, 'en'), 'Dec 7 to 13');
 });
 
+test('semaine dernière : critère précédent dans la rotation, dates de la semaine -1', () => {
+  const now = new Date('2026-12-09T12:00:00Z');
+  const cur = currentCriterion(data, now), prev = currentCriterion(data, now, -1);
+  assert.equal(prev.id, rotation[rotation.length - 1]); // semaine -1 = dernier de la rotation
+  assert.notEqual(prev.id, cur.id);
+  assert.deepEqual(prev.range, { monday: '2026-11-30', sunday: '2026-12-06' });
+});
+
+test('compassUrl : une seule fabrique d\'adresse, selon la langue', () => {
+  assert.equal(compassUrl('2.4.11', 'fr'), 'https://compass.vesperlab.dev/');
+  assert.equal(compassUrl('2.4.11', 'en'), 'https://compass.vesperlab.dev/?lang=en');
+});
+
 test('la carte du blog contient numéro, niveau, publics et liens', () => {
   const w = currentCriterion(data, new Date('2026-12-09T12:00:00Z'));
   const L = { kicker: 'Critère de la semaine', source: 'Fiche tirée de Vesper Compass', level: 'Niveau', wcag: 'Ce que disent les WCAG', plain: 'En clair', concerns: 'Concerne', open: 'Ouvrir', tools: 'Outils' };
-  const html = renderCritereBlog(w, { lang: 'fr', labels: L, compassHref: 'https://compass.vesperlab.dev/', toolsHref: '/le-lab/outils/', tagLabels: data.tagLabels.fr });
+  const html = renderCritereBlog(w, { lang: 'fr', labels: L, toolsHref: '/le-lab/outils/', tagLabels: data.tagLabels.fr });
   assert.match(html, new RegExp(`<span class="critere-num">${w.id.replace(/\./g, '\\.')}</span>`));
   assert.match(html, /Niveau (A|AA|AAA)/);
   assert.match(html, /<ul><li class="entry-badge">/);
   assert.match(html, /href="https:\/\/compass\.vesperlab\.dev\/"/);
   assert.match(html, /<span aria-hidden="true">↗<\/span>/);
+  assert.ok(!/Fiche tirée/.test(html), 'plus de mention « tirée de Compass »');
 });
 
 process.exit(failures ? 1 : 0);

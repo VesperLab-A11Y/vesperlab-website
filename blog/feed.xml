@@ -6,11 +6,67 @@
   <description>Articles sur l'accessibilité numérique.</description>
   <language>fr-CA</language>
   <item>
+    <title>Vesper Lab passe en 3.0</title>
+    <link>https://vesperlab.dev/blog/#vesperlab-3-0</link>
+    <guid isPermaLink="false">vesperlab-vesperlab-3-0</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Un blog en mur, un critère d'accessibilité chaque semaine et un nouvel accueil.</description>
+  </item>
+  <item>
+    <title>Overlay Fact Sheet</title>
+    <link>https://overlayfactsheet.com/fr/</link>
+    <guid isPermaLink="false">vesperlab-trouvaille-overlay-fact-sheet</guid>
+    <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Une tribune sur les outils de surcouche d'accessibilité.</description>
+  </item>
+  <item>
+    <title>The A11Y Project</title>
+    <link>https://www.a11yproject.com/</link>
+    <guid isPermaLink="false">vesperlab-trouvaille-a11y-project</guid>
+    <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Une checklist et des articles clairs, maintenus par la communauté.</description>
+  </item>
+  <item>
+    <title>a11y.quest</title>
+    <link>https://a11y.quest/</link>
+    <guid isPermaLink="false">vesperlab-trouvaille-a11y-quest</guid>
+    <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+    <description>128 questions pour s'entraîner sur WCAG 2.2, ARIA, le HTML sémantique, le clavier et le contraste.</description>
+  </item>
+  <item>
+    <title>APCA Contrast Calculator</title>
+    <link>https://git.apcacontrast.com/</link>
+    <guid isPermaLink="false">vesperlab-trouvaille-apca</guid>
+    <pubDate>Thu, 05 Nov 2026 12:00:00 GMT</pubDate>
+    <description>Un calculateur de contraste fondé sur l'algorithme APCA.</description>
+  </item>
+  <item>
+    <title>Inclusive Components</title>
+    <link>https://inclusive-components.design/</link>
+    <guid isPermaLink="false">vesperlab-trouvaille-inclusive-components</guid>
+    <pubDate>Sun, 18 Oct 2026 12:00:00 GMT</pubDate>
+    <description>Des composants d'interface repensés pour l'accessibilité, un par article.</description>
+  </item>
+  <item>
     <title>Réinventer l'exportation</title>
     <link>https://vesperlab.dev/blog/reinventer-exportation/</link>
     <guid>https://vesperlab.dev/blog/reinventer-exportation/</guid>
     <pubDate>Fri, 09 Oct 2026 12:00:00 GMT</pubDate>
     <description>Le PDF reste LE format d'échange, mais le rendre accessible tient du parcours du combattant. Et si on partait du HTML, qu'on lit tous les jours, pour en faire la source de nos exportations ?</description>
+  </item>
+  <item>
+    <title>Toolkit : Text Spacing et Target Size</title>
+    <link>https://vesperlab.dev/blog/#toolkit-text-spacing-target-size</link>
+    <guid isPermaLink="false">vesperlab-toolkit-text-spacing-target-size</guid>
+    <pubDate>Thu, 01 Oct 2026 12:00:00 GMT</pubDate>
+    <description>L'espacement du texte et la taille des cibles, avec export JSON (format axe) ou HTML.</description>
+  </item>
+  <item>
+    <title>Vesper Visible : une page, deux versions</title>
+    <link>https://vesperlab.dev/blog/#visible-en-ligne</link>
+    <guid isPermaLink="false">vesperlab-visible-en-ligne</guid>
+    <pubDate>Mon, 21 Sep 2026 12:00:00 GMT</pubDate>
+    <description>Une page témoin accessible et inaccessible, avec un jeu des 7 différences.</description>
   </item>
   <item>
     <title>Essayer, évoluer, recommencer</title>
@@ -39,6 +95,13 @@
     <guid>https://vesperlab.dev/blog/accessibilite-pdf-5-conseils/</guid>
     <pubDate>Fri, 11 Sep 2026 12:00:00 GMT</pubDate>
     <description>Quelles que soient vos raisons, vous en avez forcément une bonne pour améliorer l'accessibilité de vos PDF.</description>
+  </item>
+  <item>
+    <title>Vesper Library est en ligne</title>
+    <link>https://vesperlab.dev/blog/#library-en-ligne</link>
+    <guid isPermaLink="false">vesperlab-library-en-ligne</guid>
+    <pubDate>Wed, 09 Sep 2026 12:00:00 GMT</pubDate>
+    <description>Des composants d'interface accessibles, testés au lecteur d'écran, avec le code et l'explication.</description>
   </item>
 </channel>
 </rss>

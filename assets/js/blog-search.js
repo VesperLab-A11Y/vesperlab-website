@@ -37,6 +37,8 @@
       card.hidden = !(okGroup && okQuery);
       if (!card.hidden) shown++;
     });
+    // Les cartes visibles ont changé : le mur (blog-mur.js) se replace.
+    document.dispatchEvent(new Event('blog:filtre'));
     if (!status) return;
     if (group === 'all' && !query) { status.textContent = ''; return; }
     var msg = shown === 0 ? status.getAttribute('data-msg-none')

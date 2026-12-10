@@ -1,6 +1,6 @@
 ---
 type: en-cours
-title: I am preparing the CPACC certification
+title: CPACC
 maj: 2026-12-10
-description: What I take from it lands here as I go.
+description: Courses, practice, case studies, and we repeat!
 ---

@@ -28,6 +28,10 @@ export function filterGroup(type) {
   return 'notes'; // trouvaille, en-cours, a-paraitre
 }
 
+// Taille d'une carte sur le mur (colonne de 1/3 ou de 2/3, voir assets/js/blog-mur.js) :
+// les formats courts vont dans la petite colonne, les articles et le critère dans la grande.
+export const cardSize = (type) => (type === 'article' ? 'big' : 'small');
+
 // L'actu épinglée : la plus récente des actus marquées `epingle: oui`.
 // `posts` est déjà trié du plus récent au plus ancien.
 export function splitPinned(posts) {
@@ -62,9 +66,8 @@ function searchText(p) {
 }
 
 // Carte d'une publication.
-// ctx = { labels, blogRoot, human(date), wide, mailto, feedHref }
+// ctx = { labels, blogRoot, human(date) }
 //   labels : textes d'interface de la langue (voir LABEL dans build-blog.mjs)
-//   wide   : la carte occupe 4 colonnes au lieu de 2
 export function renderCard(post, ctx) {
   const type = postType(post.meta);
   const L = ctx.labels;
@@ -72,9 +75,9 @@ export function renderCard(post, ctx) {
   const title = esc(m.title || post.slug);
   const desc = m.description ? `<p class="blog-entry-desc">${esc(m.description)}</p>\n` : '';
   const time = `<time datetime="${post.date}">${esc(ctx.human(post.date))}</time>`;
-  const wide = ctx.wide ? ' blog-entry--wide' : '';
+  const size = cardSize(type);
   const open = (mod, extra = '') =>
-    `<li class="blog-entry blog-entry--${mod}${wide} mp-card" id="${esc(post.slug)}" data-type="${type}" data-group="${filterGroup(type)}" data-search="${esc(searchText(post))}"${extra}>\n    <div class="blog-entry-body">\n`;
+    `<li class="blog-entry blog-entry--${mod} mp-card" data-size="${size}" id="${esc(post.slug)}" data-type="${type}" data-group="${filterGroup(type)}" data-search="${esc(searchText(post))}"${extra}>\n    <div class="blog-entry-body">\n`;
   const close = `    </div>\n  </li>`;
 
   if (type === 'actu') {
@@ -97,26 +100,28 @@ export function renderCard(post, ctx) {
     return open('trouvaille') +
       `      <p class="blog-kicker">${L.trouvaille}</p>\n` +
       `      <h2><a href="${esc(m.lien)}">${title} <span aria-hidden="true">↗</span><span class="visually-hidden"> (${L.external})</span></a></h2>\n` +
-      `      ${desc}` + (m.source ? `      <p class="post-meta">${esc(m.source)}</p>\n` : '') + close;
+      `      ${desc}` + (m.source ? `      <p class="post-meta post-meta--source">${esc(m.source)}</p>\n` : '') + close;
   }
 
   if (type === 'a-paraitre') {
     return open('a-paraitre') +
-      `      <p class="blog-kicker">${L.aParaitre}</p>\n      <h2>${title}</h2>\n      ${desc}` +
-      `      <p class="blog-entry-desc">${L.notify} <a href="${esc(ctx.feedHref)}">${L.rss}</a> ${L.or} <a href="${esc(ctx.mailto(m.title || post.slug))}">${L.byMail}</a></p>\n` + close;
+      `      <p class="blog-kicker">${L.aParaitre}</p>\n      <h2>${title}</h2>\n      ${desc}` + close;
   }
 
   // Article : même carte qu'avant, avec data-type pour le filtre.
   const tags = (m.tags || '').split(',').map((t) => t.trim()).filter(Boolean);
   const image = m.image ? `    <div class="blog-entry-image"><img src="${esc(m.image)}" alt="" loading="lazy"></div>\n` : '';
-  return `<li class="blog-entry${wide} mp-card" data-type="article" data-group="articles" data-search="${esc(searchText(post))}">\n` +
+  return `<li class="blog-entry mp-card" data-size="${size}" data-type="article" data-group="articles" data-search="${esc(searchText(post))}">\n` +
     image + `    <div class="blog-entry-body">\n` +
     (post.fallback ? `      <span class="entry-badge">Not translated yet</span>\n` : '') +
-    (m.category ? `      <span class="entry-badge entry-badge--category">${esc(m.category)}</span>\n` : '') +
+    // Surtitre « Article de blog » comme les autres cartes (la catégorie n'est
+    // plus affichée, mais reste dans data-search).
+    `      <p class="blog-kicker">${L.articleKicker}</p>\n` +
     `      <h2><a href="${ctx.blogRoot}${post.slug}/">${title}</a></h2>\n` +
-    `      <p class="post-meta">${time}</p>\n` +
     (m.description ? `      <p class="blog-entry-desc">${esc(m.description)}</p>\n` : '') +
     (tags.length ? `      <ul class="blog-tags">\n` + tags.map((t) => `        <li class="blog-tag">${esc(t)}</li>`).join('\n') + `\n      </ul>\n` : '') +
+    // Date en pied de carte, comme sur les actus et les post-its.
+    `      <p class="post-meta">${time}</p>\n` +
     close;
 }
 
@@ -144,6 +149,6 @@ export function renderHomeCard({ kind, post, fallback }, ctx) {
   return `<li class="dern-card dern-card--${mod}${kind === 'actu' ? ' blog-entry--actu' : ''}${kind === 'trouvaille' ? ' blog-entry--trouvaille' : ''}">\n` +
     `  <p class="blog-kicker">${kicker}</p>\n  <h4>${link}</h4>\n` +
     (m.description ? `  <p class="dern-desc">${esc(m.description)}</p>\n` : '') +
-    (kind === 'trouvaille' ? (m.source ? `  <p class="post-meta">${esc(m.source)}</p>\n` : '') : `  <p class="post-meta">${time}</p>\n`) +
+    (kind === 'trouvaille' ? (m.source ? `  <p class="post-meta post-meta--source">${esc(m.source)}</p>\n` : '') : `  <p class="post-meta">${time}</p>\n`) +
     `</li>`;
 }

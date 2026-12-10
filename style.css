@@ -1403,29 +1403,19 @@ button.entry-icon-btn:hover{border-color:var(--accent);color:var(--accent);}
      laisse sont voulus (effet mur de liège/moodboard, pas un mur plein). */
   align-items:start;
 }
-@media (min-width:720px){
-  .blog-gallery{grid-template-columns:repeat(6, 1fr);grid-auto-rows:min-content;}
-  /* Largeurs explicites (plus de cycle nth-child(7n+1), imprévisible avec
-     des types de cartes mélangés) : par défaut 2 colonnes, et .blog-entry--wide
-     (4 colonnes) posé au build sur une carte article sur 7 et sur la carte
-     « critère de la semaine ». Pas de grid-row:span Pas de grid-row:span : la hauteur de chaque
-     carte suit son propre contenu (voir .blog-entry-body plus bas) — un
-     span forcé laissait un vide entre les tags et le bas du cadre quand le
-     texte ne remplissait pas la hauteur imposée. */
-  .blog-gallery > .blog-entry{grid-column:span 2;}
-
-  /* Les lignes de la grille restent lisibles tant que tout démarre au même
-     niveau : on désynchronise le calage vertical (cycle de 3, indépendant
-     du cycle de largeur ci-dessus) pour un rendu "épinglé au mur", pas
-     aligné au cordeau — sans inclinaison (essayée puis retirée sur retour
-     Pauline du 2026-09-16 : le bazar d'alignement lui plaisait, pas la
-     rotation). La grande carte (span 4) reste l'ancre visuelle du lot : pas
-     décalée, sinon l'effet lit comme un bug plutôt qu'un choix — d'où la
-     règle après, qui l'emporte car déclarée plus tard. */
-  .blog-gallery > .blog-entry:nth-child(3n+2){align-self:center;}
-  .blog-gallery > .blog-entry:nth-child(3n){align-self:end;}
-  .blog-gallery > .blog-entry.blog-entry--wide{grid-column:span 4;align-self:start;}
-  .blog-gallery > .blog-entry:first-child{align-self:start;}
+/* Mur en colonnes (prototype, branche mur-colonnes) : grille de 3 colonnes ;
+   petites cartes (formats courts) sur 1 colonne, grandes (articles, critère) sur
+   2. Une seule liste dans l'ordre chronologique (ordre de lecture et de tabulation
+   inchangé) ; assets/js/blog-mur.js choisit l'emplacement de chaque carte, sans
+   trous. Sans JS : mêmes tailles, mais les lignes restent alignées (des vides,
+   rien de cassé). Sous 840px : une seule colonne, par date. */
+@media (min-width:840px){
+  .blog-gallery{grid-template-columns:repeat(3, minmax(0, 1fr));grid-auto-flow:row dense;align-items:start;}
+  .blog-gallery > .blog-entry[data-size="small"]{grid-column:1;}
+  .blog-gallery > .blog-entry[data-size="big"]{grid-column:2 / span 2;}
+  /* Placement par le script : lignes fines, sans espace entre elles (l'écart
+     entre cartes est compté dans la hauteur de chaque carte). */
+  .blog-gallery.is-mur{grid-auto-rows:8px;row-gap:0;}
 }
 .blog-entry{
   position:relative;
@@ -1474,6 +1464,7 @@ main#main .blog-entry-body h2{
   padding:0;
   display:flex;
   flex-wrap:wrap;
+  justify-content:flex-end; /* tags alignés à droite de la carte */
   gap:var(--space-2);
 }
 .blog-tag{
@@ -1582,14 +1573,6 @@ main#main .blog-entry--note h2,
 /* Critère de la semaine (Vesper Compass) : grande carte, 4 colonnes.
    Contenu produit par assets/js/critere-calcul.js. */
 .blog-entry--critere .blog-entry-body{gap:var(--space-8);}
-.critere-head{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:space-between;
-  align-items:baseline;
-  gap:var(--space-3) var(--space-8);
-}
-.critere-source{margin:0;color:var(--text-secondary);font-size:var(--font-size-caption);}
 .critere-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-3) var(--space-6);}
 .critere-num{
   font-family:var(--font-mono);
@@ -1769,6 +1752,26 @@ main#main .explore-card h3{margin:var(--space-6) 0 var(--space-3);font-size:var(
    le remettait en gris clair, illisible sur le sauge. */
 .mp-card--lab.contact-teaser > p,
 .mp-card--lab .contact-note{color:var(--accent-on);}
+
+/* Dates alignées à droite (cartes du mur et de l'accueil), pour éviter l'effet
+   « bloc d'infos » ; la source d'une trouvaille reste à gauche (ce n'est pas une date). */
+.blog-entry-body .post-meta,
+.dern-card .post-meta{text-align:right;}
+.blog-entry-body .post-meta--source,
+.dern-card .post-meta--source{text-align:left;}
+
+/* Retouches du 2026-12-10 (relecture de Pauline) */
+/* Tampon des actus : centré sur la ligne « Actu · catégorie ». Marges négatives
+   pour qu'il dépasse du bloc sans l'agrandir : l'écart avec le corps de la
+   carte reste celui d'avant. */
+.actu-head{align-items:center;}
+.actu-stamp{margin:-4px 3px -4px 0;}
+/* Date en pied de carte : la carte pousse la date vers le bas, avec de l'air
+   au-dessus (c'était « un peu serré » sous le texte, surtout dans les post-its). */
+.blog-entry-body{flex:1;}
+.blog-entry-body .post-meta{margin:auto 0 0;padding-top:var(--space-6);}
+/* Flèche ↗ d'un bouton : centrée sur le texte du bouton. */
+.button > span[aria-hidden="true"]{display:inline-flex;align-items:center;margin-left:.3em;line-height:1;}
 
 /* Lune atténuée comme À propos (demande Pauline) : la galerie porte déjà
    son propre contraste par carte, la lune reste une ambiance, pas le seul

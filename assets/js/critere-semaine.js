@@ -21,10 +21,11 @@ import { currentCriterion, weekNumber, renderCritereBlog, renderCritereHome } fr
     var cfg = JSON.parse(cfgEl.textContent);
     var data = await (await fetch(cfg.dataUrl)).json();
     cfg.tagLabels = data.tagLabels[cfg.lang];
-    var w = currentCriterion(data, now);
     // Contenu remplacé seulement si le chargement a réussi : sinon on garde la
     // version du build, légèrement en retard mais jamais cassée.
     stale.forEach(function (slot) {
+      // data-offset : 0 = cette semaine, -1 = la semaine dernière (historique du blog)
+      var w = currentCriterion(data, now, parseInt(slot.getAttribute('data-offset'), 10) || 0);
       var isHome = slot.getAttribute('data-critere-slot') === 'home';
       slot.innerHTML = isHome ? renderCritereHome(w, cfg) : renderCritereBlog(w, cfg);
       slot.setAttribute('data-week', week);

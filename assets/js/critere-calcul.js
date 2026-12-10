@@ -34,10 +34,24 @@ export function weekIndex(now, n) {
   return ((weekNumber(now) % n) + n) % n;
 }
 
-// Lundi et dimanche de la semaine en cours (AAAA-MM-JJ).
-export function weekRange(now) {
-  const monday = dayNumber(ANCHOR_MONDAY) + weekNumber(now) * 7;
+// Lundi et dimanche d'une semaine donnée par son numéro (AAAA-MM-JJ).
+export function weekRangeOf(week) {
+  const monday = dayNumber(ANCHOR_MONDAY) + week * 7;
   return { monday: isoFromDay(monday), sunday: isoFromDay(monday + 6) };
+}
+
+// Lundi et dimanche de la semaine en cours.
+export function weekRange(now) {
+  return weekRangeOf(weekNumber(now));
+}
+
+// Adresse de la fiche d'un critère dans Compass. UN SEUL endroit pour la
+// fabriquer (blog, accueil, navigateur) : Compass n'a pas encore de page par
+// critère, donc on pointe vers son accueil. Le jour où la page unique existe
+// (ex. https://compass.vesperlab.dev/criteres/2.4.11/), il suffira de changer
+// cette fonction, et toutes les cartes suivront, y compris celles de l'historique.
+export function compassUrl(id, lang) {
+  return 'https://compass.vesperlab.dev/' + (lang === 'en' ? '?lang=en' : '');
 }
 
 // FR : « du 7 au 13 déc. » ; EN : « Dec 7 to 13 ». Si la semaine chevauche deux
@@ -53,28 +67,31 @@ export function formatRange(range, lang) {
 
 // Critère de la semaine : { id, criterion, range } à partir des données.
 // data = contenu de assets/data/compass-critere.json.
-export function currentCriterion(data, now) {
-  const id = data.rotation[weekIndex(now, data.rotation.length)];
-  return { id, criterion: data.criteria[id], range: weekRange(now) };
+// offset : 0 = cette semaine, -1 = la semaine dernière (historique du blog).
+export function currentCriterion(data, now, offset = 0) {
+  const week = weekNumber(now) + offset;
+  const n = data.rotation.length;
+  const id = data.rotation[((week % n) + n) % n];
+  return { id, criterion: data.criteria[id], range: weekRangeOf(week), week };
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Carte du Blog (grande, 4 colonnes). Renvoie le contenu intérieur du <li>.
-// cfg = { lang, labels, compassHref, toolsHref }, w = currentCriterion(...)
+// cfg = { lang, labels, toolsHref, tagLabels }, w = currentCriterion(...)
 export function renderCritereBlog(w, cfg) {
   const { lang, labels: L } = cfg;
   const c = w.criterion;
   const tags = c.tags.map((t) => `<li class="entry-badge">${esc(tagLabel(cfg, t))}</li>`).join('');
   return `    <div class="blog-entry-body critere">\n` +
-    `      <div class="critere-head"><p class="blog-kicker">${esc(L.kicker)} · ${esc(formatRange(w.range, lang))}</p><p class="critere-source">${esc(L.source)}</p></div>\n` +
-    `      <div class="critere-title"><span class="critere-num">${esc(w.id)}</span><h2 id="critere-titre">${esc(c.name[lang])}</h2><span class="entry-badge">${esc(L.level)} ${esc(c.level)}</span></div>\n` +
+    `      <p class="blog-kicker">${esc(L.kicker)} · ${esc(formatRange(w.range, lang))}</p>\n` +
+    `      <div class="critere-title"><span class="critere-num">${esc(w.id)}</span><h2>${esc(c.name[lang])}</h2><span class="entry-badge">${esc(L.level)} ${esc(c.level)}</span></div>\n` +
     `      <div class="critere-cols">\n` +
     `        <div><h3>${esc(L.wcag)}</h3><p>${esc(c.description[lang])}</p></div>\n` +
     `        <div><h3>${esc(L.plain)}</h3><p>${esc(c.plain[lang])}</p></div>\n` +
     `      </div>\n` +
     `      <div class="critere-tags"><h3>${esc(L.concerns)}</h3><ul>${tags}</ul></div>\n` +
-    `      <div class="critere-foot"><a class="button" href="${esc(cfg.compassHref)}">${esc(L.open)} <span aria-hidden="true">↗</span></a> <a href="${esc(cfg.toolsHref)}">${esc(L.tools)}</a></div>\n` +
+    `      <div class="critere-foot"><a class="button" href="${esc(compassUrl(w.id, lang))}">${esc(L.open)} <span aria-hidden="true">↗</span></a> <a href="${esc(cfg.toolsHref)}">${esc(L.tools)}</a></div>\n` +
     `    </div>`;
 }
 
@@ -86,7 +103,7 @@ export function renderCritereHome(w, cfg) {
   const { lang, labels: L } = cfg;
   const c = w.criterion;
   const tags = c.tags.map((t) => `<li class="entry-badge">${esc(tagLabel(cfg, t))}</li>`).join('');
-  return `<div class="dern-head"><h3>${esc(L.homeTitle)}</h3><p class="dern-meta">${esc(formatRange(w.range, lang))} · ${esc(L.via)} <a href="${esc(cfg.compassHref)}">Vesper Compass <span aria-hidden="true">↗</span></a></p></div>\n` +
+  return `<div class="dern-head"><h3>${esc(L.homeTitle)}</h3><p class="dern-meta">${esc(formatRange(w.range, lang))} · ${esc(L.via)} <a href="${esc(compassUrl(w.id, lang))}">Vesper Compass <span aria-hidden="true">↗</span></a></p></div>\n` +
     `<div class="dern-critere-card">\n` +
     `  <div class="dern-critere-id"><span class="critere-num">${esc(w.id)}</span><h4>${esc(c.name[lang])}</h4><span class="entry-badge">${esc(L.level)} ${esc(c.level)}</span></div>\n` +
     `  <div class="dern-critere-body">\n` +
