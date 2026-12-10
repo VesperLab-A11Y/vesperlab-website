@@ -1405,15 +1405,14 @@ button.entry-icon-btn:hover{border-color:var(--accent);color:var(--accent);}
 }
 @media (min-width:720px){
   .blog-gallery{grid-template-columns:repeat(6, 1fr);grid-auto-rows:min-content;}
-  /* Rythme irrégulier sur un cycle de 7 cartes : 1 large (2 colonnes), le
-     reste au gabarit standard (1x1, largeur variable via auto-fit implicite
-     du 6-colonnes). Recommence tous les 7 éléments pour ne pas dépendre du
-     nombre total d'articles. Pas de grid-row:span : la hauteur de chaque
+  /* Largeurs explicites (plus de cycle nth-child(7n+1), imprévisible avec
+     des types de cartes mélangés) : par défaut 2 colonnes, et .blog-entry--wide
+     (4 colonnes) posé au build sur une carte article sur 7 et sur la carte
+     « critère de la semaine ». Pas de grid-row:span Pas de grid-row:span : la hauteur de chaque
      carte suit son propre contenu (voir .blog-entry-body plus bas) — un
      span forcé laissait un vide entre les tags et le bas du cadre quand le
      texte ne remplissait pas la hauteur imposée. */
   .blog-gallery > .blog-entry{grid-column:span 2;}
-  .blog-gallery > .blog-entry:nth-child(7n+1){grid-column:span 4;}
 
   /* Les lignes de la grille restent lisibles tant que tout démarre au même
      niveau : on désynchronise le calage vertical (cycle de 3, indépendant
@@ -1425,7 +1424,8 @@ button.entry-icon-btn:hover{border-color:var(--accent);color:var(--accent);}
      règle après, qui l'emporte car déclarée plus tard. */
   .blog-gallery > .blog-entry:nth-child(3n+2){align-self:center;}
   .blog-gallery > .blog-entry:nth-child(3n){align-self:end;}
-  .blog-gallery > .blog-entry:nth-child(7n+1){align-self:start;}
+  .blog-gallery > .blog-entry.blog-entry--wide{grid-column:span 4;align-self:start;}
+  .blog-gallery > .blog-entry:first-child{align-self:start;}
 }
 .blog-entry{
   position:relative;
@@ -1483,6 +1483,292 @@ main#main .blog-entry-body h2{
   color:var(--text-faint);
   font-size:var(--font-size-caption);
 }
+
+/* ---- Filtres du mur (boutons aria-pressed, voir assets/js/blog-search.js) ----
+   Masqués sans JS (attribut hidden posé au build). L'état pressé se voit au
+   fond plein ET au graissage, pas seulement à la nuance de couleur. */
+.blog-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--space-4);
+  margin:var(--space-10) 0 0;
+}
+.blog-filters[hidden]{display:none;}
+.blog-filter{
+  min-height:var(--min-hit);
+  padding:var(--space-3) var(--space-7);
+  border:1px solid var(--accent);
+  border-radius:999px;
+  background:transparent;
+  color:var(--accent);
+  font:inherit;
+  font-size:var(--font-size-body-sm);
+  cursor:pointer;
+}
+.blog-filter:hover{color:var(--accent-hover);border-color:var(--accent-hover);}
+.blog-filter[aria-pressed="true"]{
+  background:var(--accent);
+  color:var(--accent-on);
+  font-weight:700;
+}
+.blog-filter:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.blog-filters + .blog-gallery,
+.blog-filters ~ .blog-gallery{margin-top:var(--space-8);}
+
+/* ---- Types de cartes du mur (voir scripts/lib/blog-cards.mjs) ----
+   Le type est toujours écrit en toutes lettres dans le surtitre : la couleur
+   et la bordure ne sont jamais le seul indice (WCAG 1.4.1). Pas de rotation. */
+.blog-kicker{
+  margin:0;
+  font-size:var(--font-size-caption);
+  font-weight:700;
+  letter-spacing:var(--tracking-eyebrow);
+  text-transform:uppercase;
+  color:var(--text-secondary);
+}
+.blog-entry--actu,
+.blog-entry--note,
+.blog-entry--trouvaille,
+.blog-entry--a-paraitre{background:transparent;}
+/* Le fond translucide de .mp-card ne sert pas ici : ces cartes ont leur propre fond. */
+.blog-entry--actu::before,
+.blog-entry--note::before,
+.blog-entry--trouvaille::before,
+.blog-entry--a-paraitre::before{display:none;}
+.blog-entry--actu h2,
+.blog-entry--note h2,
+.blog-entry--trouvaille h2,
+.blog-entry--a-paraitre h2{margin-top:var(--space-5);}
+
+/* Actu : papier crème + tampon à double filet */
+.blog-entry--actu{background:var(--paper-100);color:var(--ink-900);border:1px solid var(--stone-500);}
+.blog-entry--actu .blog-kicker{color:var(--sage-900);}
+main#main .blog-entry--actu h2{color:var(--ink-900);}
+.blog-entry--actu .blog-entry-desc{color:var(--ink-700);}
+.blog-entry--actu .post-meta{color:var(--ink-700);}
+.actu-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-6);}
+.actu-stamp{
+  flex:none;
+  padding:3px var(--space-5);
+  border:2px solid var(--ink-900);
+  outline:1px solid var(--ink-900);
+  outline-offset:2px;
+  border-radius:var(--radius-sm);
+  font-family:var(--font-display);
+  font-size:var(--font-size-caption);
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink-900);
+  margin:3px 3px 0 0;
+}
+
+/* Post-it « en cours » */
+.blog-entry--note{background:var(--sage-500);color:var(--sage-on);}
+.blog-entry--note .blog-kicker,
+main#main .blog-entry--note h2,
+.blog-entry--note .blog-entry-desc,
+.blog-entry--note .post-meta{color:var(--sage-on);}
+
+/* Trouvaille : bordure pointillée, lien externe */
+.blog-entry--trouvaille{border:1px dashed color-mix(in oklab, var(--text-body) 34%, transparent);}
+.blog-entry--trouvaille h2 a{text-decoration:underline;}
+
+/* À paraître : pointillé sauge plus épais */
+.blog-entry--a-paraitre{border:2px dashed var(--accent-quiet);}
+.blog-entry--a-paraitre .blog-kicker{color:var(--accent);}
+.blog-entry--a-paraitre a{color:var(--accent);}
+
+/* Critère de la semaine (Vesper Compass) : grande carte, 4 colonnes.
+   Contenu produit par assets/js/critere-calcul.js. */
+.blog-entry--critere .blog-entry-body{gap:var(--space-8);}
+.critere-head{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:var(--space-3) var(--space-8);
+}
+.critere-source{margin:0;color:var(--text-secondary);font-size:var(--font-size-caption);}
+.critere-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-3) var(--space-6);}
+.critere-num{
+  font-family:var(--font-mono);
+  font-size:28px;
+  line-height:1;
+  color:var(--accent);
+}
+main#main .critere-title h2{margin:0;font-size:var(--font-size-h2);}
+.critere-cols{display:grid;gap:var(--space-8);}
+@media (min-width:720px){
+  .critere-cols{grid-template-columns:1fr 1fr;}
+}
+.critere h3{
+  margin:0 0 var(--space-3);
+  font-family:var(--font-display);
+  font-size:var(--font-size-body);
+  font-weight:600;
+  color:var(--accent);
+}
+.critere-cols p{margin:0;color:var(--text-secondary);font-size:var(--font-size-body-sm);}
+.critere-tags{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-5);}
+.critere-tags h3{margin:0;}
+.critere-tags ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-3);}
+.critere-foot{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:var(--space-5) var(--space-8);
+  padding-top:var(--space-7);
+  border-top:1px solid var(--border-default);
+}
+.critere-foot .button{margin-top:0;}
+
+/* ============================================================================
+   Accueil (spec 2026-12-10) : « Ce que j'explore », « Dernièrement »,
+   « Qui je suis » + « Rester en contact ». Fragment : src/pages/accueil.html.
+   Les cartes ont leur propre fond (pas de fondu .mp-card) : lisibles par-dessus
+   la lune sans dépendre du scroll.
+   ============================================================================ */
+.explore{margin-top:var(--space-16);}
+.explore-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-4) var(--space-8);}
+.explore-head h2{margin:0;}
+.explore-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-4);
+  margin:0;
+  padding:var(--space-2) var(--space-6);
+  border:1px solid var(--border-strong);
+  border-radius:999px;
+  font-size:var(--font-size-body-sm);
+  color:var(--text-secondary);
+}
+.explore-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;}
+.explore-intro{margin:var(--space-6) 0 var(--space-8);color:var(--text-secondary);}
+.explore-cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-6);}
+@media (min-width:720px){.explore-cards{grid-template-columns:repeat(3, 1fr);}}
+.explore-card{
+  padding:var(--space-8);
+  background:var(--surface-card);
+  border:1px solid var(--border-default);
+  border-radius:var(--radius-lg);
+}
+/* main#main : sans ça, la règle générale des h3 remet la marge du haut à 0 et le titre colle à l'icône. */
+main#main .explore-card h3{margin:var(--space-6) 0 var(--space-3);font-size:var(--font-size-h3);}
+.explore-card p{margin:0;color:var(--text-secondary);font-size:var(--font-size-body-sm);}
+.icon-chip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:var(--min-hit);
+  height:var(--min-hit);
+  border-radius:var(--radius-md);
+  background:var(--sage-900);
+  color:var(--cream-100);
+  flex:none;
+}
+.icon-chip--line{background:transparent;border:1px solid var(--accent);color:var(--accent);}
+.explore-aside{margin-top:var(--space-10);}
+.explore-eyebrow{
+  margin:0 0 var(--space-5);
+  font-size:var(--font-size-caption);
+  font-weight:700;
+  letter-spacing:var(--tracking-eyebrow);
+  text-transform:uppercase;
+  color:var(--text-secondary);
+}
+.explore-aside-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-8);}
+@media (min-width:720px){.explore-aside-list{grid-template-columns:1fr 1fr;}}
+.explore-aside-list li{display:flex;gap:var(--space-6);align-items:flex-start;}
+.explore-aside-list h3{margin:0 0 var(--space-2);font-size:var(--font-size-body);}
+.explore-aside-list p{margin:0;color:var(--text-secondary);font-size:var(--font-size-body-sm);}
+.explore-aside-list a{display:inline-block;margin-top:var(--space-3);font-size:var(--font-size-body-sm);}
+
+/* « Dernièrement » : grand bloc encadré, trois rangées sous un filet */
+.dern{
+  margin-top:var(--space-16);
+  padding:clamp(var(--space-8), 4vw, 40px);
+  background:var(--surface-page);
+  border:1px solid var(--border-default);
+  border-radius:var(--radius-lg);
+}
+.dern > h2{margin:0 0 var(--space-10);}
+.dern-block + .dern-block{margin-top:var(--space-16);}
+.dern-head{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:var(--space-3) var(--space-8);
+  padding-bottom:var(--space-4);
+  margin-bottom:var(--space-6);
+  border-bottom:1px solid var(--border-default);
+}
+.dern-head h3{margin:0;font-size:var(--font-size-h2);}
+.dern-meta{margin:0;color:var(--text-secondary);font-size:var(--font-size-body-sm);}
+.dern-cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-6);align-items:start;}
+@media (min-width:720px){.dern-cards{grid-template-columns:repeat(3, 1fr);}}
+.dern-card{
+  padding:var(--space-8);
+  background:var(--surface-card);
+  border:1px solid var(--border-default);
+  border-radius:var(--radius-md);
+}
+.dern-card h4{margin:var(--space-4) 0 var(--space-3);font-family:var(--font-display);font-size:var(--font-size-h3);line-height:var(--leading-heading);}
+.dern-card h4 a{color:inherit;}
+.dern-desc{margin:0 0 var(--space-4);color:var(--text-secondary);font-size:var(--font-size-body-sm);}
+.dern-card .post-meta{margin:0;font-size:var(--font-size-caption);color:var(--text-faint);}
+/* Les types réutilisent l'habillage du Blog (actu = papier, trouvaille = pointillé) */
+.dern-card.blog-entry--actu{background:var(--paper-100);color:var(--ink-900);border:1px solid var(--stone-500);}
+.dern-card.blog-entry--actu .dern-desc,
+.dern-card.blog-entry--actu .post-meta{color:var(--ink-700);}
+.dern-card.blog-entry--actu .blog-kicker{color:var(--sage-900);}
+.dern-card.blog-entry--actu h4,
+.dern-card.blog-entry--actu h4 a{color:var(--ink-900);}
+.dern-card.blog-entry--trouvaille{background:transparent;border:1px dashed color-mix(in oklab, var(--text-body) 34%, transparent);}
+.dern-card.blog-entry--trouvaille h4 a{text-decoration:underline;}
+.dern-card--lab{background:var(--sage-500);color:var(--sage-on);border-color:transparent;}
+.dern-card--lab h4 a{color:var(--sage-on);text-decoration:underline;}
+.dern-card--lab .dern-desc{color:var(--sage-on);}
+.dern-card a:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+
+/* Critère de la semaine : carte compacte */
+.dern-critere-card{
+  display:grid;
+  gap:var(--space-8);
+  padding:var(--space-8);
+  border:1px solid var(--border-default);
+  border-radius:var(--radius-md);
+  background:var(--surface-card);
+}
+@media (min-width:720px){.dern-critere-card{grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);}}
+.dern-critere-id{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4);}
+.dern-critere-id h4{margin:0;font-family:var(--font-display);font-size:var(--font-size-h3);}
+.dern-critere-body p{margin:0 0 var(--space-6);color:var(--text-secondary);font-size:var(--font-size-body-sm);}
+.dern-critere-body p strong{color:var(--text-body);}
+.dern-critere-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-5);}
+.dern-critere-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-3);}
+.dern-critere-foot .button{margin-top:0;}
+
+/* « Qui je suis » + « Rester en contact » côte à côte dès 720px */
+.home-duo{display:grid;gap:var(--space-8);margin-top:var(--space-16);margin-bottom:var(--space-16);align-items:start;}
+@media (min-width:720px){.home-duo{grid-template-columns:1fr 1fr;}}
+.home-duo .mp-card{
+  margin:0;
+  /* .mp-card n'a que du padding horizontal : on ajoute le vertical, égal à
+     l'horizontal, pour que titre et bouton ne collent plus aux bords. */
+  padding-block:clamp(var(--space-8), 4vw, var(--space-10));
+}
+.home-duo .mp-card > :first-child{margin-top:0;}
+.home-duo .mp-card > :last-child{margin-bottom:0;}
+/* Bouton « contour » dans la carte sauge : encre, pas la couleur d'accent. */
+.mp-card--lab .button-ghost{background:transparent;border:1px solid var(--ink-950);color:var(--ink-950);}
+.mp-card--lab .button-ghost:hover{background:transparent;color:var(--ink-800);border-color:var(--ink-800);}
+.mp-card--lab a:not(.button){color:var(--accent-on);}
+/* Le texte de la carte sauge est en encre : .contact-teaser > p (plus haut)
+   le remettait en gris clair, illisible sur le sauge. */
+.mp-card--lab.contact-teaser > p,
+.mp-card--lab .contact-note{color:var(--accent-on);}
 
 /* Lune atténuée comme À propos (demande Pauline) : la galerie porte déjà
    son propre contraste par carte, la lune reste une ambiance, pas le seul

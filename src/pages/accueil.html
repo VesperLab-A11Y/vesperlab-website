@@ -1,11 +1,10 @@
 <!-- Fragment de contenu FR : intérieur de <main>. Assemblé par scripts/build-site.mjs.
-     Contenu figé (roadmap), 6 blocs. La lune (fixe, en fond de toute la page)
-     et son éclipse liée au scroll global vivent dans src/partials/layout.html
-     + style.css ("Lune fixe") + assets/js/moon.js — rien à faire ici pour ça.
-     .mp-card fait apparaître une carte de fond en fondu derrière un bloc
-     quand il est au centre de l'écran, pour rester lisible par-dessus la
-     lune. Le Lab (.mp-card--lab) a un traitement à part : fond sauge fixe,
-     sans fondu, pour rester un repère visuel fort. -->
+     Ordre (spec 2026-12-10) : hero, « Ce que j'explore », « Dernièrement »,
+     puis « Qui je suis » et « Rester en contact » côte à côte.
+     « Dernièrement » : les paires de marqueurs « dernierement:xxx » sont remplies par
+     scripts/build-blog.mjs (qui seul lit les articles), après build-site.mjs.
+     La lune (fixe, en fond) et le fondu .mp-card vivent dans layout.html,
+     style.css ("Lune fixe") et assets/js/moon.js. -->
 
 <section class="hero">
   <h1>L'obscurité ne ferme rien à qui sait <em>écouter</em>.</h1>
@@ -18,112 +17,109 @@
   </div>
 </section>
 
-<section class="offer mp-card" aria-labelledby="h-offer">
-  <h2 id="h-offer">Ce que j'explore</h2>
-  <ul class="offer-list">
-    <li>
-      <p><strong>Diagnostic d'accessibilité</strong> · Passer un site ou une
-        application au crible, du point de vue de ce que vivent réellement les
-        personnes qui l'utilisent. Classer les problèmes par impact, pas par
-        ordre d'apparition.</p>
-      <p class="offer-note">Un rapport lisible par toute une équipe, pas
-        seulement par qui code.</p>
-    </li>
-    <li>
-      <p><strong>Documents accessibles</strong> · Relire et baliser des
-        documents Word, des présentations et des PDF, pour qu'ils restent
-        utilisables une fois téléchargés.</p>
-      <p class="offer-note">La partie la moins visible de l'accessibilité,
-        et l'une des plus négligées.</p>
-    </li>
-    <li>
-      <p><strong>Conformité WCAG</strong> · Le référentiel critère par
-        critère, ce qu'il change concrètement pour qui l'utilise, et comment
-        le documenter sans jargon.</p>
-      <p class="offer-note">Ce que j'apprends en préparant ma certification
-        CPACC est publié au fil de l'eau sur le blog.</p>
-    </li>
+<section class="explore" aria-labelledby="h-explore">
+  <div class="explore-head">
+    <h2 id="h-explore">Ce que j'explore</h2>
+    <p class="explore-badge"><span class="explore-dot" aria-hidden="true"></span>Ouverture : janvier 2027</p>
+  </div>
+  <p class="explore-intro">Trois prestations pour rendre l'accessibilité concrète, avant, pendant et après un projet.</p>
+  <ul class="explore-cards">
+      <li class="explore-card">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-5-5"></path><path d="M8 11l2 2 4-4"></path></svg></span>
+        <h3>Diagnostic d'accessibilité</h3>
+        <p>Passer un site, une application ou un document au crible, du point de vue des personnes qui l'utilisent. Un rapport classé par impact, lisible par toute l'équipe, sur tous les écrans.</p>
+      </li>
+      <li class="explore-card">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path><path d="M9 14l2 2 4-4"></path></svg></span>
+        <h3>Déclaration d'accessibilité</h3>
+        <p>Une déclaration prête à publier, qui dit honnêtement ce qui fonctionne, ce qui bloque encore et ce qui est prévu, avec une date de correction.</p>
+      </li>
+      <li class="explore-card">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="15" rx="2"></rect><path d="M3 9h18"></path><path d="M7 13h6"></path><path d="M7 16h3"></path></svg></span>
+        <h3>Vérification de prototype</h3>
+        <p>Relecture(s) d'une maquette ou d'un prototype en cours de projet, pour corriger l'accessibilité tant que ça ne coûte presque rien.</p>
+      </li>
   </ul>
-</section>
-
-<section class="blog-teaser mp-card" aria-labelledby="h-blog">
-  <h2 id="h-blog">Sur le blog</h2>
-  <ul class="blog-grid">
-    <li>
-      <a class="blog-card" href="{{nav.blog}}accessibilite-pdf-5-conseils/">
-        <h3>Accessibilité PDF : 5 conseils qui font écho</h3>
-        <p>Quelles que soient vos raisons, vous en avez forcément une bonne
-          pour améliorer l'accessibilité de vos PDF.</p>
-      </a>
-    </li>
-    <li>
-      <a class="blog-card" href="{{nav.blog}}cv-les-yeux-fermes/">
-        <h3>Et si vous lisiez votre CV les yeux fermés ?</h3>
-        <p>Pourquoi un CV accessible passe mieux les filtres automatiques, et
-          pourquoi ça ne concerne pas que les personnes handicapées.</p>
-      </a>
-    </li>
-    <li>
-      <a class="blog-card" href="{{nav.blog}}essayer-evoluer-recommencer/">
-        <h3>Essayer, évoluer, recommencer</h3>
-        <p>Évoluer, c'est bien. Mettre à profit ce qu'on a appris, c'est
-          encore mieux : retour sur un de mes anciens projets.</p>
-      </a>
-    </li>
-  </ul>
-  <div class="button-row">
-    <a class="button button-ghost" href="{{nav.blog}}">Tous les articles</a>
+  <div class="explore-aside">
+    <p class="explore-eyebrow">Et à côté</p>
+    <ul class="explore-aside-list">
+      <li>
+        <span class="icon-chip icon-chip--line"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg></span>
+        <div>
+          <h3>Écriture de contenu</h3>
+          <p>Articles, guides et documentation sur l'accessibilité, en français et en anglais. Une partie est publiée ici, sur le blog.</p>
+        </div>
+      </li>
+      <li>
+        <span class="icon-chip icon-chip--line"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8l-4 4 4 4"></path><path d="M16 8l4 4-4 4"></path><path d="M13.5 5l-3 14"></path></svg></span>
+        <div>
+          <h3>Le Lab, en code ouvert</h3>
+          <p>Des outils d'accessibilité ou de pédagogie qui partent dans beaucoup de directions. Leur code est ouvert et réutilisable.</p>
+          <a href="https://github.com/VesperLab-A11Y">Voir le code sur GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (site externe)</span></a>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="lab-teaser mp-card mp-card--lab" aria-labelledby="h-lab">
-  <h2 id="h-lab">Le Lab</h2>
-  <p>Les outils bilingues que je construis pour travailler, publiés en libre
-    accès, accessibles et réutilisables.</p>
-  <ul class="lab-items">
-    <li>
-      <h3>Vesper Toolkit</h3>
-      <p>Une collection de bookmarklets à glisser dans la barre de favoris.
-        Scan axe-core, vérification des liens, des images et des étiquettes
-        de formulaire, sélecteur CSS, et d'autres ajouts réguliers dans la
-        boîte à outils.</p>
-    </li>
-    <li>
-      <h3>Vesper Library</h3>
-      <p>Une bibliothèque de composants d'interface accessibles, testés au
-        lecteur d'écran, avec le code et l'explication de ce qui les rend
-        utilisables.</p>
-    </li>
-    <li>
-      <h3>Vesper Compass et Sonar</h3>
-      <p>Les 87 critères traduits et documentés, en accès libre. La base de
-        tous les outils du Lab, enrichie au fil des audits.</p>
-    </li>
-  </ul>
-  <a class="button" href="{{nav.lelab}}">Explorer le Lab</a>
-</section>
+<section class="dern" aria-labelledby="h-dernierement">
+  <h2 id="h-dernierement">Dernièrement</h2>
 
-<section class="about-teaser mp-card" aria-labelledby="h-about">
-  <h2 id="h-about">Qui je suis</h2>
-  <p>Ambulancière pendant cinq ans, j'ai étudié la sociologie et les biais du
-    milieu médical depuis la salle de garde, puis la conception et le
-    développement web. Toutes mes casquettes ont le même fil conducteur : qui
-    sont les invisibles, comment les a-t-on effacés, et comment rallumer ce
-    qu'on a éteint.</p>
-  <p>Vesper Lab est né de ces angles morts, et de l'envie d'y voir clair. Je
-    travaille depuis Montréal, en français et en anglais.</p>
-  <a class="button button-ghost" href="{{nav.lelab}}#derriere-le-clavier">Rencontrer Vesper</a>
-</section>
-
-<section class="contact-teaser mp-card" aria-labelledby="h-contact">
-  <h2 id="h-contact">Rester en contact</h2>
-  <p>J'écris sur l'accessibilité, les outils que je construis et ce que
-    j'apprends en chemin.</p>
-  <div class="button-row">
-    <a class="button button-ghost" href="/blog/feed.xml">S'abonner au flux RSS</a>
-    <a class="button" href="{{nav.contact}}">Me contacter</a>
+  <div class="dern-block">
+    <div class="dern-head">
+      <h3>Sur le blog</h3>
+      <a href="{{nav.blog}}">Explorer le blog</a>
+    </div>
+    <ul class="dern-cards">
+<!--dernierement:blog-->
+<!--/dernierement:blog-->
+    </ul>
   </div>
-  <p class="contact-note">Ce site est audité selon les critères WCAG 2.2. Ses
-    limites connues sont documentées dans sa
+
+  <div class="dern-block">
+    <div class="dern-head">
+      <h3>Dans le Lab</h3>
+      <a href="{{nav.lelab}}">Explorer le Lab</a>
+    </div>
+    <ul class="dern-cards">
+      <li class="dern-card dern-card--lab">
+        <h4><a href="https://toolkit.vesperlab.dev/">Vesper Toolkit <span aria-hidden="true">↗</span><span class="visually-hidden"> (site externe)</span></a></h4>
+        <p class="dern-desc">Des bookmarklets à glisser dans la barre de favoris : scan axe-core, liens, images, étiquettes de formulaire.</p>
+      </li>
+      <li class="dern-card dern-card--lab">
+        <h4><a href="https://library.vesperlab.dev/">Vesper Library <span aria-hidden="true">↗</span><span class="visually-hidden"> (site externe)</span></a></h4>
+        <p class="dern-desc">Des composants d'interface accessibles, testés au lecteur d'écran, avec le code et l'explication.</p>
+      </li>
+      <li class="dern-card dern-card--lab">
+        <h4><a href="https://compass.vesperlab.dev/">Vesper Compass et Sonar <span aria-hidden="true">↗</span><span class="visually-hidden"> (site externe)</span></a></h4>
+        <p class="dern-desc">Les critères WCAG traduits et documentés, en accès libre. La base de tous les outils du Lab.</p>
+      </li>
+    </ul>
+  </div>
+
+  <div class="dern-block dern-critere" data-critere-slot="home" data-week="">
+<!--dernierement:critere-->
+<!--/dernierement:critere-->
+  </div>
+<!--dernierement:config-->
+<!--/dernierement:config-->
+</section>
+
+<div class="home-duo">
+  <section class="about-teaser mp-card" aria-labelledby="h-about">
+    <h2 id="h-about">Qui je suis</h2>
+    <p>Ambulancière pendant cinq ans, j'ai étudié la sociologie, puis la conception et le développement web. Le fil conducteur : qui sont les invisibles, et comment rallumer ce qu'on a éteint.</p>
+    <a class="button button-ghost" href="{{nav.lelab}}">À propos de Vesper Lab</a>
+  </section>
+
+  <section class="contact-teaser mp-card mp-card--lab" aria-labelledby="h-contact">
+    <h2 id="h-contact">Rester en contact</h2>
+    <p>Un projet pour 2027 ? Écrivez-moi dès maintenant pour en parler, ou découvrez <a href="{{nav.contact}}#h-suivre">mes réseaux sociaux</a>. Et pour suivre ce que j'écris et ce que je construis, il y a le flux RSS.</p>
+    <div class="button-row">
+      <a class="button" href="{{nav.contact}}">Me contacter</a>
+      <a class="button button-ghost" href="/blog/feed.xml">S'abonner au flux RSS</a>
+    </div>
+    <p class="contact-note">Ce site est audité selon les critères WCAG 2.2. Ses limites connues sont documentées dans sa
     <a href="{{nav.declaration}}">déclaration d'accessibilité</a>.</p>
-</section>
+  </section>
+</div>

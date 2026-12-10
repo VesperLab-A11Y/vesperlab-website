@@ -144,12 +144,55 @@
         </form>
       </div>
     </div>
-    <p class="visually-hidden" id="blog-search-status" role="status" aria-live="polite"></p>
   </div>
   </div>
 </section>
+<div class="blog-filters" role="group" aria-label="Filtrer le mur" hidden>
+  <button type="button" class="blog-filter" data-filter="all" aria-pressed="true">Tout</button>
+  <button type="button" class="blog-filter" data-filter="articles" aria-pressed="false">Articles</button>
+  <button type="button" class="blog-filter" data-filter="actus" aria-pressed="false">Actus</button>
+  <button type="button" class="blog-filter" data-filter="notes" aria-pressed="false">Notes et trouvailles</button>
+  <button type="button" class="blog-filter" data-filter="compass" aria-pressed="false">Critère de la semaine</button>
+</div>
+<p class="visually-hidden" id="blog-search-status" role="status" aria-live="polite" data-msg-one="1 résultat." data-msg-many="{n} résultats." data-msg-none="Aucun résultat."></p>
 <ul class="blog-gallery">
-  <li class="blog-entry mp-card" data-search="réinventer l'exportation le pdf reste le format d'échange, mais le rendre accessible tient du parcours du combattant. et si on partait du html, qu'on lit tous les jours, pour en faire la source de nos exportations ? réflexions pdf html exportation documents">
+  <li class="blog-entry blog-entry--actu mp-card" id="compass-en-ligne" data-type="actu" data-group="actus" data-search="vesper compass est en ligne les critères wcag 2.2 en clair, bilingues, avec une piste de correction et les publics concernés. nouvel outil">
+    <div class="blog-entry-body">
+      <div class="actu-head"><p class="blog-kicker">Actu · Nouvel outil</p><span class="actu-stamp">Nouveau</span></div>
+      <h2>Vesper Compass est en ligne</h2>
+      <p class="blog-entry-desc">Les critères WCAG 2.2 en clair, bilingues, avec une piste de correction et les publics concernés.</p>
+      <p class="post-meta">Épinglé · <time datetime="2026-09-11">11 septembre 2026</time></p>
+    </div>
+  </li>
+  <li class="blog-entry blog-entry--critere blog-entry--wide mp-card" id="critere-semaine" data-type="critere" data-group="compass" data-critere-slot="blog" data-week="0" data-search="1.4.6 contraste (amélioré)">
+    <div class="blog-entry-body critere">
+      <div class="critere-head"><p class="blog-kicker">Critère de la semaine · du 7 au 13 déc.</p><p class="critere-source">Fiche tirée de Vesper Compass</p></div>
+      <div class="critere-title"><span class="critere-num">1.4.6</span><h2 id="critere-titre">Contraste (amélioré)</h2><span class="entry-badge">Niveau AAA</span></div>
+      <div class="critere-cols">
+        <div><h3>Ce que disent les WCAG</h3><p>Un niveau de contraste renforcé, soit 7:1 pour le texte courant, peut être appliqué pour une lisibilité optimale, au-delà du minimum requis en AA.</p></div>
+        <div><h3>En clair</h3><p>C'est la version exigeante de la règle de contraste. Un écart de luminosité encore plus large, soit 7:1 pour le texte courant, rend la lecture confortable pour les personnes qui ont une basse vision marquée, au-delà du seuil minimal.</p></div>
+      </div>
+      <div class="critere-tags"><h3>Concerne</h3><ul><li class="entry-badge">Malvoyant</li><li class="entry-badge">Daltonisme</li></ul></div>
+      <div class="critere-foot"><a class="button" href="https://compass.vesperlab.dev/">Ouvrir la fiche dans Compass <span aria-hidden="true">↗</span></a> <a href="/le-lab/outils/">Découvrir les outils Vesper</a></div>
+    </div>
+  </li>
+  <li class="blog-entry blog-entry--note mp-card" id="preparation-cpacc" data-type="en-cours" data-group="notes" data-search="je prépare la certification cpacc ce que j'en retiens arrive ici au fil de l'eau.">
+    <div class="blog-entry-body">
+      <p class="blog-kicker">Post-it · En cours</p>
+      <h2>Je prépare la certification CPACC</h2>
+      <p class="blog-entry-desc">Ce que j'en retiens arrive ici au fil de l'eau.</p>
+      <p class="post-meta">Mis à jour le <time datetime="2026-12-10">10 décembre 2026</time></p>
+    </div>
+  </li>
+  <li class="blog-entry blog-entry--a-paraitre mp-card" id="chauve-souris-linkedin" data-type="a-paraitre" data-group="notes" data-search="une chauve-souris sur linkedin en cours de relecture.">
+    <div class="blog-entry-body">
+      <p class="blog-kicker">À paraître</p>
+      <h2>Une chauve-souris sur LinkedIn</h2>
+      <p class="blog-entry-desc">En cours de relecture.</p>
+      <p class="blog-entry-desc">Me prévenir à la sortie : <a href="/blog/feed.xml">flux RSS</a> ou <a href="mailto:contact@vesperlab.dev?subject=Pr%C3%A9venez-moi%20%3A%20Une%20chauve-souris%20sur%20LinkedIn">par courriel</a></p>
+    </div>
+  </li>
+  <li class="blog-entry blog-entry--wide mp-card" data-type="article" data-group="articles" data-search="réinventer l'exportation le pdf reste le format d'échange, mais le rendre accessible tient du parcours du combattant. et si on partait du html, qu'on lit tous les jours, pour en faire la source de nos exportations ? réflexions pdf html exportation documents">
     <div class="blog-entry-image"><img src="/assets/img/blog/reinventer-exportation/mdn-playground.png" alt="" loading="lazy"></div>
     <div class="blog-entry-body">
       <span class="entry-badge entry-badge--category">Réflexions</span>
@@ -164,7 +207,7 @@
       </ul>
     </div>
   </li>
-  <li class="blog-entry mp-card" data-search="essayer, évoluer, recommencer évoluer, c'est bien. mettre à profit ce qu'on a appris, c'est encore mieux. je prends le temps de corriger un de mes anciens projets, et voici ce que j'ai trouvé. retour d'expérience pdf indesign jeux">
+  <li class="blog-entry mp-card" data-type="article" data-group="articles" data-search="essayer, évoluer, recommencer évoluer, c'est bien. mettre à profit ce qu'on a appris, c'est encore mieux. je prends le temps de corriger un de mes anciens projets, et voici ce que j'ai trouvé. retour d'expérience pdf indesign jeux">
     <div class="blog-entry-body">
       <span class="entry-badge entry-badge--category">Retour d'expérience</span>
       <h2><a href="/blog/essayer-evoluer-recommencer/">Essayer, évoluer, recommencer</a></h2>
@@ -177,7 +220,7 @@
       </ul>
     </div>
   </li>
-  <li class="blog-entry mp-card" data-search="et si vous lisiez votre cv les yeux fermés ? pourquoi un cv accessible passe mieux les filtres automatiques, et pourquoi ça ne concerne pas que les personnes handicapées. réflexions emploi lecteurs d'écran recrutement">
+  <li class="blog-entry mp-card" data-type="article" data-group="articles" data-search="et si vous lisiez votre cv les yeux fermés ? pourquoi un cv accessible passe mieux les filtres automatiques, et pourquoi ça ne concerne pas que les personnes handicapées. réflexions emploi lecteurs d'écran recrutement">
     <div class="blog-entry-body">
       <span class="entry-badge entry-badge--category">Réflexions</span>
       <h2><a href="/blog/cv-les-yeux-fermes/">Et si vous lisiez votre CV les yeux fermés ?</a></h2>
@@ -190,7 +233,7 @@
       </ul>
     </div>
   </li>
-  <li class="blog-entry mp-card" data-search="accessibilité pdf : 5 conseils qui font écho quelles que soient vos raisons, vous en avez forcément une bonne pour améliorer l'accessibilité de vos pdf. guide pratique pdf documents bureautique">
+  <li class="blog-entry mp-card" data-type="article" data-group="articles" data-search="accessibilité pdf : 5 conseils qui font écho quelles que soient vos raisons, vous en avez forcément une bonne pour améliorer l'accessibilité de vos pdf. guide pratique pdf documents bureautique">
     <div class="blog-entry-body">
       <span class="entry-badge entry-badge--category">Guide pratique</span>
       <h2><a href="/blog/accessibilite-pdf-5-conseils/">Accessibilité PDF : 5 conseils qui font écho</a></h2>
@@ -204,6 +247,7 @@
     </div>
   </li>
 </ul>
+<script type="application/json" id="critere-config">{"lang":"fr","labels":{"kicker":"Critère de la semaine","source":"Fiche tirée de Vesper Compass","level":"Niveau","wcag":"Ce que disent les WCAG","plain":"En clair","concerns":"Concerne","open":"Ouvrir la fiche dans Compass","tools":"Découvrir les outils Vesper","homeTitle":"Le critère de la semaine","via":"via","more":"En savoir plus","moreSr":"sur le critère"},"compassHref":"https://compass.vesperlab.dev/","toolsHref":"/le-lab/outils/","blogHref":"/blog/#critere-semaine","dataUrl":"/assets/data/compass-critere.json"}</script>
 </main>
 
 <footer class="mp-footer">
@@ -322,5 +366,6 @@
 <script defer src="/assets/js/entries.js"></script>
 <script defer src="/assets/js/blog-search.js"></script>
 <script defer src="/assets/js/lightbox.js"></script>
+<script type="module" src="/assets/js/critere-semaine.js"></script>
 </body>
 </html>

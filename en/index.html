@@ -123,11 +123,10 @@
 <main id="main" tabindex="-1">
 <!-- Fragment de contenu EN : intérieur de <main>. Assemblé par scripts/build-site.mjs.
      Traduction du FR (src/pages/accueil.html) : rédigée directement en
-     anglais, pas mot-à-mot (voir STYLE-redaction-publique.md). Bloc "From
-     the blog" : mêmes 3 articles que le FR, titres laissés en français (pas
-     de titre anglais officiel tant que l'article lui-même n'est pas traduit
-     — /en/blog/<slug>/ résout vers /en/blog/<slug>/, qui affiche le
-     contenu FR + bandeau de traduction), description courte traduite. -->
+     anglais, pas mot-à-mot (voir STYLE-redaction-publique.md). Les paires de
+     marqueurs « dernierement:xxx » sont remplies par scripts/build-blog.mjs. Les titres
+     d'articles non traduits restent en français (/en/blog/<slug>/ résout vers
+     /en/blog/<slug>/, qui affiche le contenu FR + bandeau de traduction). -->
 
 <section class="hero">
   <h1>Darkness closes nothing to those who know how to <em>listen</em>.</h1>
@@ -140,111 +139,139 @@
   </div>
 </section>
 
-<section class="offer mp-card" aria-labelledby="h-explore">
-  <h2 id="h-explore">What I explore</h2>
-  <ul class="offer-list">
-    <li>
-      <p><strong>Accessibility diagnostic</strong> · Audit a website or app
-        from the standpoint of what the people using it actually experience.
-        Rank issues by impact, not by order of appearance.</p>
-      <p class="offer-note">A report the whole team can read, not just the
-        people who write the code.</p>
-    </li>
-    <li>
-      <p><strong>Accessible documents</strong> · Review and tag Word files,
-        slide decks, and PDFs so they stay usable once downloaded.</p>
-      <p class="offer-note">The least visible part of accessibility, and one
-        of the most overlooked.</p>
-    </li>
-    <li>
-      <p><strong>WCAG conformance</strong> · The reference criteria, one by
-        one: what each changes in practice, and how to document it without
-        jargon.</p>
-      <p class="offer-note">What I learn while preparing my CPACC
-        certification gets published on the blog as it happens.</p>
-    </li>
+<section class="explore" aria-labelledby="h-explore">
+  <div class="explore-head">
+    <h2 id="h-explore">What I explore</h2>
+    <p class="explore-badge"><span class="explore-dot" aria-hidden="true"></span>Opening: January 2027</p>
+  </div>
+  <p class="explore-intro">Three services that make accessibility concrete, before, during and after a project.</p>
+  <ul class="explore-cards">
+      <li class="explore-card">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-5-5"></path><path d="M8 11l2 2 4-4"></path></svg></span>
+        <h3>Accessibility diagnostic</h3>
+        <p>Put a website, an app or a document through its paces, from the standpoint of the people who use it. A report ranked by impact, readable by the whole team, on every screen.</p>
+      </li>
+      <li class="explore-card">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path><path d="M9 14l2 2 4-4"></path></svg></span>
+        <h3>Accessibility statement</h3>
+        <p>A statement ready to publish, which says honestly what works, what still gets in the way and what is planned, with a fix date.</p>
+      </li>
+      <li class="explore-card">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="15" rx="2"></rect><path d="M3 9h18"></path><path d="M7 13h6"></path><path d="M7 16h3"></path></svg></span>
+        <h3>Prototype review</h3>
+        <p>A review of a mockup or prototype while the project is under way, to fix accessibility while it costs almost nothing.</p>
+      </li>
   </ul>
-</section>
-
-<section class="blog-teaser mp-card" aria-labelledby="h-blog">
-  <h2 id="h-blog">From the blog</h2>
-  <ul class="blog-grid">
-    <li>
-      <a class="blog-card" href="/en/blog/accessibilite-pdf-5-conseils/">
-        <h3>Accessibilité PDF : 5 conseils qui font écho</h3>
-        <p>Five practical tips for making your PDFs accessible, whatever
-          your reason for caring.</p>
-      </a>
-    </li>
-    <li>
-      <a class="blog-card" href="/en/blog/cv-les-yeux-fermes/">
-        <h3>Et si vous lisiez votre CV les yeux fermés ?</h3>
-        <p>Why an accessible résumé clears automated filters more easily
-          — and it's not just about disability.</p>
-      </a>
-    </li>
-    <li>
-      <a class="blog-card" href="/en/blog/essayer-evoluer-recommencer/">
-        <h3>Essayer, évoluer, recommencer</h3>
-        <p>Evolving is good. Putting what you learned to use is even
-          better: revisiting one of my old projects.</p>
-      </a>
-    </li>
-  </ul>
-  <div class="button-row">
-    <a class="button button-ghost" href="/en/blog/">All articles</a>
+  <div class="explore-aside">
+    <p class="explore-eyebrow">On the side</p>
+    <ul class="explore-aside-list">
+      <li>
+        <span class="icon-chip icon-chip--line"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg></span>
+        <div>
+          <h3>Content writing</h3>
+          <p>Articles, guides and documentation on accessibility, in French and English. Some of it is published here, on the blog.</p>
+        </div>
+      </li>
+      <li>
+        <span class="icon-chip icon-chip--line"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8l-4 4 4 4"></path><path d="M16 8l4 4-4 4"></path><path d="M13.5 5l-3 14"></path></svg></span>
+        <div>
+          <h3>The Lab, open source</h3>
+          <p>Accessibility and teaching tools that head off in many directions. Their code is open and reusable.</p>
+          <a href="https://github.com/VesperLab-A11Y">See the code on GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="lab-teaser mp-card mp-card--lab" aria-labelledby="h-lab">
-  <h2 id="h-lab">The Lab</h2>
-  <p>Bilingual tools I build for my own work, published in the open,
-    accessible, and reusable.</p>
-  <ul class="lab-items">
-    <li>
-      <h3>Vesper Toolkit</h3>
-      <p>A set of bookmarklets you drag into your bookmarks bar: an axe-core
-        scan, link/image/form-label checks, a CSS selector, and new
-        additions as they come.</p>
-    </li>
-    <li>
-      <h3>Vesper Library</h3>
-      <p>A library of accessible interface components, tested with a screen
-        reader, with the code and an explanation of what makes each one
-        usable.</p>
-    </li>
-    <li>
-      <h3>Vesper Compass and Sonar</h3>
-      <p>All 87 criteria translated and documented, freely available. The
-        base every Lab tool builds on, growing with each audit.</p>
-    </li>
-  </ul>
-  <a class="button" href="/en/the-lab/">Explore the Lab</a>
-</section>
+<section class="dern" aria-labelledby="h-dernierement">
+  <h2 id="h-dernierement">Lately</h2>
 
-<section class="about-teaser mp-card" aria-labelledby="h-about">
-  <h2 id="h-about">Who I am</h2>
-  <p>Five years as a paramedic, I studied sociology and the biases of the
-    medical field from the break room, then moved into web design and
-    development. Every hat I've worn traces back to the same thread: who
-    goes unseen, how they got erased, and how to switch the light back on.</p>
-  <p>Vesper Lab grew out of those blind spots, and the wish to see clearly.
-    I work from Montréal, in French and English.</p>
-  <a class="button button-ghost" href="/en/the-lab/#behind-the-keyboard">Meet Vesper</a>
-</section>
-
-<section class="contact-teaser mp-card" aria-labelledby="h-contact">
-  <h2 id="h-contact">Stay in touch</h2>
-  <p>I write about accessibility, the tools I build, and what I learn along
-    the way.</p>
-  <div class="button-row">
-    <a class="button button-ghost" href="/blog/feed.xml">Subscribe to the RSS feed</a>
-    <a class="button" href="/en/contact/">Make contact</a>
+  <div class="dern-block">
+    <div class="dern-head">
+      <h3>On the blog</h3>
+      <a href="/en/blog/">Explore the blog</a>
+    </div>
+    <ul class="dern-cards">
+<!--dernierement:blog-->
+<li class="dern-card dern-card--actu blog-entry--actu">
+  <p class="blog-kicker">Latest news</p>
+  <h4><a href="/en/blog/#compass-en-ligne">Vesper Compass is live</a></h4>
+  <p class="dern-desc">The WCAG 2.2 criteria in plain words, bilingual, with a fix suggestion and the people affected.</p>
+  <p class="post-meta"><time datetime="2026-09-11">September 11, 2026</time></p>
+</li>
+<li class="dern-card dern-card--article">
+  <p class="blog-kicker">Article</p>
+  <h4><a href="/en/blog/essayer-evoluer-recommencer/">Essayer, évoluer, recommencer</a></h4>
+  <p class="dern-desc">Évoluer, c'est bien. Mettre à profit ce qu'on a appris, c'est encore mieux. Je prends le temps de corriger un de mes anciens projets, et voici ce que j'ai trouvé.</p>
+  <p class="post-meta"><time datetime="2026-09-17">September 17, 2026</time></p>
+</li>
+<li class="dern-card dern-card--article">
+  <p class="blog-kicker">Latest article</p>
+  <h4><a href="/en/blog/reinventer-exportation/">Réinventer l'exportation</a></h4>
+  <p class="dern-desc">Le PDF reste LE format d'échange, mais le rendre accessible tient du parcours du combattant. Et si on partait du HTML, qu'on lit tous les jours, pour en faire la source de nos exportations ?</p>
+  <p class="post-meta"><time datetime="2026-10-09">October 9, 2026</time></p>
+</li>
+<!--/dernierement:blog-->
+    </ul>
   </div>
-  <p class="contact-note">This site is audited against WCAG 2.2 criteria.
-    Its known limitations are documented in its
+
+  <div class="dern-block">
+    <div class="dern-head">
+      <h3>In the Lab</h3>
+      <a href="/en/the-lab/">Explore the Lab</a>
+    </div>
+    <ul class="dern-cards">
+      <li class="dern-card dern-card--lab">
+        <h4><a href="https://toolkit.vesperlab.dev/">Vesper Toolkit <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a></h4>
+        <p class="dern-desc">Bookmarklets to drag into your bookmarks bar: axe-core scan, links, images, form labels.</p>
+      </li>
+      <li class="dern-card dern-card--lab">
+        <h4><a href="https://library.vesperlab.dev/">Vesper Library <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a></h4>
+        <p class="dern-desc">Accessible interface components, tested with a screen reader, with the code and the explanation.</p>
+      </li>
+      <li class="dern-card dern-card--lab">
+        <h4><a href="https://compass.vesperlab.dev/?lang=en">Vesper Compass and Sonar <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a></h4>
+        <p class="dern-desc">The WCAG criteria translated and documented, freely available. The base of every Lab tool.</p>
+      </li>
+    </ul>
+  </div>
+
+  <div class="dern-block dern-critere" data-critere-slot="home" data-week="0">
+<!--dernierement:critere-->
+<div class="dern-head"><h3>Criterion of the week</h3><p class="dern-meta">Dec 7 to 13 · via <a href="https://compass.vesperlab.dev/?lang=en">Vesper Compass <span aria-hidden="true">↗</span></a></p></div>
+<div class="dern-critere-card">
+  <div class="dern-critere-id"><span class="critere-num">1.4.6</span><h4>Contrast (Enhanced)</h4><span class="entry-badge">Level AAA</span></div>
+  <div class="dern-critere-body">
+    <p><strong>In plain words :</strong> This is the demanding version of the contrast rule. An even wider difference in brightness, 7:1 for body text, makes reading comfortable for people with significant low vision, beyond the minimum bar.</p>
+    <div class="dern-critere-foot"><ul aria-label="Affects"><li class="entry-badge">Low vision</li><li class="entry-badge">Colour blindness</li></ul><a class="button button-ghost" href="/en/blog/#critere-semaine">Learn more<span class="visually-hidden"> about criterion 1.4.6</span></a></div>
+  </div>
+</div>
+<!--/dernierement:critere-->
+  </div>
+<!--dernierement:config-->
+<script type="application/json" id="critere-config">{"lang":"en","labels":{"kicker":"Criterion of the week","source":"Page from Vesper Compass","level":"Level","wcag":"What the WCAG say","plain":"In plain words","concerns":"Affects","open":"Open the page in Compass","tools":"Discover the Vesper tools","homeTitle":"Criterion of the week","via":"via","more":"Learn more","moreSr":"about criterion"},"compassHref":"https://compass.vesperlab.dev/?lang=en","toolsHref":"/en/the-lab/tools/","blogHref":"/en/blog/#critere-semaine","dataUrl":"/assets/data/compass-critere.json"}</script>
+<!--/dernierement:config-->
+</section>
+
+<div class="home-duo">
+  <section class="about-teaser mp-card" aria-labelledby="h-about">
+    <h2 id="h-about">Who I am</h2>
+    <p>Five years as a paramedic, I studied sociology, then web design and development. The common thread: who goes unseen, and how to switch the light back on.</p>
+    <a class="button button-ghost" href="/en/the-lab/">About Vesper Lab</a>
+  </section>
+
+  <section class="contact-teaser mp-card mp-card--lab" aria-labelledby="h-contact">
+    <h2 id="h-contact">Stay in touch</h2>
+    <p>A project for 2027? Write to me now to talk it over, or find <a href="/en/contact/#h-follow">my social networks</a>. And to follow what I write and build, there is the RSS feed.</p>
+    <div class="button-row">
+      <a class="button" href="/en/contact/">Make contact</a>
+      <a class="button button-ghost" href="/blog/feed.xml">Subscribe to the RSS feed</a>
+    </div>
+    <p class="contact-note">This site is audited against WCAG 2.2 criteria. Its known limitations are documented in its
     <a href="/en/accessibility-statement/">accessibility statement</a>.</p>
-</section>
+  </section>
+</div>
 </main>
 
 <footer class="mp-footer">
@@ -363,5 +390,6 @@
 <script defer src="/assets/js/entries.js"></script>
 <script defer src="/assets/js/blog-search.js"></script>
 <script defer src="/assets/js/lightbox.js"></script>
+<script type="module" src="/assets/js/critere-semaine.js"></script>
 </body>
 </html>

@@ -45,9 +45,11 @@
 // — le reste du script ne change pas.
 // ============================================================================
 
-import { readdirSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, read, render, i18nVars, OG_LOCALE, renderTranslationBanner } from './lib/template.mjs';
+import { currentCriterion, weekNumber, renderCritereBlog, renderCritereHome } from '../assets/js/critere-calcul.js';
+import { postType, hasPage, inFeed, splitPinned, pickLatest, renderCard, renderHomeCard } from './lib/blog-cards.mjs';
 import { esc, mdToHtml, parsePost, renderToc, renderResources, renderCta, renderBackLink, renderArticle } from './lib/blog-content.mjs';
 
 const site = JSON.parse(read('src/site.json'));
@@ -56,16 +58,39 @@ const layout = read('src/partials/layout.html');
 const blogPage = site.pages.find((p) => p.key === 'blog');
 const backIcon = read('assets/icons/back-arrow.svg').trim();
 const DATE_FMT = { fr: 'fr-CA', en: 'en-CA' };
+const compassData = JSON.parse(read('assets/data/compass-critere.json'));
+const CONTACT_EMAIL = 'contact@vesperlab.dev'; // « Me prévenir à la sortie »
 const LABEL = {
   fr: {
     published: 'Publié le', updated: 'Mis à jour le', empty: 'Aucun article pour le moment.',
     toc: 'Sommaire', callout: 'Zoom sur…', resources: 'Ressources',
     back: 'Tous les articles', ctaText: 'Une question, une remarque ? Contactez-moi.', ctaHref: '/contact/',
+    // Cartes du mur (voir lib/blog-cards.mjs)
+    actu: 'Actu', pinned: 'Épinglé', note: 'Post-it · En cours', updated2: 'Mis à jour le',
+    trouvaille: 'Trouvaille', external: 'site externe', aParaitre: 'À paraître',
+    notify: 'Me prévenir à la sortie :', rss: 'flux RSS', or: 'ou', byMail: 'par courriel',
+    mailSubject: 'Prévenez-moi : ',
+    latestActu: 'Dernière actu', latestTrouvaille: 'Dernière trouvaille', latestArticle: 'Dernier article', article: 'Article',
+    filtersLabel: 'Filtrer le mur',
+    filters: { all: 'Tout', articles: 'Articles', actus: 'Actus', notes: 'Notes et trouvailles', compass: 'Critère de la semaine' },
+    msgOne: '1 résultat.', msgMany: '{n} résultats.', msgNone: 'Aucun résultat.',
+    critere: { kicker: 'Critère de la semaine', source: 'Fiche tirée de Vesper Compass', level: 'Niveau', wcag: 'Ce que disent les WCAG', plain: 'En clair', concerns: 'Concerne', open: 'Ouvrir la fiche dans Compass', tools: 'Découvrir les outils Vesper', homeTitle: 'Le critère de la semaine', via: 'via', more: 'En savoir plus', moreSr: 'sur le critère' },
+    compassHref: 'https://compass.vesperlab.dev/', toolsHref: '/le-lab/outils/',
   },
   en: {
     published: 'Published', updated: 'Updated', empty: 'No articles yet.',
     toc: 'Table of contents', callout: 'A closer look', resources: 'Resources',
     back: 'All articles', ctaText: 'Questions or comments? Get in touch.', ctaHref: '/en/contact/',
+    actu: 'News', pinned: 'Pinned', note: 'Sticky note · In progress', updated2: 'Updated',
+    trouvaille: 'Find', external: 'external site', aParaitre: 'Coming soon',
+    notify: 'Get notified when it is out:', rss: 'RSS feed', or: 'or', byMail: 'by email',
+    mailSubject: 'Let me know: ',
+    latestActu: 'Latest news', latestTrouvaille: 'Latest find', latestArticle: 'Latest article', article: 'Article',
+    filtersLabel: 'Filter the wall',
+    filters: { all: 'All', articles: 'Articles', actus: 'News', notes: 'Notes and finds', compass: 'Criterion of the week' },
+    msgOne: '1 result.', msgMany: '{n} results.', msgNone: 'No results.',
+    critere: { kicker: 'Criterion of the week', source: 'Page from Vesper Compass', level: 'Level', wcag: 'What the WCAG say', plain: 'In plain words', concerns: 'Affects', open: 'Open the page in Compass', tools: 'Discover the Vesper tools', homeTitle: 'Criterion of the week', via: 'via', more: 'Learn more', moreSr: 'about criterion' },
+    compassHref: 'https://compass.vesperlab.dev/?lang=en', toolsHref: '/en/the-lab/tools/',
   },
 };
 
@@ -115,8 +140,25 @@ for (const lang of ['fr', 'en']) {
   const blogRoot = blogPage[lang].path; // /blog/ ou /en/blog/
   const L = LABEL[lang];
 
-  // Pages d'articles
+  // Pages d'articles (les autres types n'ont pas de page : voir lib/blog-cards.mjs)
   for (const post of posts) {
+    const type = postType(post.meta);
+    if (!hasPage(type)) {
+      // Pas de page, mais présent dans le flux RSS (FR) : actu -> la carte sur
+      // le mur, trouvaille -> le lien externe.
+      if (lang === 'fr' && inFeed(type)) {
+        const link = type === 'trouvaille' ? post.meta.lien : `https://vesperlab.dev${blogRoot}#${post.slug}`;
+        feedItems.push(
+          `  <item>\n    <title>${esc(post.meta.title || post.slug)}</title>\n` +
+          `    <link>${esc(link)}</link>\n` +
+          `    <guid isPermaLink="false">vesperlab-${post.slug}</guid>\n` +
+          `    <pubDate>${new Date(post.date + 'T12:00:00Z').toUTCString()}</pubDate>\n` +
+          (post.meta.description ? `    <description>${esc(post.meta.description)}</description>\n` : '') +
+          `  </item>`
+        );
+      }
+      continue;
+    }
     const url = blogRoot + post.slug + '/';
     const human = new Date(post.date + 'T12:00:00Z').toLocaleDateString(DATE_FMT[lang], { year: 'numeric', month: 'long', day: 'numeric' });
     const { html: bodyHtml, headings } = mdToHtml(post.body, { calloutLabel: L.callout });
@@ -169,26 +211,42 @@ for (const lang of ['fr', 'en']) {
   // Page liste : galerie destructurée (voir style.css, ".blog-gallery"). Les
   // variantes de taille des cartes sont gérées en CSS pur (nth-child), pas de
   // champ à remplir dans le front matter pour ça.
-  const gallery = posts.length
-    ? `<ul class="blog-gallery">\n` + posts.map((p) => {
-        const human = new Date(p.date + 'T12:00:00Z').toLocaleDateString(DATE_FMT[lang], { year: 'numeric', month: 'long', day: 'numeric' });
-        const tags = (p.meta.tags || '').split(',').map((t) => t.trim()).filter(Boolean);
-        // data-search : texte à plat pour le filtre client (assets/js/blog-search.js),
-        // pas juste le innerText de la carte (qui inclurait la date affichée).
-        const searchText = [p.meta.title, p.meta.description, p.meta.category, tags.join(' ')]
-          .filter(Boolean).join(' ').toLowerCase();
-        return `  <li class="blog-entry mp-card" data-search="${esc(searchText)}">\n` +
-          (p.meta.image ? `    <div class="blog-entry-image"><img src="${esc(p.meta.image)}" alt="" loading="lazy"></div>\n` : '') +
-          `    <div class="blog-entry-body">\n` +
-          (p.fallback ? `      <span class="entry-badge">Not translated yet</span>\n` : '') +
-          (p.meta.category ? `      <span class="entry-badge entry-badge--category">${esc(p.meta.category)}</span>\n` : '') +
-          `      <h2><a href="${blogRoot}${p.slug}/">${esc(p.meta.title || p.slug)}</a></h2>\n` +
-          `      <p class="post-meta"><time datetime="${p.date}">${human}</time></p>\n` +
-          (p.meta.description ? `      <p class="blog-entry-desc">${esc(p.meta.description)}</p>\n` : '') +
-          (tags.length ? `      <ul class="blog-tags">\n` + tags.map((t) => `        <li class="blog-tag">${esc(t)}</li>`).join('\n') + `\n      </ul>\n` : '') +
-          `    </div>\n  </li>`;
-      }).join('\n') + `\n</ul>`
-    : `<p>${L.empty}</p>`;
+  // Ordre du mur : actu épinglée, puis (plus tard) critère de la semaine, puis
+  // tout le reste par date décroissante. Une carte article sur 7 occupe 4
+  // colonnes (choix au build, voir .blog-entry--wide dans style.css).
+  const cardCtx = {
+    labels: { ...L, updated: L.updated2 },
+    blogRoot,
+    human: (d) => new Date(d + 'T12:00:00Z').toLocaleDateString(DATE_FMT[lang], { year: 'numeric', month: 'long', day: 'numeric' }),
+    feedHref: '/blog/feed.xml',
+    mailto: (t) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(L.mailSubject + t)}`,
+  };
+  const { pinned, rest } = splitPinned(posts);
+  let articleIdx = 0;
+  const cardHtml = (p) => {
+    const wide = postType(p.meta) === 'article' && articleIdx++ % 7 === 0;
+    return '  ' + renderCard(p, { ...cardCtx, wide });
+  };
+  // Critère de la semaine : carte du jour du build (le navigateur la met à jour
+  // si la semaine a changé, voir assets/js/critere-semaine.js).
+  const critereCfg = { lang, labels: L.critere, compassHref: L.compassHref, toolsHref: L.toolsHref, tagLabels: compassData.tagLabels[lang] };
+  const nowBuild = new Date();
+  const w = currentCriterion(compassData, nowBuild);
+  const critereCard =
+    `  <li class="blog-entry blog-entry--critere blog-entry--wide mp-card" id="critere-semaine" data-type="critere" data-group="compass" data-critere-slot="blog" data-week="${weekNumber(nowBuild)}" data-search="${esc((w.id + ' ' + w.criterion.name[lang]).toLowerCase())}">\n` +
+    renderCritereBlog(w, critereCfg) + `\n  </li>`;
+  const critereConfig = `<script type="application/json" id="critere-config">${JSON.stringify({ lang, labels: L.critere, compassHref: L.compassHref, toolsHref: L.toolsHref, blogHref: blogRoot + '#critere-semaine', dataUrl: '/assets/data/compass-critere.json' }).replace(/</g, '\\u003c')}</script>`;
+  const cards = [pinned ? cardHtml(pinned) : null, critereCard, ...rest.map((p) => cardHtml(p))].filter(Boolean);
+  const gallery = `<ul class="blog-gallery">\n` + cards.join('\n') + `\n</ul>\n${critereConfig}` + (posts.length ? '' : `\n<p>${L.empty}</p>`);
+
+  // Filtres + zone d'annonce du nombre de résultats (voir assets/js/blog-search.js).
+  // Masqués sans JS (hidden) : tout reste affiché.
+  const filterBar =
+    `<div class="blog-filters" role="group" aria-label="${esc(L.filtersLabel)}" hidden>\n` +
+    Object.entries(L.filters).map(([k, label]) =>
+      `  <button type="button" class="blog-filter" data-filter="${k === 'all' ? 'all' : k}" aria-pressed="${k === 'all' ? 'true' : 'false'}">${esc(label)}</button>`
+    ).join('\n') +
+    `\n</div>\n<p class="visually-hidden" id="blog-search-status" role="status" aria-live="polite" data-msg-one="${esc(L.msgOne)}" data-msg-many="${esc(L.msgMany)}" data-msg-none="${esc(L.msgNone)}"></p>`;
 
   // L'accroche/intro vit dans src/pages/blog.html (FR) — pas dans
   // build-site.mjs, qui ne construit jamais /blog/ puisque ce script écrase
@@ -215,8 +273,29 @@ for (const lang of ['fr', 'en']) {
     pathEn: blogPage.en.path,
     langToggleHref: blogPage[other].path,
     langToggleLang: other,
-    main: `${heroHtml}\n${gallery}`,
+    main: `${heroHtml}\n${filterBar}\n${gallery}`,
   };
+  // Accueil : bloc « Dernièrement ». build-site.mjs écrit l'accueil AVANT ce
+  // script (qui seul lit les articles) : l'accueil contient donc des paires de
+  // marqueurs <!--dernierement:xxx-->…<!--/dernierement:xxx--> que l'on remplit
+  // ici, en post-traitement de index.html / en/index.html. Remplacement entre
+  // marqueurs (et pas des marqueurs seuls) pour que relancer ce script seul
+  // reste possible.
+  const homeFile = join(ROOT, lang === 'fr' ? 'index.html' : 'en/index.html');
+  if (existsSync(homeFile)) {
+    const fill = (html, key, inner) => html.replace(
+      new RegExp(`(<!--dernierement:${key}-->)[\\s\\S]*?(<!--/dernierement:${key}-->)`), (_, a, b) => `${a}\n${inner}\n${b}`);
+    let home = readFileSync(homeFile, 'utf8');
+    const picks = pickLatest(posts);
+    home = fill(home, 'blog', picks.map((p) => renderHomeCard(p, cardCtx)).join('\n'));
+    const hw = currentCriterion(compassData, nowBuild);
+    const homeCfg = { lang, labels: L.critere, compassHref: L.compassHref, toolsHref: L.toolsHref, blogHref: blogRoot + '#critere-semaine', tagLabels: compassData.tagLabels[lang] };
+    home = fill(home, 'critere', renderCritereHome(hw, homeCfg));
+    home = fill(home, 'config', critereConfig); // hors de l'emplacement : le navigateur remplace son contenu
+    home = home.replace(/data-critere-slot="home" data-week="[^"]*"/, `data-critere-slot="home" data-week="${weekNumber(nowBuild)}"`);
+    writeFileSync(homeFile, home, 'utf8');
+  }
+
   const listOut = blogRoot.replace(/^\/|\/$/g, '') + '/index.html';
   mkdirSync(join(ROOT, listOut.replace(/\/index\.html$/, '')), { recursive: true });
   writeFileSync(join(ROOT, listOut), render(layout, listVars), 'utf8');

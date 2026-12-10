@@ -7,8 +7,56 @@
 // Entrée ou clic sur le bouton "enter") — pas de filtrage à chaque frappe.
 // Filtre pur JS sur les cartes déjà rendues (data-search, voir
 // build-blog.mjs) : site statique, pas de backend de recherche.
+//
+// Filtres par type (Tout / Articles / Actus / Notes et trouvailles / Critère
+// de la semaine) : boutons aria-pressed dans .blog-filters, masqués sans JS
+// (attribut hidden retiré ici). Chaque carte porte data-group. Le filtre et la
+// recherche se combinent : une carte reste visible si elle passe les deux.
+// Le nombre de résultats est annoncé dans #blog-search-status (role=status),
+// avec les phrases fournies en data-msg-* par le build (FR/EN).
 (function () {
   'use strict';
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.blog-gallery > .blog-entry'));
+  var status = document.getElementById('blog-search-status');
+  var filters = document.querySelector('.blog-filters');
+  var group = 'all'; // filtre actif
+  var query = '';    // recherche validée (sans accents, en minuscules)
+
+  function stripAccents(s) {
+    return s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  }
+
+  // Applique filtre + recherche aux cartes, puis annonce le nombre de résultats.
+  // On n'annonce rien tant que ni filtre ni recherche ne sont actifs.
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var okGroup = group === 'all' || card.getAttribute('data-group') === group;
+      var okQuery = !query || stripAccents(card.dataset.search || '').indexOf(query) !== -1;
+      card.hidden = !(okGroup && okQuery);
+      if (!card.hidden) shown++;
+    });
+    if (!status) return;
+    if (group === 'all' && !query) { status.textContent = ''; return; }
+    var msg = shown === 0 ? status.getAttribute('data-msg-none')
+      : shown === 1 ? status.getAttribute('data-msg-one')
+      : (status.getAttribute('data-msg-many') || '').replace('{n}', shown);
+    status.textContent = msg || '';
+  }
+
+  if (filters) {
+    filters.hidden = false;
+    filters.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      group = btn.getAttribute('data-filter');
+      Array.prototype.forEach.call(filters.querySelectorAll('button[data-filter]'), function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      apply();
+    });
+  }
 
   var toggle = document.querySelector('.blog-search-toggle');
   if (!toggle) return;
@@ -16,8 +64,6 @@
   var panel = document.getElementById(toggle.getAttribute('aria-controls'));
   var wrap = panel && panel.closest('.blog-search-panel-wrap');
   var input = panel && panel.querySelector('input[type="search"]');
-  var status = document.getElementById('blog-search-status');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.blog-gallery > .blog-entry'));
   if (!panel || !wrap || !input) return;
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,32 +73,9 @@
   var openLabel = toggle.getAttribute('data-label-open');
   var closeLabel = toggle.getAttribute('data-label-close');
 
-  function stripAccents(s) {
-    return s.normalize('NFD').replace(/[̀-ͯ]/g, '');
-  }
-
-  function showAll() {
-    cards.forEach(function (card) { card.hidden = false; });
-    if (status) status.textContent = '';
-  }
-
   function runSearch() {
-    var query = stripAccents(input.value.trim().toLowerCase());
-    if (!query) {
-      showAll();
-      return;
-    }
-    var shown = 0;
-    cards.forEach(function (card) {
-      var match = stripAccents(card.dataset.search || '').indexOf(query) !== -1;
-      card.hidden = !match;
-      if (match) shown++;
-    });
-    if (status) {
-      status.textContent = shown
-        ? shown + (shown > 1 ? ' articles trouvés.' : ' article trouvé.')
-        : 'Aucun article ne correspond à cette recherche.';
-    }
+    query = stripAccents(input.value.trim().toLowerCase());
+    apply();
   }
 
   function open() {
@@ -72,7 +95,8 @@
     if (openLabel) toggle.setAttribute('aria-label', openLabel);
     wrap.classList.remove('is-open');
     input.value = '';
-    showAll();
+    query = '';
+    apply();
     if (reduceMotion) {
       panel.hidden = true;
     } else {
