@@ -124,8 +124,25 @@
 <section class="hero">
   <h1>Blog</h1>
   <p class="lead-body">Findings gathered during audits, experiments with my own tools, and the detours accessibility takes once it steps outside the spec. No fixed schedule: I publish when I have something to say.</p>
-  <div class="button-row">
+  <div class="button-row blog-actions">
     <a class="button button-ghost" href="/blog/feed.xml">Subscribe to the RSS feed</a>
+  <div class="blog-search">
+    <button type="button" class="blog-search-toggle" aria-expanded="false" aria-controls="blog-search-panel" aria-label="Search the blog" data-label-open="Search the blog" data-label-close="Close search">
+      <svg class="blog-search-toggle-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.7955 15.8111L21 21M18 10.5C18 14.6421 14.6421 18 10.5 18C6.35786 18 3 14.6421 3 10.5C3 6.35786 6.35786 3 10.5 3C14.6421 3 18 6.35786 18 10.5Z"/></svg>
+    </button>
+    <div class="blog-search-panel-wrap">
+      <div class="blog-search-panel-inner">
+        <form class="blog-search-panel" id="blog-search-panel" role="search" hidden>
+          <label for="blog-search-input" class="visually-hidden">Search the blog</label>
+          <input type="search" id="blog-search-input" name="q" placeholder="Search the blog…" autocomplete="off">
+          <button type="submit" class="blog-search-submit" aria-label="Run search">
+            <svg class="blog-search-submit-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 7V8.2C20 9.88016 20 10.7202 19.673 11.362C19.3854 11.9265 18.9265 12.3854 18.362 12.673C17.7202 13 16.8802 13 15.2 13H4M4 13L8 9M4 13L8 17"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  </div>
   </div>
 </section>
 <div class="translation-notice">
@@ -135,7 +152,7 @@
   <button type="button" class="blog-filter" data-filter="all" aria-pressed="true">All</button>
   <button type="button" class="blog-filter" data-filter="articles" aria-pressed="false">Articles</button>
   <button type="button" class="blog-filter" data-filter="actus" aria-pressed="false">News</button>
-  <button type="button" class="blog-filter" data-filter="notes" aria-pressed="false">Notes and finds</button>
+  <button type="button" class="blog-filter" data-filter="notes" aria-pressed="false">Notes and bookmarks</button>
   <button type="button" class="blog-filter" data-filter="compass" aria-pressed="false">Criterion of the week</button>
 </div>
 <p class="visually-hidden" id="blog-search-status" role="status" aria-live="polite" data-msg-one="1 result." data-msg-many="{n} results." data-msg-none="No results."></p>
@@ -185,7 +202,7 @@
   </li>
   <li class="blog-entry blog-entry--trouvaille mp-card" data-size="small" id="trouvaille-overlay-fact-sheet" data-type="trouvaille" data-group="notes" data-search="overlay fact sheet a statement on accessibility overlay tools. overlayfactsheet.com">
     <div class="blog-entry-body">
-      <p class="blog-kicker">Find</p>
+      <p class="blog-kicker">Bookmark</p>
       <h2><a href="https://overlayfactsheet.com/en/">Overlay Fact Sheet <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a></h2>
       <p class="blog-entry-desc">A statement on accessibility overlay tools.</p>
       <p class="post-meta post-meta--source">overlayfactsheet.com</p>
@@ -200,7 +217,7 @@
   </li>
   <li class="blog-entry blog-entry--trouvaille mp-card" data-size="small" id="trouvaille-a11y-project" data-type="trouvaille" data-group="notes" data-search="the a11y project a checklist and clear articles, maintained by the community. a11yproject.com">
     <div class="blog-entry-body">
-      <p class="blog-kicker">Find</p>
+      <p class="blog-kicker">Bookmark</p>
       <h2><a href="https://www.a11yproject.com/">The A11Y Project <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a></h2>
       <p class="blog-entry-desc">A checklist and clear articles, maintained by the community.</p>
       <p class="post-meta post-meta--source">a11yproject.com</p>
@@ -236,7 +253,7 @@
   </li>
   <li class="blog-entry blog-entry--trouvaille mp-card" data-size="small" id="trouvaille-a11y-quest" data-type="trouvaille" data-group="notes" data-search="a11y.quest 128 questions to practise wcag 2.2, aria, semantic html, keyboard and contrast. a11y.quest">
     <div class="blog-entry-body">
-      <p class="blog-kicker">Find</p>
+      <p class="blog-kicker">Bookmark</p>
       <h2><a href="https://a11y.quest/">a11y.quest <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a></h2>
       <p class="blog-entry-desc">128 questions to practise WCAG 2.2, ARIA, semantic HTML, keyboard and contrast.</p>
       <p class="post-meta post-meta--source">a11y.quest</p>
@@ -244,7 +261,7 @@
   </li>
   <li class="blog-entry blog-entry--trouvaille mp-card" data-size="small" id="trouvaille-apca" data-type="trouvaille" data-group="notes" data-search="apca contrast calculator a contrast calculator based on the apca algorithm. git.apcacontrast.com">
     <div class="blog-entry-body">
-      <p class="blog-kicker">Find</p>
+      <p class="blog-kicker">Bookmark</p>
       <h2><a href="https://git.apcacontrast.com/">APCA Contrast Calculator <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a></h2>
       <p class="blog-entry-desc">A contrast calculator based on the APCA algorithm.</p>
       <p class="post-meta post-meta--source">git.apcacontrast.com</p>
@@ -259,7 +276,7 @@
   </li>
   <li class="blog-entry blog-entry--trouvaille mp-card" data-size="small" id="trouvaille-inclusive-components" data-type="trouvaille" data-group="notes" data-search="inclusive components interface components rethought for accessibility, one per article. inclusive-components.design">
     <div class="blog-entry-body">
-      <p class="blog-kicker">Find</p>
+      <p class="blog-kicker">Bookmark</p>
       <h2><a href="https://inclusive-components.design/">Inclusive Components <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a></h2>
       <p class="blog-entry-desc">Interface components rethought for accessibility, one per article.</p>
       <p class="post-meta post-meta--source">inclusive-components.design</p>

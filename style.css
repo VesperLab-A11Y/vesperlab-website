@@ -2083,3 +2083,14 @@ main#main .engagement-head h3{margin:0;}
   margin-right:.55em;
 }
 .lab-personne > .button-row{margin-top:var(--space-10);justify-content:center;}
+
+/* Retouches du 2026-12-10 (2) : respiration des actus, pastilles alignées */
+.blog-entry-body > .entry-badge{margin-bottom:var(--space-4);}
+.blog-entry--actu h2{margin-top:var(--space-7);}
+.critere-title{align-items:center;}
+.critere-title .entry-badge{align-self:center;}
+.critere-tags{align-items:center;}
+.critere-tags h3{line-height:1;}
+.critere-tags .entry-badge,.dern-critere-id .entry-badge,.dern-critere-foot .entry-badge{line-height:1.2;}
+main#main .critere-tags h3{margin:0;}
+main#main .blog-entry--actu .blog-entry-body h2{margin-top:var(--space-8);}
