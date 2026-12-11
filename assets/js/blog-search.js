@@ -17,7 +17,8 @@
 (function () {
   'use strict';
 
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.blog-gallery > .blog-entry'));
+  // Relues à chaque usage : critere-semaine.js peut ajouter des cartes d'historique après le chargement.
+  function getCards() { return Array.prototype.slice.call(document.querySelectorAll('.blog-gallery > .blog-entry')); }
   var status = document.getElementById('blog-search-status');
   var filters = document.querySelector('.blog-filters');
   var group = 'all'; // filtre actif
@@ -31,7 +32,7 @@
   // On n'annonce rien tant que ni filtre ni recherche ne sont actifs.
   function apply() {
     var shown = 0;
-    cards.forEach(function (card) {
+    getCards().forEach(function (card) {
       var okGroup = group === 'all' || card.getAttribute('data-group') === group;
       var okQuery = !query || stripAccents(card.dataset.search || '').indexOf(query) !== -1;
       card.hidden = !(okGroup && okQuery);

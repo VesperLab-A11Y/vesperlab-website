@@ -1605,6 +1605,10 @@ main#main .critere-title h2{margin:0;font-size:var(--font-size-h2);}
   border-top:1px solid var(--border-default);
 }
 .critere-foot .button{margin-top:0;}
+/* Carte d'historique (semaine passée) : compacte, une colonne du mur. */
+.critere--archive{gap:var(--space-5);}
+.critere--archive .critere-title h2{font-size:var(--font-size-h3);}
+.critere-extrait{margin:0;color:var(--text-secondary);font-size:var(--font-size-body-sm);}
 
 /* ============================================================================
    Accueil (spec 2026-12-10) : « Ce que j'explore », « Dernièrement »,

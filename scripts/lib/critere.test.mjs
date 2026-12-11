@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { weekNumber, weekIndex, weekRange, formatRange, currentCriterion, renderCritereBlog, compassUrl } from '../../assets/js/critere-calcul.js';
+import { weekNumber, weekIndex, weekRange, formatRange, currentCriterion, renderCritereBlog, renderCritereArchive, archiveWeeks, compassUrl } from '../../assets/js/critere-calcul.js';
 
 let failures = 0;
 function test(name, fn) {
@@ -60,8 +60,8 @@ test('semaine dernière : critère précédent dans la rotation, dates de la sem
 });
 
 test('compassUrl : une seule fabrique d\'adresse, selon la langue', () => {
-  assert.equal(compassUrl('2.4.11', 'fr'), 'https://compass.vesperlab.dev/');
-  assert.equal(compassUrl('2.4.11', 'en'), 'https://compass.vesperlab.dev/?lang=en');
+  assert.equal(compassUrl('2.4.11', 'fr'), 'https://compass.vesperlab.dev/?sc=2.4.11');
+  assert.equal(compassUrl('2.4.11', 'en'), 'https://compass.vesperlab.dev/?sc=2.4.11&lang=en');
 });
 
 test('la carte du blog contient numéro, niveau, publics et liens', () => {
@@ -71,9 +71,28 @@ test('la carte du blog contient numéro, niveau, publics et liens', () => {
   assert.match(html, new RegExp(`<span class="critere-num">${w.id.replace(/\./g, '\\.')}</span>`));
   assert.match(html, /Niveau (A|AA|AAA)/);
   assert.match(html, /<ul><li class="entry-badge">/);
-  assert.match(html, /href="https:\/\/compass\.vesperlab\.dev\/"/);
+  assert.match(html, /href="https:\/\/compass\.vesperlab\.dev\/\?sc=/);
   assert.match(html, /<span aria-hidden="true">↗<\/span>/);
   assert.ok(!/Fiche tirée/.test(html), 'plus de mention « tirée de Compass »');
+});
+
+test('historique : une carte par semaine écoulée depuis l\'ancrage, rien avant, chacune vers SON critère', () => {
+  assert.equal(archiveWeeks(data, new Date('2026-12-09T12:00:00Z')).length, 0); // semaine 0 : pas encore d'historique
+  const now = new Date('2027-01-06T12:00:00Z'); // semaine 4 (lundi 4 janv.)
+  const h = archiveWeeks(data, now);
+  assert.equal(h.length, 4);
+  assert.deepEqual(h.map((w) => w.week), [3, 2, 1, 0]); // la plus récente d'abord
+  assert.deepEqual(h.map((w) => w.id), [3, 2, 1, 0].map((i) => rotation[i]));
+  const L = { kicker: 'Critère de la semaine', level: 'Niveau', open: 'Ouvrir la fiche dans Compass' };
+  const html = renderCritereArchive(h[3], { lang: 'fr', labels: L });
+  assert.match(html, new RegExp('href="https://compass\\.vesperlab\\.dev/\\?sc=' + rotation[0].replace(/\./g, '\\.') + '"'));
+  assert.match(html, /du 7 au 13 déc\./);
+});
+
+test('la copie de la rotation de Compass est identique à celle du site', () => {
+  const compassCopy = new URL('../../../vesper-compass-sonar-public/assets/compass-rotation.json', import.meta.url);
+  let copy; try { copy = JSON.parse(readFileSync(compassCopy, 'utf8')); } catch { return; } // dépôt Compass absent : on ne peut pas comparer
+  assert.deepEqual(copy, rotation);
 });
 
 process.exit(failures ? 1 : 0);

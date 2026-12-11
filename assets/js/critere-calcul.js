@@ -46,12 +46,11 @@ export function weekRange(now) {
 }
 
 // Adresse de la fiche d'un critère dans Compass. UN SEUL endroit pour la
-// fabriquer (blog, accueil, navigateur) : Compass n'a pas encore de page par
-// critère, donc on pointe vers son accueil. Le jour où la page unique existe
-// (ex. https://compass.vesperlab.dev/criteres/2.4.11/), il suffira de changer
-// cette fonction, et toutes les cartes suivront, y compris celles de l'historique.
+// fabriquer (blog, accueil, historique, navigateur) : Compass ouvre la fiche
+// seule du critère avec ?sc= (combinable avec &lang=en). Chaque carte, y compris
+// celles de l'historique, pointe ainsi vers SON critère.
 export function compassUrl(id, lang) {
-  return 'https://compass.vesperlab.dev/' + (lang === 'en' ? '?lang=en' : '');
+  return 'https://compass.vesperlab.dev/?sc=' + encodeURIComponent(id) + (lang === 'en' ? '&lang=en' : '');
 }
 
 // FR : « du 7 au 13 déc. » ; EN : « Dec 7 to 13 ». Si la semaine chevauche deux
@@ -75,6 +74,16 @@ export function currentCriterion(data, now, offset = 0) {
   return { id, criterion: data.criteria[id], range: weekRangeOf(week), week };
 }
 
+// Historique : une entrée par semaine déjà écoulée depuis le lundi d'ancrage
+// (semaine 0 .. semaine en cours - 1), de la plus récente à la plus ancienne.
+// Rien avant l'ancrage : ces semaines-là n'ont jamais eu de « critère de la semaine ».
+export function archiveWeeks(data, now) {
+  const cur = weekNumber(now);
+  const out = [];
+  for (let w = cur - 1; w >= 0; w -= 1) out.push(currentCriterion(data, now, w - cur));
+  return out;
+}
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Carte du Blog (grande, 4 colonnes). Renvoie le contenu intérieur du <li>.
@@ -92,6 +101,25 @@ export function renderCritereBlog(w, cfg) {
     `      </div>\n` +
     `      <div class="critere-tags"><h3>${esc(L.concerns)}</h3><ul>${tags}</ul></div>\n` +
     `      <div class="critere-foot"><a class="button" href="${esc(compassUrl(w.id, lang))}">${esc(L.open)} <span aria-hidden="true">↗</span></a> <a href="${esc(cfg.toolsHref)}">${esc(L.tools)}</a></div>\n` +
+    `    </div>`;
+}
+
+// Première phrase de l'explication « En clair » : l'extrait des cartes d'historique.
+function firstSentence(text) {
+  const m = /^(.+?[.!?])(\s|$)/.exec(text);
+  return m ? m[1] : text;
+}
+
+// Carte d'historique (compacte, 1 colonne) : un critère d'une semaine passée.
+// Renvoie le contenu intérieur du <li>. w = un élément de archiveWeeks().
+export function renderCritereArchive(w, cfg) {
+  const { lang, labels: L } = cfg;
+  const c = w.criterion;
+  return `    <div class="blog-entry-body critere critere--archive">\n` +
+    `      <p class="blog-kicker">${esc(L.kicker)} · ${esc(formatRange(w.range, lang))}</p>\n` +
+    `      <div class="critere-title"><span class="critere-num">${esc(w.id)}</span><h2>${esc(c.name[lang])}</h2><span class="entry-badge">${esc(L.level)} ${esc(c.level)}</span></div>\n` +
+    `      <p class="critere-extrait">${esc(firstSentence(c.plain[lang]))}</p>\n` +
+    `      <div class="critere-foot"><a href="${esc(compassUrl(w.id, lang))}">${esc(L.open)} <span aria-hidden="true">↗</span><span class="visually-hidden"> (${esc(w.id)})</span></a></div>\n` +
     `    </div>`;
 }
 

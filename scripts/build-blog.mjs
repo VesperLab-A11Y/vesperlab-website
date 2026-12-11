@@ -48,7 +48,7 @@
 import { readdirSync, existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, read, render, i18nVars, OG_LOCALE, renderTranslationBanner } from './lib/template.mjs';
-import { currentCriterion, weekNumber, renderCritereBlog, renderCritereHome } from '../assets/js/critere-calcul.js';
+import { currentCriterion, weekNumber, archiveWeeks, renderCritereBlog, renderCritereArchive, renderCritereHome } from '../assets/js/critere-calcul.js';
 import { postType, hasPage, inFeed, splitPinned, pickLatest, renderCard, renderHomeCard } from './lib/blog-cards.mjs';
 import { esc, mdToHtml, parsePost, renderToc, renderResources, renderCta, renderBackLink, renderArticle } from './lib/blog-content.mjs';
 
@@ -231,12 +231,18 @@ for (const lang of ['fr', 'en']) {
   };
   const critereConfig = `<script type="application/json" id="critere-config">${JSON.stringify({ lang, labels: L.critere, toolsHref: L.toolsHref, blogHref: blogRoot + '#critere-semaine', dataUrl: '/assets/data/compass-critere.json' }).replace(/</g, '\\u003c')}</script>`;
   // Ordre : actu épinglée, critère de cette semaine, puis tout par date
-  // décroissante ; le critère de la semaine dernière s'intercale à la date de
-  // son lundi.
-  const prev = critereLi(-1);
+  // décroissante ; chaque critère d'une semaine passée (historique, conservé)
+  // s'intercale à la date de son lundi. Rien avant le lundi d'ancrage.
   const restCards = rest.map((p) => ({ date: p.date, html: cardHtml(p) }));
-  const at = restCards.findIndex((c) => c.date < prev.date);
-  restCards.splice(at === -1 ? restCards.length : at, 0, prev);
+  for (const w of archiveWeeks(compassData, nowBuild)) {
+    const card = {
+      date: w.range.monday,
+      html: `  <li class="blog-entry blog-entry--critere blog-entry--archive mp-card" data-size="small" data-type="critere" data-group="compass" data-critere-archive data-week="${w.week}" data-search="${esc((w.id + ' ' + w.criterion.name[lang]).toLowerCase())}">\n` +
+        renderCritereArchive(w, critereCfg) + `\n  </li>`,
+    };
+    const at = restCards.findIndex((c) => c.date < card.date);
+    restCards.splice(at === -1 ? restCards.length : at, 0, card);
+  }
   const cards = [pinned ? cardHtml(pinned) : null, critereLi(0).html, ...restCards.map((c) => c.html)].filter(Boolean);
   const gallery = `<ul class="blog-gallery">\n` + cards.join('\n') + `\n</ul>\n${critereConfig}` + (posts.length ? '' : `\n<p>${L.empty}</p>`);
 
