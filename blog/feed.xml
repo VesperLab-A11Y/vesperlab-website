@@ -6,6 +6,13 @@
   <description>Articles sur l'accessibilité numérique.</description>
   <language>fr-CA</language>
   <item>
+    <title>Les outils sont à jour</title>
+    <link>https://vesperlab.dev/blog/#outils-a-jour</link>
+    <guid isPermaLink="false">vesperlab-outils-a-jour</guid>
+    <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Même en-tête et thème clair partout. Annexes dans le Toolkit, mode export dans Library et Compass.</description>
+  </item>
+  <item>
     <title>Vesper Lab passe en 3.0</title>
     <link>https://vesperlab.dev/blog/#vesperlab-3-0</link>
     <guid isPermaLink="false">vesperlab-vesperlab-3-0</guid>
