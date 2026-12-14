@@ -162,7 +162,7 @@
 </section>
 
 <ul class="entry-list">
-  <li class="entry-card">
+  <li class="entry-card" id="auditor">
     <div class="entry-badges">
       <span class="entry-badge entry-badge--category">Projet pro</span>
       <span class="entry-badge">En constante évolution</span>
@@ -170,7 +170,7 @@
     <div class="entry-main">
       <div class="entry-text">
         <h2>Vesper Auditor</h2>
-        <p class="entry-tagline">Mon propre logiciel d'audit, adapté à mes besoins, mes services, et ma manière de fonctionner. Relié à la (<a href="https://github.com/VesperLab-A11Y/Vesper-Compass/blob/main/assets/wcag22-public.json">database Vesper</a>),
+        <p class="entry-tagline">Mon propre logiciel d'audit, adapté à mes besoins, mes services, et ma manière de fonctionner. Relié à la (<a href="https://github.com/VesperLab-A11Y/Vesper-Compass/blob/main/assets/wcag22-public.json">database Compass</a>),
           il dispose d'un éditeur de texte HTML pour l'écriture de mes rapports, d'un lecteur de scans des (<a href="https://toolkit.vesperlab.dev/">bookmarklets Vesper</a>), et des indicateurs de progression adaptés à chaque prestation.  
         </p>
         <ul class="entry-stats">
@@ -259,6 +259,104 @@
     </div>
   </li>
 
+
+  <li class="entry-card">
+    <div class="entry-badges">
+      <span class="entry-badge entry-badge--category">Diagnostic</span>
+      <span class="entry-badge">Étude de cas</span>
+    </div>
+    <div class="entry-main">
+      <div class="entry-text">
+        <h2>Diagnostic d'accessibilité : VesperLab.dev 2.0</h2>
+        <p class="entry-tagline">Mon premier diagnostic d'accessibilité entièrement réalisé grâce à (<a href="#auditor">Auditor</a>) et aux (<a href="https://toolkit.vesperlab.dev/">Vesper Tools</a>). La sortie du rapport en HTML a permis de publier le résultat sans modification ultérieure.
+        </p>
+        <ul class="entry-stats">
+          <li>1<span>constat</span></li>
+          <li>1<span>majeur</span></li>
+          <li>50%<span>de faux positifs</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="entry-controls">
+      <a class="entry-icon-btn entry-link-icon" href="/diagnostic-accessibilite/" aria-label="Lire le diagnostic complet de VesperLab.dev 2.0">
+        <svg class="entry-icon-btn-svg" viewBox="0 0 512 512" focusable="false"><path fill="currentColor" transform="translate(85.333333, 64.000000)" d="M128,63.999444 L128,106.666444 L42.6666667,106.666667 L42.6666667,320 L256,320 L256,234.666444 L298.666,234.666444 L298.666667,362.666667 L4.26325641e-14,362.666667 L4.26325641e-14,64 L128,63.999444 Z M362.666667,1.42108547e-14 L362.666667,170.666667 L320,170.666667 L320,72.835 L143.084945,249.751611 L112.915055,219.581722 L289.83,42.666 L192,42.6666667 L192,1.42108547e-14 L362.666667,1.42108547e-14 Z"/></svg>
+      </a>
+      <button type="button" class="entry-icon-btn entry-toggle" aria-expanded="false" aria-controls="panel-vespersitev2" aria-label="Plus de détails sur le diagnostic de VesperLab.dev V2" data-label-open="Plus de détails sur le diagnostic de VesperLab.dev V2" data-label-close="Masquer les détails sur le diagnostic de VesperLab.dev V2">
+        <svg class="entry-icon-btn-svg entry-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    <div class="entry-panel-wrap">
+      <div class="entry-panel-inner">
+        <div class="entry-panel" id="panel-vespersitev2" hidden>
+          <dl class="entry-detail">
+            <div>
+              <dt>Périmètre audité</dt>
+              <dd>Neuf pages et leurs éléments communs, incluant la page de déclaration d'accessibilité qui fait le bilan du site. L'article de blog a été choisi pour la pluralité de ses contenus et les options d'accessibilité ont été testées dans les éléments communs.</dd>
+            </div>
+            <div>
+              <dt>Un constat représentatif</dt>
+              <dd>L'unique constat de ce diagnostic : l'indicateur de focus disparaît autour des images sur deux pages d'un gabarit similaire. Une rapide correction est nécessaire dans le CSS pour rendre leur contour sauge aux mockups.</dd>
+            </div>
+            <div>
+              <dt>Note de l'autrice</dt>
+              <dd>D'où l'intérêt de bien tester son site avant la publication, ou de faire vérifier son prototype lorsque c'est possible. Ici, l'oubli était visuel et très rapide à remarquer. Mais encore une fois, lorsqu'on vérifie son propre travail, les oublis sont d'autant plus faciles.</dd>
+            </div>
+          </dl>
+          <p class="entry-freeform">Documents complets : <a href="/diagnostic-accessibilite/">le diagnostic</a> et <a href="/declaration-accessibilite/">la déclaration d'accessibilité</a>.</p>
+        </div>
+      </div>
+    </div>
+  </li>
+
+  <li class="entry-card">
+    <div class="entry-badges">
+      <span class="entry-badge entry-badge--category">Projet mixte</span>
+      <span class="entry-badge">Projet pédagogique</span>
+      <span class="entry-badge">Disponible</span>
+    </div>
+    <div class="entry-main">
+      <div class="entry-text">
+        <h2>Vesper Board</h2>
+        <p class="entry-tagline">Un tableau de bord Notion pour les esprits qui s'éparpillent, couplé avec un exercice de sémantique, gratuit et ouvert.
+        </p>
+      </div>
+      <div class="entry-mockup"><img src="/assets/img/lelab/mockup-vesper-board-fr.png" alt=""></div>
+    </div>
+    <div class="entry-controls">
+      <span class="entry-icon-btn entry-link-icon entry-link-icon--none" aria-hidden="true">
+        <svg class="entry-icon-btn-svg" viewBox="0 0 512 512" focusable="false"><path fill="currentColor" transform="translate(85.333333, 64.000000)" d="M128,63.999444 L128,106.666444 L42.6666667,106.666667 L42.6666667,320 L256,320 L256,234.666444 L298.666,234.666444 L298.666667,362.666667 L4.26325641e-14,362.666667 L4.26325641e-14,64 L128,63.999444 Z M362.666667,1.42108547e-14 L362.666667,170.666667 L320,170.666667 L320,72.835 L143.084945,249.751611 L112.915055,219.581722 L289.83,42.666 L192,42.6666667 L192,1.42108547e-14 L362.666667,1.42108547e-14 Z"/></svg>
+      </span>
+      <button type="button" class="entry-icon-btn entry-toggle" aria-expanded="false" aria-controls="panel-vesperboard" aria-label="Plus de détails sur Vesper Board" data-label-open="Plus de détails sur Vesper Board" data-label-close="Masquer les détails sur Vesper Board">
+        <svg class="entry-icon-btn-svg entry-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    <div class="entry-panel-wrap">
+      <div class="entry-panel-inner">
+        <div class="entry-panel" id="panel-vesperboard" hidden>
+          <dl class="entry-detail">
+            <div>
+              <dt>Pourquoi</dt>
+              <dd>Pour joindre l'utile à l'agréable. Pour m'organiser et rassembler les post-its éparpillés dans mon esprit, j'avais besoin d'un endroit où tout centraliser : mes projets, mes marque-pages, des traces de mes idées et ce que je faisais avant de partir déjeuner. Dans ma quête de robustesse, Notion semble être un bon candidat au partage, notamment en donnant un moyen pratique d'apprendre le fonctionnement de la sémantique, ce qui semblait tout indiqué après mon article sur le HTML. L'idée est née pendant l'article, mais m'a demandé un bon nettoyage et quelques phases de tests : vous proposer un espace Notion réutilisable selon vos besoins et/ou un petit exercice de sémantique.</dd>
+            </div>
+            <div>
+              <dt>Ce que j'ai construit</dt>
+              <dd>Un modèle Notion avec quatre bases (tâches, projets, idées, bibliothèque), six vues, un bloc « Écholocation » pour noter où l'on en était et une revue hebdomadaire, « Crépuscule ». Chaque statut est écrit en toutes lettres, le calendrier a son équivalent en tableau, et les titres suivent un plan h1, h2, h3. Une page, « Sous le capot », montre ce que devient chaque bloc Notion une fois exporté en HTML, avec un exercice pour le vérifier soi-même.</dd>
+            </div>
+            <div>
+              <dt>Ce que j'en tire</dt>
+              <dd>Notion garde la main sur la structure : je ne contrôle ni l'ordre de tabulation interne ni le contraste des couleurs de propriétés. J'ai appris à choisir un bloc pour sa fonction plutôt que pour son apparence, à écrire ses limites dans le modèle lui-même et quelles vues sont les plus efficaces pour moi (et pourquoi elles ne le seraient peut-être pas autant pour les autres).</dd>
+            </div>
+            <div>
+              <dt>État actuel</dt>
+              <dd>Disponible, à dupliquer dans son propre espace Notion pour son usage personnel, ou pour l'exercice. Tests au clavier et au lecteur d'écran en cours.</dd>
+            </div>
+          </dl>
+          <p class="entry-freeform">Ouvrir le modèle : <a href="https://difficult-coil-6fd.notion.site/Vesper-Board-3f22a2c0805181bb8137df0a6c52f10a">Vesper Board (français)</a> ou <a href="https://difficult-coil-6fd.notion.site/Vesper-Board-English-4362a2c080518162a1e6d1342b30fee1" lang="en" hreflang="en">Vesper Board (English)</a>.</p>
+        </div>
+      </div>
+    </div>
+  </li>
+
   <li class="entry-card">
     <div class="entry-badges">
       <span class="entry-badge entry-badge--category">Diagnostic</span>
@@ -311,10 +409,11 @@
     </div>
   </li>
 
+
   <li class="entry-card">
     <div class="entry-badges">
       <span class="entry-badge entry-badge--category">Projet perso</span>
-      <span class="entry-badge">Bientôt</span>
+      <span class="entry-badge">Pause</span>
     </div>
     <div class="entry-main">
       <div class="entry-text">
@@ -352,14 +451,11 @@
               <dt>Ce que j'en tire</dt>
               <dd>Un (<a href="/blog/essayer-evoluer-recommencer/">article de blog</a>),
              un jeu à jouer en groupe, un nouveau sujet de discussion, et l'espoir secret que l'équipe de 
-            développement du jeu original fasse une partie.</dd>
+            développement du jeu original fasse une partie. Après une prise de contact avec l'équipe de développement du jeu, j'ai aussi obtenu l'autorisation de diffuser le jeu, y compris à des fins commerciales, sous réserve d'une prise de contact ultérieure.</dd>
             </div>
             <div>
               <dt>État actuel</dt>
-              <dd>En cours de traduction. L'objectif est qu'avant de pouvoir le partager à mes proches et à d'autres personnes,
-                le créateur du jeu @ConcernedApe en recoive une copie. Comme il est anglophone, une version anglaise du jeu fait partie
-                de mes priorités d'accessibilité.
-              </dd>
+              <dd>Projet en pause suite aux récentes mises à jour des conditions générales d'utilisation du site marchand Etsy, où j'avais prévu de diffuser le jeu dans les deux langues avant Noël. Je cherche actuellement d'autres canaux de vente plus en accord avec mes valeurs. Le jeu en lui-même est en cours de relecture.</dd>
             </div>
           </dl>
           <p class="entry-freeform">Un objectif en tête tout le long du projet : qu'une personne qui utilise
@@ -371,10 +467,11 @@
     </div>
   </li>
 
+
   <li class="entry-card">
     <div class="entry-badges">
       <span class="entry-badge entry-badge--category">Projet perso</span>
-      <span class="entry-badge">Bientôt</span>
+      <span class="entry-badge">Pause</span>
     </div>
     <div class="entry-main">
       <div class="entry-text">
@@ -416,6 +513,7 @@
                 une trace de ses idées partout. Je travaille aussi sur un onglet avec un format différent, qui vise à lancer des idées
                 plus rapidement, avec moins d'interactions.
               </dd>
+              <dd>Statut : mis en pause pour le moment au profit de mon travail sur le Vesper Board. En combinant de nouvelles utilisations des bases de données Notion et après avoir tapissé mon appartement de puces NFC, la nécessité derrière BR?AN s'est amenuisée au profit de raccourcis centralisés qui font le travail à sa place. C'est en utilisant plusieurs canaux qu'on comprend ce dont on a besoin et, dans ce cas, chaque jour sans BR?AN est un jour qui le rapproche de l'assistant parfait.</dd>
             </div>
           </dl>
           <p class="entry-freeform">Confidentialité pensée dès l'architecture : tout reste local

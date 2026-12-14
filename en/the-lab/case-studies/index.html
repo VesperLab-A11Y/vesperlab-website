@@ -143,7 +143,7 @@
 </section>
 
 <ul class="entry-list">
-  <li class="entry-card">
+  <li class="entry-card" id="auditor">
     <div class="entry-badges">
       <span class="entry-badge entry-badge--category">Pro project</span>
       <span class="entry-badge">Constantly evolving</span>
@@ -151,7 +151,7 @@
     <div class="entry-main">
       <div class="entry-text">
         <h2>Vesper Auditor</h2>
-        <p class="entry-tagline">My own audit software, built around my needs, my services and the way I work. Connected to the (<a href="https://github.com/VesperLab-A11Y/Vesper-Compass/blob/main/assets/wcag22-public.json">Vesper database</a>),
+        <p class="entry-tagline">My own audit software, built around my needs, my services and the way I work. Connected to the (<a href="https://github.com/VesperLab-A11Y/Vesper-Compass/blob/main/assets/wcag22-public.json">Compass database</a>),
           it includes an HTML text editor for writing my reports, a reader for scans from the (<a href="https://toolkit.vesperlab.dev/">Vesper bookmarklets</a>), and progress indicators tailored to each service.
         </p>
         <ul class="entry-stats">
@@ -236,6 +236,104 @@
     </div>
   </li>
 
+
+  <li class="entry-card">
+    <div class="entry-badges">
+      <span class="entry-badge entry-badge--category">Diagnostic</span>
+      <span class="entry-badge">Case study</span>
+    </div>
+    <div class="entry-main">
+      <div class="entry-text">
+        <h2>Accessibility diagnostic: VesperLab.dev 2.0</h2>
+        <p class="entry-tagline">My first accessibility diagnostic carried out entirely with (<a href="#auditor">Auditor</a>) and the (<a href="https://toolkit.vesperlab.dev/">Vesper Tools</a>). Exporting the report as HTML made it possible to publish the result without any later edits.
+        </p>
+        <ul class="entry-stats">
+          <li>1<span>finding</span></li>
+          <li>1<span>major</span></li>
+          <li>50%<span>false positives</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="entry-controls">
+      <a class="entry-icon-btn entry-link-icon" href="/en/accessibility-diagnosis/" aria-label="Read the full VesperLab.dev 2.0 diagnostic">
+        <svg class="entry-icon-btn-svg" viewBox="0 0 512 512" focusable="false"><path fill="currentColor" transform="translate(85.333333, 64.000000)" d="M128,63.999444 L128,106.666444 L42.6666667,106.666667 L42.6666667,320 L256,320 L256,234.666444 L298.666,234.666444 L298.666667,362.666667 L4.26325641e-14,362.666667 L4.26325641e-14,64 L128,63.999444 Z M362.666667,1.42108547e-14 L362.666667,170.666667 L320,170.666667 L320,72.835 L143.084945,249.751611 L112.915055,219.581722 L289.83,42.666 L192,42.6666667 L192,1.42108547e-14 L362.666667,1.42108547e-14 Z"/></svg>
+      </a>
+      <button type="button" class="entry-icon-btn entry-toggle" aria-expanded="false" aria-controls="panel-vespersitev2" aria-label="More details about the VesperLab.dev V2 diagnostic" data-label-open="More details about the VesperLab.dev V2 diagnostic" data-label-close="Hide details about the VesperLab.dev V2 diagnostic">
+        <svg class="entry-icon-btn-svg entry-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    <div class="entry-panel-wrap">
+      <div class="entry-panel-inner">
+        <div class="entry-panel" id="panel-vespersitev2" hidden>
+          <dl class="entry-detail">
+            <div>
+              <dt>Scope audited</dt>
+              <dd>Nine pages and their shared elements, including the accessibility statement page, which sums up the site. The blog post was chosen for the variety of its content, and the accessibility options were tested within the shared elements.</dd>
+            </div>
+            <div>
+              <dt>A representative finding</dt>
+              <dd>The one finding of this diagnostic: the focus indicator disappears around images on two pages sharing a similar template. A quick CSS fix is needed to give the mockups a sage outline.</dd>
+            </div>
+            <div>
+              <dt>Author's note</dt>
+              <dd>Hence the value of testing your site properly before publishing, or of having your prototype checked when possible. Here the oversight was visual and very quick to spot. But once again, when you check your own work, oversights are all the easier to make.</dd>
+            </div>
+          </dl>
+          <p class="entry-freeform">Full documents: <a href="/en/accessibility-diagnosis/">the diagnostic</a> and <a href="/en/accessibility-statement/">the accessibility statement</a>.</p>
+        </div>
+      </div>
+    </div>
+  </li>
+
+  <li class="entry-card">
+    <div class="entry-badges">
+      <span class="entry-badge entry-badge--category">Mixed project</span>
+      <span class="entry-badge">Educational project</span>
+      <span class="entry-badge">Available</span>
+    </div>
+    <div class="entry-main">
+      <div class="entry-text">
+        <h2>Vesper Board</h2>
+        <p class="entry-tagline">A Notion dashboard for minds that scatter, paired with a semantics exercise. Free and open.
+        </p>
+      </div>
+      <div class="entry-mockup"><img src="/assets/img/lelab/mockup-vesper-board-en.png" alt=""></div>
+    </div>
+    <div class="entry-controls">
+      <span class="entry-icon-btn entry-link-icon entry-link-icon--none" aria-hidden="true">
+        <svg class="entry-icon-btn-svg" viewBox="0 0 512 512" focusable="false"><path fill="currentColor" transform="translate(85.333333, 64.000000)" d="M128,63.999444 L128,106.666444 L42.6666667,106.666667 L42.6666667,320 L256,320 L256,234.666444 L298.666,234.666444 L298.666667,362.666667 L4.26325641e-14,362.666667 L4.26325641e-14,64 L128,63.999444 Z M362.666667,1.42108547e-14 L362.666667,170.666667 L320,170.666667 L320,72.835 L143.084945,249.751611 L112.915055,219.581722 L289.83,42.666 L192,42.6666667 L192,1.42108547e-14 L362.666667,1.42108547e-14 Z"/></svg>
+      </span>
+      <button type="button" class="entry-icon-btn entry-toggle" aria-expanded="false" aria-controls="panel-vesperboard" aria-label="More details about Vesper Board" data-label-open="More details about Vesper Board" data-label-close="Hide details about Vesper Board">
+        <svg class="entry-icon-btn-svg entry-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    <div class="entry-panel-wrap">
+      <div class="entry-panel-inner">
+        <div class="entry-panel" id="panel-vesperboard" hidden>
+          <dl class="entry-detail">
+            <div>
+              <dt>Why</dt>
+              <dd>To mix the useful with the enjoyable. To get organized and gather the sticky notes scattered around my head, I needed one place for everything: my projects, my bookmarks, traces of my ideas, and what I was doing before I left for lunch. In my search for robustness, Notion looked like a good candidate for sharing, and a practical way to learn how semantics work, which seemed fitting after my article on HTML. The idea came up while writing that article, but it took a good cleanup and a few rounds of testing. The result: a Notion workspace you can reuse as you see fit, and/or a short semantics exercise.</dd>
+            </div>
+            <div>
+              <dt>What I built</dt>
+              <dd>A Notion template with four databases (tasks, projects, ideas, library), six views, an "Echolocation" block for noting where you left off, and a weekly review called "Dusk". Every status is written out in words, the calendar has a table equivalent, and headings follow an h1, h2, h3 outline. One page, "Under the hood", shows what each Notion block becomes once exported to HTML, with an exercise to check it yourself.</dd>
+            </div>
+            <div>
+              <dt>What I took from it</dt>
+              <dd>Notion keeps control of the structure: I cannot set the internal tab order or the contrast of property colors. I learned to pick a block for what it does rather than how it looks, to write the template's limits into the template itself, and which views work best for me (and why they may not work as well for others).</dd>
+            </div>
+            <div>
+              <dt>Current status</dt>
+              <dd>Available. Duplicate it into your own Notion workspace for personal use, or for the exercise. Keyboard and screen reader testing in progress.</dd>
+            </div>
+          </dl>
+          <p class="entry-freeform">Open the template: <a href="https://difficult-coil-6fd.notion.site/Vesper-Board-English-4362a2c080518162a1e6d1342b30fee1">Vesper Board (English)</a> or <a href="https://difficult-coil-6fd.notion.site/Vesper-Board-3f22a2c0805181bb8137df0a6c52f10a" lang="fr" hreflang="fr">Vesper Board (français)</a>.</p>
+        </div>
+      </div>
+    </div>
+  </li>
+
   <li class="entry-card">
     <div class="entry-badges">
       <span class="entry-badge entry-badge--category">Diagnostic</span>
@@ -288,10 +386,11 @@
     </div>
   </li>
 
+
   <li class="entry-card">
     <div class="entry-badges">
       <span class="entry-badge entry-badge--category">Personal project</span>
-      <span class="entry-badge">Coming soon</span>
+      <span class="entry-badge">On hold</span>
     </div>
     <div class="entry-main">
       <div class="entry-text">
@@ -329,14 +428,11 @@
               <dt>What I got out of it</dt>
               <dd>A (<a href="/en/blog/essayer-evoluer-recommencer/">blog post</a>),
              a game to play with a group, a new conversation topic, and the secret hope that the
-            original game's dev team plays a round.</dd>
+            original game's dev team plays a round. After reaching out to the game's development team, I also received permission to distribute the game, including for commercial purposes, subject to a follow-up with them.</dd>
             </div>
             <div>
               <dt>Current status</dt>
-              <dd>Currently being translated. The goal is for the game's creator, @ConcernedApe,
-                to receive a copy before I share it with friends and other people. Since he's
-                English-speaking, an English version of the game is one of my accessibility priorities.
-              </dd>
+              <dd>On hold following the recent updates to the terms of service of the Etsy marketplace, where I had planned to release the game in both languages before Christmas. I am currently looking for other sales channels that better match my values. The game itself is being proofread.</dd>
             </div>
           </dl>
           <p class="entry-freeform">One goal guided the whole project: that a person using
@@ -348,10 +444,11 @@
     </div>
   </li>
 
+
   <li class="entry-card">
     <div class="entry-badges">
       <span class="entry-badge entry-badge--category">Personal project</span>
-      <span class="entry-badge">Coming soon</span>
+      <span class="entry-badge">On hold</span>
     </div>
     <div class="entry-main">
       <div class="entry-text">
@@ -393,6 +490,7 @@
                 a trace of your ideas everywhere. I'm also working on a tab with a different format,
                 aimed at capturing ideas faster, with fewer interactions.
               </dd>
+              <dd>Status: on hold for now, in favor of my work on Vesper Board. By combining new uses of Notion databases and after covering my apartment in NFC tags, the need behind BR?AN has faded in favor of centralized shortcuts that do the job instead. It is by using several channels that you work out what you need, and in this case, every day without BR?AN brings it closer to the perfect assistant.</dd>
             </div>
           </dl>
           <p class="entry-freeform">Privacy built in from the architecture up: everything stays local
