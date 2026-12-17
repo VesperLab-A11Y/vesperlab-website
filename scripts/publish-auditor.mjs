@@ -62,7 +62,7 @@ html = html.replace(htmlTag, '<html lang="' + lang + '" data-theme="dark" data-d
 const mine = PATHS[kind][lang], alt = PATHS[kind][other];
 const headExtra =
   '<meta name="color-scheme" content="dark light">\n' +
-  '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n' +
+  '<link rel="icon" href="/assets/favicon-v2.svg" type="image/svg+xml">\n' +
   '<link rel="canonical" href="' + SITE + mine + '">\n' +
   '<link rel="alternate" hreflang="' + lang + '" href="' + SITE + mine + '">\n' +
   '<link rel="alternate" hreflang="' + other + '" href="' + SITE + alt + '">\n';
