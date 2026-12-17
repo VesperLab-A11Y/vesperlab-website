@@ -26,7 +26,7 @@ const fail = (page, m) => { console.error('✗ ' + page + ' — ' + m); failures
 const pass = () => { checks++; };
 
 // Pages produites par Vesper Auditor : mêmes exigences de base, mais pas le gabarit du site.
-const EXPORTS = new Set(['/declaration-accessibilite/', '/en/accessibility-statement/', '/diagnostic-accessibilite/', '/en/accessibility-diagnosis/']);
+const EXPORTS = new Set(['/declaration-accessibilite/', '/en/accessibility-statement/', '/diagnostic-accessibilite/', '/en/accessibility-diagnosis/', '/charte-ia/', '/en/ai-disclosure/']);
 
 const sitemap = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].replace(SITE, ''));

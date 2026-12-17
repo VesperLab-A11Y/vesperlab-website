@@ -46,6 +46,13 @@
       "en": { "path": "/en/accessibility-statement/", "title": "Accessibility statement — Vesper Lab",      "description": "WCAG 2.2 conformance status and known limitations of this site." }
     },
     {
+      "key": "charte-ia",
+      "nav": false,
+      "generated": true,
+      "fr": { "path": "/charte-ia/",           "title": "Vesper Lab : charte de divulgation sur l'IA",  "description": "Où et comment Vesper Lab utilise l'intelligence artificielle, et les limites qu'il s'impose." },
+      "en": { "path": "/en/ai-disclosure/",     "title": "Vesper Lab: AI disclosure charter",           "description": "Where and how Vesper Lab uses artificial intelligence, and the limits it sets." }
+    },
+    {
       "key": "diagnostic",
       "nav": false,
       "generated": true,

@@ -25,6 +25,8 @@
   "footerA11yHeading": "Accessibility",
   "footerA11y": "This site targets WCAG 2.2 AA accessibility criteria.",
   "footerA11yStatementLink": "Accessibility diagnostic and statement",
+  "footerAi": "This site has an",
+  "footerAiLink": "AI disclosure charter",
   "footerA11yProgress": "Nov-Dec 2026: Remediation completed, site re-audit in progress.",
   "footerA11yOptionsHeading": "Accessibility options",
   "footerFontSizeLabel": "Text size",

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-default-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Où et comment Vesper Lab utilise l’intelligence artificielle, et les limites qu’il s’impose.">
+<link rel="icon" href="/assets/favicon-v2.svg" type="image/svg+xml">
+<link rel="canonical" href="https://vesperlab.dev/charte-ia/">
+<link rel="alternate" hreflang="fr" href="https://vesperlab.dev/charte-ia/">
+<link rel="alternate" hreflang="en" href="https://vesperlab.dev/en/ai-disclosure/">
+<title>Vesper Lab : charte de divulgation sur l’IA</title>
+<style>
+@font-face{
+  font-family:'Noto Serif'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('/assets/fonts/noto-serif-latin-400.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Noto Serif'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('/assets/fonts/noto-serif-latin-ext-400.woff2') format('woff2');
+  unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+  font-family:'Noto Serif'; font-style:normal; font-weight:600; font-display:swap;
+  src:url('/assets/fonts/noto-serif-latin-600.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Noto Serif'; font-style:normal; font-weight:600; font-display:swap;
+  src:url('/assets/fonts/noto-serif-latin-ext-600.woff2') format('woff2');
+  unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+  font-family:'Noto Sans'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('/assets/fonts/noto-sans-latin-400.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Noto Sans'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('/assets/fonts/noto-sans-latin-ext-400.woff2') format('woff2');
+  unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+  font-family:'Noto Sans'; font-style:normal; font-weight:600; font-display:swap;
+  src:url('/assets/fonts/noto-sans-latin-600.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Noto Sans'; font-style:normal; font-weight:600; font-display:swap;
+  src:url('/assets/fonts/noto-sans-latin-ext-600.woff2') format('woff2');
+  unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+  font-family:'Noto Sans'; font-style:normal; font-weight:700; font-display:swap;
+  src:url('/assets/fonts/noto-sans-latin-700.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Noto Sans'; font-style:normal; font-weight:700; font-display:swap;
+  src:url('/assets/fonts/noto-sans-latin-ext-700.woff2') format('woff2');
+  unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+:root{--bg:#FFFDF8;--surf:#F7F1E9;--txt:#1B1712;--mut:#4A4238;--line:#B9AF9F;--accent:oklch(0.48 0.08 128);--link:oklch(0.48 0.08 128);--sev-critique-bg:oklch(0.89 0.05 25);--sev-critique-fg:oklch(0.33 0.115 25);--sev-majeur-bg:oklch(0.915 0.04 42);--sev-majeur-fg:oklch(0.385 0.1 42);--sev-modere-bg:oklch(0.94 0.03 68);--sev-modere-fg:oklch(0.44 0.082 68);--sev-mineur-bg:oklch(0.96 0.012 50);--sev-mineur-fg:oklch(0.495 0.028 50)}
+[data-theme="dark"]{--bg:#100F0D;--surf:#191714;--txt:#EDE7DA;--mut:#A9A091;--line:rgba(237,231,218,0.18);--accent:oklch(0.83 0.055 128);--link:oklch(0.83 0.055 128);--sev-critique-bg:oklch(0.335 0.1 25);--sev-critique-fg:oklch(0.865 0.068 25);--sev-majeur-bg:oklch(0.3 0.078 42);--sev-majeur-fg:oklch(0.795 0.08 42);--sev-modere-bg:oklch(0.27 0.052 68);--sev-modere-fg:oklch(0.72 0.07 68);--sev-mineur-bg:oklch(0.24 0.022 50);--sev-mineur-fg:oklch(0.645 0.028 50)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans",Arial,Helvetica,sans-serif;line-height:1.6}
+main,header,footer{max-width:960px;margin:0 auto;padding:0 22px}header{padding-top:34px}
+h1{font-family:"Noto Serif",Georgia,serif;font-size:2rem;font-weight:600;margin:0 0 8px}
+h2{font-family:"Noto Serif",Georgia,serif;font-size:1.3rem;font-weight:600;margin:34px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+h3{font-family:"Noto Serif",Georgia,serif;font-size:1.05rem;font-weight:600;margin:0}
+a{color:var(--link)}p{text-wrap:pretty}.muted{color:var(--mut);font-size:.9rem}
+.card{background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px;margin:12px 0}
+.cardhead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+.badge{font-size:.8rem;font-weight:700;padding:4px 11px;border-radius:999px;border:1px solid;text-decoration:none;display:inline-flex}
+a.badge:hover{opacity:.85}
+.card img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+figure.finding-shot{margin:10px 0 0}figure.finding-shot figcaption{font-size:.88rem;color:var(--mut);margin-top:6px}
+ul.tally{list-style:none;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dt{font-weight:700}dd{margin:0}
+table.conf-table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:.88rem}
+table.conf-table th,table.conf-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.conf-table th{background:var(--surf)}
+button.theme{font:700 .82rem/1 "Noto Sans",Arial,sans-serif;background:transparent;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:11px 15px;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.annexe{border:1px solid var(--line);border-radius:8px;padding:2px 14px;margin:8px 0}.annexe>summary{font-weight:700;cursor:pointer;padding:10px 0}.annexe[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}.annexe-pre{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-family:"Courier New",monospace;font-size:.78rem;white-space:pre-wrap;word-break:break-word;margin:8px 0 20px}
+.head-bar{display:flex;justify-content:space-between;align-items:center;gap:22px;margin-bottom:26px}
+.theme-switch{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.theme-switch-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.theme-switch-btns{display:flex;gap:8px}
+.icon-btn{appearance:none;background:transparent;border:1px solid var(--line);border-radius:8px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--txt);padding:0}
+.icon-btn svg{width:18px;height:18px;display:block}
+.icon-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--surf)}
+.report-logo-link{display:flex;color:var(--txt)}
+.report-logo-link svg{height:86px;width:auto;display:block}
+.head-meta{text-align:center;margin-bottom:8px}
+.head-meta h1{margin-bottom:14px}
+.head-meta p{margin:4px 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
+.col-block h2{margin-top:0}
+.skiplinks{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.skiplinks a,.skiplinks .skiplink-stub{font-size:.92rem}
+.skiplinks a{color:var(--link);text-decoration:none}
+.skiplinks a:hover{text-decoration:underline}
+.skiplinks .skiplink-stub{color:var(--mut)}
+details.howto{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0}
+details.howto summary{cursor:pointer;font-weight:700}
+details.howto[open] summary{margin-bottom:8px}
+details.howto h3{margin-top:18px}
+details.howto h3:first-of-type{margin-top:14px}
+details.howto p{margin:6px 0 0}
+.ctx p{margin:4px 0 8px}
+h3.sub{margin:18px 0 8px}
+.pages-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pages-list li{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;background:var(--surf)}
+.pages-list .tpl{font-size:.82rem;color:var(--mut)}
+.pages-list .page-url{font-size:.85rem;overflow-wrap:anywhere}
+.decl-pages{margin:0;padding-left:18px}.decl-pages li{margin:2px 0}.decl-pages a{overflow-wrap:anywhere}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.status-banner{border-radius:10px;padding:16px 18px;margin:14px 0}
+.status-banner p{margin:0 0 6px}.status-banner p:last-child{margin-bottom:0}
+footer{border-top:1px solid var(--line);margin-top:38px;padding-top:16px;padding-bottom:40px;font-size:.85rem;color:var(--mut)}
+@media (max-width:720px){.two-col{grid-template-columns:1fr}}
+@media print{button.theme{display:none}.head-bar{display:none}body{background:#fff;color:#000}.card{break-inside:avoid}.annexe-pre{white-space:pre-wrap}.two-col{grid-template-columns:1fr}.skiplinks{display:none}details:not([open])>*{display:block !important}}
+.status-banner{background:var(--sev-majeur-bg);color:var(--sev-majeur-fg);border:1px solid var(--sev-majeur-fg);border-radius:10px;padding:16px 18px;margin:14px 0}
+.status-banner p{margin:0 0 6px}.status-banner p:last-child{margin-bottom:0}
+</style>
+<script>(function(){function vlTheme(){var v=null;try{v=localStorage.getItem("vl-theme");}catch(e){}var sys=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(v==="dark"||v==="light")return v;if(v==="system")return sys;var d=document.documentElement.getAttribute("data-default-theme");return(d==="dark"||d==="light")?d:sys;}function vlApply(t){var r=document.documentElement;if(t==="dark"){r.setAttribute("data-theme","dark");}else{r.removeAttribute("data-theme");}}vlApply(vlTheme());})();</script>
+</head>
+<body>
+<header>
+<div class="head-bar"><a class="report-logo-link" href="https://vesperlab.dev/" aria-label="Vesper Lab"><svg viewBox="0 0 1006 974" width="89" height="86" role="img" aria-labelledby="vlrepolo" xmlns="http://www.w3.org/2000/svg"><title id="vlrepolo">Vesper Lab</title><path fill="currentColor" fill-rule="nonzero" d="m161.9749,1.73186c1.7,4 4.1,14.1 7.4,31.3c2.1,11 3.1,36.4 2.1,52.7c-1,15.1 -1.5,18.7 -4.5,33.3c-0.8,3.6 -1.9,9.2 -2.5,12.5s-1.4,6.7 -1.8,7.5c-0.3,0.8 -1.1,4 -1.8,7s-1.9,7.9 -2.8,10.7c-0.9,2.9 -2.2,7.4 -3,10c-2.2,7.2 -4.5,13.6 -5.6,15.5c-0.6,1 -1,2.3 -1,2.9s-0.7,2.7 -1.6,4.7c-5.3,11.7 -8.7,19.1 -10.4,22.2c-1,1.9 -3.4,6.4 -5.3,10c-20.3,38.7 -50.7,73.9 -89.7,104c-2.5,1.9 -8.7,7.5 -13.8,12.5c-5.2,4.9 -13,11.5 -17.5,14.6c-4.9,3.3 -8.3,6.4 -8.5,7.6c-0.3,2 7.7,10.6 13.1,14.2c8.6,5.6 38.5,36.3 51,52.2c12.8,16.4 14.5,18.8 21.1,29.4c3.8,6 7.6,12.1 8.5,13.5s3,5.2 4.7,8.5l3.2,5.9l23.3,-0.3c12.9,-0.1 23.6,-0.4 23.8,-0.7c0.7,-0.7 -8.8,-19.9 -14.4,-28.9c-1.3,-2.2 -3.1,-5.2 -3.9,-6.6c-1.3,-2.2 -6.9,-10.3 -15.4,-22.2c-7.8,-11 -29.5,-33.9 -42.7,-45.3c-8.3,-7.2 -25,-20.1 -26.8,-20.7c-2.2,-0.7 1.3,-5.5 6.2,-8.6c2.5,-1.5 8.4,-6.1 13.1,-10.1c8.4,-7.1 34.7,-32.6 38.4,-37.2c1.1,-1.2 4,-4.8 6.6,-7.8c6.9,-8.2 19.6,-25.8 23.4,-32.6c0.9,-1.6 2.7,-4.7 4.1,-6.9c4.6,-7.5 15.3,-29 18.9,-38c2,-5 4.1,-9.9 4.6,-11s1.4,-3.8 1.9,-6c1.5,-6.1 3.5,-11.5 4.3,-11.5c1.1,0 3.9,10.9 5.5,21c1.4,9.6 3.3,21.8 5.3,34.5c0.6,3.8 1.5,7.9 2,9s1.2,4 1.6,6.5c0.3,2.4 1,5.1 1.5,6c0.4,0.8 1.8,4.9 3,9c1.3,4.1 2.6,7.9 2.9,8.5c0.4,0.5 2.4,4.1 4.5,8c17.3,32 49.6,68.1 74.3,83c0.9,0.6 3.7,2.4 6.2,4c13,8.4 47,22.5 54.3,22.5c1.3,0 2.7,0.4 3.3,0.9c0.5,0.5 4.3,1.4 8.4,2.1c4.1,0.6 9.8,1.5 12.5,2c11.3,1.9 48.5,0.9 69.9,-1.9c7.4,-0.9 12,-3.9 10.1,-6.4c-7.6,-10.1 -12,-19.6 -13.1,-27.9c-0.7,-5 0.3,-15.8 1.4,-15.7c0.4,0 2.7,2.4 5.1,5.2c15.4,18.2 50,49.8 58.8,53.7c1.2,0.5 4,2.1 6.2,3.5s4.7,2.5 5.5,2.5c1.7,0 16.4,-8.8 22.1,-13.3c12,-9.4 40.9,-37.1 48.7,-46.7c5.1,-6.3 6.2,-4.9 5.6,7.7c-0.2,5.4 -0.9,10.7 -1.5,11.8s-2.4,4.6 -3.9,7.7c-1.5,3.2 -3.7,6.7 -5,7.9c-3,2.8 -3.1,6.5 -0.2,8c7,3.8 60.9,6.5 77.3,3.9c16.2,-2.5 29.5,-5.3 32.5,-6.9c0.9,-0.5 3.1,-1.2 5,-1.6s4,-1.1 4.5,-1.5c0.6,-0.4 2.4,-1 4,-1.4c4,-0.9 29.1,-13.2 33.2,-16.2c1.7,-1.3 3.4,-2.4 3.7,-2.4c1.9,0 21.7,-15.4 31.5,-24.5c4.2,-3.9 21,-23.4 26.2,-30.5c4.2,-5.7 11.9,-17.1 11.9,-17.6c0,-0.3 1.1,-2 2.4,-3.7c5.6,-7.6 14.3,-27.8 16.1,-37.7c0.3,-1.9 1,-4.4 1.5,-5.5s1.3,-4.9 1.9,-8.5s1.9,-11.9 3,-18.5s2.5,-16.1 3.2,-21c0.6,-5 1.4,-9.5 1.9,-10c0.4,-0.6 1.1,-2.9 1.5,-5.2c0.6,-4 2.5,-7 2.5,-4.1c0,0.7 0.6,2.5 1.4,3.9c0.7,1.4 1.6,4.3 2,6.5c0.5,2.1 1.1,4.3 1.5,4.9c0.4,0.5 1.8,3.9 3.1,7.5c2.2,6.4 17.1,37.2 21.3,44c13.5,22.3 30.4,44.4 42,55c3.3,3 11,10.4 17.1,16.4c13.5,13.2 28.1,25.3 32.9,27.2c2,0.7 2.3,3 0.5,3.7c-3,1.1 -22.2,16.2 -32.2,25.2c-10.3,9.4 -32,32.4 -36.8,39.2c-1.3,1.8 -4.5,6.5 -7.3,10.3c-12.9,18.2 -29.6,48.6 -27.2,49.6c0.7,0.2 11.6,0.3 24.2,0.2l22.9,-0.3l1.6,-3c0.8,-1.6 3.2,-5.7 5.3,-9.2c2,-3.5 3.7,-6.5 3.7,-6.8c0,-1.2 18.5,-27.8 24,-34.5c3.4,-4.1 7.8,-9.8 10,-12.5c5,-6.5 34.8,-35.7 47.3,-46.3c5.3,-4.5 9.7,-8.8 9.7,-9.5c0,-2.1 -1.3,-3.2 -10,-9.2c-4.7,-3.2 -12.8,-9.9 -18,-14.9s-14,-12.7 -19.4,-17.1c-32.2,-26 -56.2,-53.4 -77.4,-88.5c-2.9,-4.9 -19.2,-37.3 -19.2,-38.3c0,-0.8 -3.4,-9 -4.9,-11.7c-0.5,-0.9 -1.2,-3.1 -1.6,-5s-1.1,-4.1 -1.5,-5c-1.2,-2.2 -6,-18.8 -8.6,-29.5c-2.6,-10.5 -6.9,-31 -8.6,-40.5c-1.5,-8.6 -1.5,-55.5 0,-64c1.1,-6 2.1,-10.9 5.2,-26c0.6,-3 1.6,-5.9 2.1,-6.5c1.4,-1.4 1.1,-5.5 -0.5,-5.5c-3.6,0 -26.6,38.8 -26.6,44.8c0,0.5 -0.9,3.1 -2.1,5.8c-3.9,9.1 -4.6,10.9 -5.7,13.9c-1.2,3.2 -2.7,10.4 -4.3,20c-0.5,3.3 -1.4,8 -2,10.5c-0.5,2.6 -1,25.2 -1,54c-0.2,70 -0.9,78.6 -9.9,111.5c-1.2,4.4 -2.6,10 -3.1,12.5c-1.4,6.4 -6,15.2 -13.5,25.5c-3.6,5 -7.7,10.8 -9.1,13c-3.3,5 -25.6,27.1 -31.4,31c-2.4,1.7 -7.5,5.3 -11.4,8.1c-3.8,2.8 -9,5.9 -11.5,7c-10.3,4.7 -12.1,5.4 -13.1,5.4c-0.6,0 -2.5,0.7 -4.2,1.5c-1.8,0.8 -5.2,1.9 -7.7,2.5c-22.3,5.6 -36.3,7.9 -53,8.8c-13.6,0.8 -18.7,0.3 -18.1,-1.8c2.3,-9 3.4,-14.9 4.2,-22c0.5,-4.7 1.4,-10.4 1.9,-12.8c1.3,-5.4 1.3,-14 0,-21.1c-0.5,-3.1 -1.4,-9 -1.9,-13.1c-1.3,-10.2 -3.4,-18.9 -7.1,-29.3c-3,-8.1 -3.4,-8.7 -6,-8.7c-3,0 -4.3,1.6 -12,15c-5.1,8.8 -17.5,26.8 -24.2,35c-2.7,3.2 -4.8,6.1 -4.8,6.5c0,0.3 -1.8,3 -4,5.8c-2.2,2.9 -6.8,8.7 -10.1,13c-10.2,13.2 -25.7,27.2 -37.1,33.6l-5.6,3.2l-4.1,-2.3c-13.5,-7.6 -31.2,-24.3 -43.1,-40.7c-4.1,-5.6 -9.5,-12.9 -12,-16.1c-2.5,-3.3 -6.7,-9 -9.4,-12.7s-6.1,-8.4 -7.6,-10.3c-3.5,-4.7 -13,-20.5 -13,-21.7c0,-0.5 -1.8,-2.9 -3.9,-5.2c-3.6,-3.8 -4.1,-4.1 -6,-2.9c-1.2,0.7 -2.1,1.7 -2.1,2.1c0,0.5 -0.6,2.3 -1.4,4c-3.1,7 -6.9,21.5 -8.6,32.7c-1.1,7.2 -1.1,39.1 0,45.5c0.4,2.7 1.5,8.6 2.4,13l1.7,8l-2.3,2c-2.2,1.9 -3.3,2 -13.8,1.4c-11,-0.6 -24.4,-2.1 -34,-3.9c-9.3,-1.8 -25.5,-6.2 -26.6,-7.3c-0.4,-0.4 -1.4,-0.7 -2.2,-0.7s-2.8,-0.6 -4.5,-1.4c-1.8,-0.8 -5.9,-2.4 -9.2,-3.7c-6.1,-2.4 -7.5,-3.2 -23,-14.6c-11.2,-8.1 -26.9,-23.4 -34.2,-33.1c-18.7,-25 -26.2,-39.6 -29.3,-57.2c-0.5,-3 -1.9,-10.5 -3,-16.5c-2,-10.2 -2.2,-15.9 -2.8,-77.5c-0.4,-36.6 -1.1,-67.1 -1.5,-67.7c-0.4,-0.7 -1.4,-4.8 -2.2,-9c-2,-11.6 -3.4,-17.6 -4.4,-19.8c-2.9,-6.3 -8.1,-19.4 -8.1,-20.4c0,-2 -7.1,-16.3 -12.8,-25.6c-4.7,-7.8 -6.8,-10.8 -11.3,-16.3c-1.6,-1.9 -4.3,-1.5 -3.4,0.5m91,497.4c-3.6,0.5 -9,2.4 -13.5,4.6c-8.8,4.5 -13.4,9.9 -16.8,19.6l-2.1,6.2l0.2,-14.3l0.2,-14.2l-58.5,-0.2c-52.7,-0.2 -58.5,-0.1 -58.8,1.4c-0.2,1.1 0.8,1.8 3.5,2.3c10,1.8 12.7,5.5 12.1,16.3c-0.5,6.9 -2.1,11.9 -14.9,46.4c-7.9,21.4 -14.7,38.8 -15.1,38.8c-1,0 -2.1,-2.7 -12,-28c-26.8,-68.9 -25.8,-65.9 -23.3,-69.6c0.8,-1.3 3.3,-2.8 5.7,-3.5c7.3,-1.9 7.2,-1.9 6.1,-3c-0.6,-0.6 -11.2,-1 -26.9,-1c-28,0 -30.3,0.4 -22.6,4.8c4.7,2.6 7.2,7.1 15.2,27.3c3.3,8.5 6.5,16.4 7,17.5s7.7,19.1 16,40s15.8,39.7 16.7,41.7c1.5,3.7 1.8,3.8 6.5,3.8c6,0 3,6.6 28.9,-63c11,-29.4 21.2,-55.5 22.7,-58c3.5,-5.7 5.9,-6.3 6.7,-1.8c0.3,1.8 0.5,28 0.3,58.1l-0.3,54.9l-2.6,2.2c-1.5,1.3 -4.5,2.6 -6.8,3c-3,0.5 -4.1,1.1 -4.1,2.4c0,1.7 2.3,1.8 41.8,1.5c22.9,-0.2 43.1,-0.5 44.7,-0.8c3.5,-0.6 10.8,-7.5 12.4,-11.8c1.4,-3.6 2.4,-3.4 5.5,1.3c2,3 4.5,4.9 10.8,7.9c11.1,5.4 17,6.5 29.8,5.8c21.7,-1.2 33.6,-7.8 40.1,-22.2c3.4,-7.6 3.3,-21 -0.3,-28.7c-4.7,-10.1 -11.4,-16.1 -37.8,-33.7c-19.6,-13.1 -23.5,-17.7 -24.6,-28.8c-0.5,-5.1 -0.2,-6.5 2.3,-11.2c3.9,-7.4 9.9,-10.6 19.8,-10.5c5,0.1 8.1,0.7 11,2.2c8.6,4.4 15.8,14.8 18.5,26.7c2.1,8.8 2.5,10 4,10c1.2,0 1.6,-3.2 2.3,-18c0.4,-9.9 1.2,-18.4 1.7,-18.9c1.4,-1.4 8.6,2.2 10.1,5.2c1.1,2 1.4,13.1 1.4,58.7c0,64 0.6,59.9 -8.6,62.5c-3.2,1 -5.4,2.2 -5.4,3c0,2 59.5,2.2 60.3,0.1c0.7,-1.8 -1.7,-3.1 -6.1,-3.1c-2.1,0 -5.3,-0.7 -7.3,-1.5c-5.7,-2.4 -6.4,-5.4 -6.4,-28.3l0,-19.9l13.8,-0.6c15.2,-0.7 22.4,-2.3 31,-6.6c10.2,-5.2 16.6,-13.3 20.2,-25.3l1.9,-6.3l-0.2,41.8l-0.2,41.9l-2.6,2.2c-1.5,1.3 -4.5,2.6 -6.8,3c-2.2,0.3 -4.1,1.1 -4.1,1.6l0,1.6c0,0.4 33.6,0.7 74.7,0.7c63.5,0.1 74.8,-0.1 74.8,-1.3c0,-0.8 -2.2,-2 -5.4,-3c-8.6,-2.5 -8.5,-2.2 -8.9,-32.7l-0.3,-26.3l9.8,0c5.8,0 10.8,0.5 12.3,1.3c5.7,2.9 9,11.3 13.5,35c3.8,19.9 6.2,24.6 14.7,28.2c4.7,1.9 14.9,1.9 21.4,0c6.3,-1.8 13,-7.4 12.1,-9.9c-0.6,-1.6 -1,-1.5 -3.8,0.8c-3.3,2.8 -5.9,3.2 -9,1.6c-2.7,-1.5 -4.5,-5.4 -6.9,-15.6c-6,-25.8 -6.2,-26.3 -11,-31.8c-4,-4.5 -10.9,-8.2 -17.3,-9.1c-6,-0.9 -6.7,-2.1 -1.9,-3c12.1,-2.3 25.2,-12 29.9,-22.3c3.4,-7.3 3.5,-19.2 0.2,-25.9c-4.8,-10 -14,-15.9 -28.9,-18.7c-7.3,-1.4 -19.3,-1.6 -89,-1.7c-68.6,0 -80.5,0.2 -80.8,1.4c-0.2,1 1,1.6 3.7,2.1c2.2,0.3 5.3,1.7 6.8,3c2.8,2.4 2.8,2.6 3,14.8c0.1,8 -0.1,11.2 -0.6,9.1c-2.9,-11.5 -12.2,-22.1 -22.7,-26c-9.8,-3.6 -18.4,-4.3 -53.2,-4.6l-33.2,-0.2l-1.1,3.2c-1.5,4.8 -3.5,4.8 -11.9,0.4c-5.5,-2.9 -9.7,-4.2 -15.4,-5c-8.6,-1.2 -9.5,-1.2 -18.1,0m110.8,6.3c6.7,2 10.3,5 13.2,11.1c5,10.7 5.5,34 0.9,45c-4.6,11.1 -10.5,14.7 -25.1,15.3l-10.3,0.4l0,-31.9c0,-34.3 0.4,-37.3 4.9,-39.8c3.3,-1.8 10.5,-1.9 16.4,-0.1m189.8,0.1c9.4,3.4 14.8,12.3 15.7,26.1c1,16.9 -3.3,28 -12.9,32.8c-4.7,2.3 -6.5,2.6 -15.6,2.6l-10.3,0l0,-25.6c0,-29.5 0.7,-33.9 5.4,-36c4.2,-1.8 12.4,-1.7 17.7,0.1m-356.6,0.6c9.4,2.4 16.1,11.6 18.5,25.6c1.3,6.9 1.5,7.3 4,7.3c2.3,0 2.8,0.6 4.3,5.3c3.3,10.3 12.6,19.1 36.1,34c17.2,10.9 24.6,20.8 24.6,32.9c-0.1,10.5 -4.8,17.8 -13.7,20.9c-5.2,1.9 -17.9,1.6 -22.4,-0.4c-11.4,-5 -18.6,-17.3 -21.3,-36c-1,-7 -1.4,-8.2 -3,-8.2c-1.7,0 -2.3,1.6 -4.2,10.6c-3.8,17.7 -8.7,26.3 -17.3,30.2c-4,1.8 -6.6,2.1 -19.9,2.2c-14.7,0 -15.4,-0.1 -17.2,-2.2c-2.3,-2.9 -3.1,-13.9 -2.7,-39.3l0.2,-18.5l6.5,-0.3c8,-0.4 10,0.1 14,3.4c3.8,3.2 5.9,7.1 8,14.9c1.3,4.5 2.2,6 3.5,6c1.6,0 1.7,-1.2 1.4,-17c-0.2,-9.4 -0.2,-21.4 -0.1,-26.8c0.3,-9.2 0.2,-9.7 -1.7,-9.7c-1.6,0 -2.4,1.3 -4.2,7.2c-3.5,11.9 -11,17.8 -22.6,17.8c-3.7,0 -4.3,-0.3 -4.9,-2.5c-0.4,-1.5 -0.5,-13.8 -0.2,-27.4c0.5,-32.5 -0.6,-30.7 19.1,-31c6,0 12.8,0.4 15.2,1m273,0c9.4,2.4 16.2,11.7 18.5,25.7c1,6.3 1.5,7.3 3.1,7c1.7,-0.3 1.9,-1.5 2.2,-16.5c0.1,-8.9 0.5,-16.5 0.9,-16.8c1.2,-1.2 6,0.8 7.6,3.3c1.5,2.4 1.7,7.8 1.7,59.9l0,57.2l-2.3,2.3c-3.6,3.6 -4.2,1.1 -4.2,-18c0,-16.1 -0.1,-17.2 -1.9,-17.2c-1.5,0 -2.1,1.5 -3.6,8.2c-5.2,24.2 -13.2,30.3 -39,29.6c-11.7,-0.3 -12.8,-0.5 -14.5,-2.6c-2.5,-3 -3.2,-12.2 -2.8,-37.2l0.3,-20.5l6.5,-0.3c8,-0.4 10,0.1 14,3.4c3.7,3.2 5.7,6.9 8,14.9c1.1,3.9 2.3,6.1 3.4,6.3c1.5,0.3 1.6,-1.9 1.4,-26.7c-0.2,-25.4 -0.4,-27.1 -2.1,-27.1c-0.9,0 -1.9,0.6 -2.2,1.2c-0.2,0.7 -1.1,4 -2,7.3c-3,10.7 -11.9,17.1 -22.8,16.3l-4.2,-0.3l0,-27c0,-35.2 -1.2,-33.1 18.8,-33.4c6,0 12.8,0.4 15.2,1m240.9,-5.2c-1.3,1.4 -0.1,3.1 2.4,3.1c3.7,0 9,3.4 10.2,6.6c1.4,3.6 1.3,111.2 -0.1,115.2c-1,3.1 -3.5,4.5 -9.6,5.7c-2.2,0.4 -3.3,1.2 -3.3,2.3c0,1.6 4.6,1.7 59.3,1.7c58.6,0 59.2,0 58.9,-2c-0.2,-1.1 -0.6,-2.2 -0.8,-2.5c-0.3,-0.2 -4.8,-0.6 -10,-0.8c-6.9,-0.3 -9.7,-0.8 -10.1,-1.8c-0.3,-0.8 1.4,-6.5 3.6,-12.6c2.3,-6.2 5.8,-15.7 7.8,-21.1l3.6,-9.7l43.2,0l6.8,18.2c3.7,10.1 6.7,19.7 6.7,21.4c0,4.1 -2.4,6.1 -8.3,6.9c-3.7,0.6 -4.7,1.1 -4.5,2.4c0.2,1 1.2,1.5 2.8,1.4c1.4,-0.1 19.4,-0.1 40,0s42.9,0.1 49.5,0c24.3,-0.2 39.3,-7.5 46.4,-22.3c3.8,-8 3.7,-19.2 -0.2,-27.2c-5.4,-11 -15.9,-17.1 -34.9,-20.3c-4.9,-0.8 -4.8,-1.9 0.5,-3.5c11.4,-3.6 23,-13.6 26.1,-22.6c5.8,-17 -4.7,-31.9 -25.7,-36.8c-9.4,-2.2 -73,-2.4 -73.5,-0.3c-0.2,1 1,1.6 3.7,2.1c2.2,0.3 5.3,1.7 6.8,3l2.8,2.4l0.3,56.7c0.2,45.8 0,56.6 -1,56.3c-0.7,-0.2 -2.8,-4.2 -4.7,-8.9c-4.3,-10.5 -14.9,-37.8 -20.6,-52.9c-2.4,-6.3 -8.7,-22.5 -13.9,-36l-9.5,-24.5l-10.5,0l-9.4,24c-14.8,38.2 -19,49.2 -23.7,62.4c-2.5,6.8 -4.8,12.8 -5.3,13.5c-0.5,0.6 -1.3,2.2 -1.7,3.6c-1.8,6 -8.9,21.7 -10.8,23.7c-1.9,2.2 -2.8,2.3 -15.6,2.2c-21,-0.1 -30,-1.1 -31.7,-3.4c-1.2,-1.6 -1.4,-11.5 -1.4,-58.5c0,-50.7 0.2,-56.8 1.6,-58.9c1.9,-2.6 7.1,-5.1 10.9,-5.1c1.9,0 2.6,-0.5 2.3,-1.6c-0.3,-1.3 -3.8,-1.5 -27.6,-1.7c-15.1,-0.1 -27.6,0 -27.8,0.2m249.2,5c8.5,3.9 11.9,12.8 11.2,29.4c-0.6,12.2 -2.1,17.2 -6.6,22c-4.2,4.5 -7.7,5.8 -17.3,6.4l-8.9,0.6l0,-26.9c0,-29 0.2,-30.3 5.4,-32.4c3.7,-1.5 11.9,-1 16.2,0.9m-105.1,48.4c4.8,13 8.5,24.4 8.1,25.2c-0.5,1.3 -3.2,1.5 -18.8,1.3l-18.3,-0.3l0.1,-2.5c0.1,-1.4 3.8,-12 8.4,-23.5c4.5,-11.6 8.6,-22.1 9.1,-23.4c0.6,-1.4 1.3,-2 1.8,-1.5c0.4,0.5 4.7,11.6 9.6,24.7m106.8,14.7c7.7,2.4 11.7,5.4 15.5,11.9c2.6,4.4 2.7,5.2 2.7,17.6c0,11.3 -0.3,13.6 -2.2,17.8c-4.5,9.7 -13.3,14.7 -25.7,14.7c-13.9,0 -13.6,0.6 -13.6,-35.5l0,-28.5l8.4,0c5.6,0 10.6,0.7 14.9,2m-316.2,-13.2c-5.5,2.1 -13.6,9.3 -16.1,14.1c-7.8,15.3 -1.6,34.3 13.5,41.5c4.5,2.1 7,2.6 13.3,2.6c6.7,0 8.5,-0.4 14.1,-3.3c11,-5.5 17.1,-17 15.7,-29.8c-1,-9.9 -6.8,-18.5 -15.7,-23.4c-6.8,-3.7 -17.9,-4.5 -24.8,-1.7m-501.9,108.4c-1.4,1.8 -2.9,16.3 -4.7,47c-0.7,10.5 -0.6,12.8 0.6,13.2c0.8,0.3 5.9,1 11.4,1.5c29.3,3 50.9,6.5 67.5,11.1c15.5,4.2 34,10.1 39.5,12.5c1.7,0.7 4.4,1.7 6,2.1c1.7,0.4 3.5,1 4,1.4c0.6,0.4 2.1,1.1 3.5,1.5c3.3,1 12.6,5.3 29,13.3c24.8,12 52.3,29.7 70.5,45.4c6.6,5.7 14.9,12.6 18.5,15.4c6.8,5.4 15.1,13.9 23.5,23.9c2.8,3.2 7.3,8.4 10,11.5c8.9,10 10.3,11.8 11.9,14.9c2,3.7 9.6,14.6 13,18.5c1.5,1.6 2.6,3.6 2.6,4.3c0,0.8 0.9,2.6 2,4s2,3.4 2,4.3c0,1 0.7,2 1.5,2.4c0.8,0.3 1.5,1.4 1.5,2.4c0,1.1 1.5,3.9 3.3,6.3s3.8,5.6 4.5,7.1c0.6,1.6 1.6,2.8 2.1,2.8s1.2,1.3 1.6,3c0.4,1.6 1.1,3 1.6,3c0.9,0 9.9,12.3 13,18c3.7,6.7 6.2,10.5 8.5,13.3c1.3,1.6 2.4,3.5 2.4,4.3c0,0.9 1.1,1.4 3,1.4c2.4,0 3.3,-0.7 4.9,-3.8c1.1,-2.1 2.7,-4.4 3.5,-5.1c0.9,-0.8 1.6,-1.8 1.6,-2.3s1.3,-2.8 2.8,-5.1c1.6,-2.3 3.2,-4.9 3.5,-5.7c0.4,-0.8 2.5,-4.4 4.7,-7.9c2.2,-3.4 4,-6.5 4,-6.8c0,-0.9 21.7,-36.1 27.2,-44.3c6.2,-9 11.4,-15.7 23.1,-29.3c20.3,-23.5 27.7,-30.7 52,-50.7c1.7,-1.4 4.7,-3.9 6.6,-5.6c4.9,-4.3 22.5,-16.4 31.3,-21.5c4,-2.4 8,-4.8 8.8,-5.4c4.4,-3.5 42.4,-22.5 44.8,-22.5c0.4,0 2.3,-0.8 4.2,-1.8s8.2,-3.5 14,-5.6s11.4,-4.2 12.5,-4.6c1.1,-0.5 5.4,-1.8 9.5,-3s8.4,-2.5 9.5,-3s4.3,-1.4 7,-2c2.8,-0.6 8.8,-2 13.5,-3.1c12.8,-3 24.3,-5 36,-6.3c5.8,-0.6 11,-1.4 11.5,-1.7c0.6,-0.4 5.8,-1 11.8,-1.4c10.1,-0.7 10.7,-0.8 11.3,-3c0.7,-2.8 -1.8,-33.7 -4.3,-53l-0.8,-6l-14,-0.3c-7.6,-0.1 -14.4,-0.1 -15.1,0.2c-1.1,0.4 -0.5,3.8 4.8,26.6c0.5,2.5 1.4,4.9 1.9,5.5c0.5,0.5 0.9,1.6 0.9,2.5c0,1.3 -3.9,1.5 -33.7,1.5c-22.5,0 -36.3,0.5 -41.3,1.3c-23,3.9 -30.8,5.4 -37,7.1c-14.5,4.1 -19.5,5.7 -27,8.3c-49.5,17.3 -93,46.3 -128.4,85.7c-12.8,14.2 -24.9,29.9 -31.1,40.3c-0.5,0.9 -3.5,5.9 -6.5,11c-5.4,9.1 -12.6,23.2 -17,33.3c-1.2,2.7 -2.7,6.3 -3.5,8c-0.7,1.6 -2.3,5.9 -3.5,9.5c-3.3,9.7 -3.6,10 -5.4,5.6c-0.9,-2.1 -1.6,-4.3 -1.6,-4.8c0,-0.9 -1.7,-5.2 -6.4,-16.3c-6.8,-16.1 -22.1,-44.1 -28.8,-52.6c-1.5,-2 -2.8,-3.9 -2.8,-4.2c0,-2.5 -22.2,-28.9 -35,-41.7c-18.3,-18.3 -35.6,-31.7 -63.5,-49.2c-4.8,-3 -30.7,-15.7 -39,-19.1s-32.2,-11.4 -36.5,-12.2c-1.9,-0.3 -4.4,-1 -5.5,-1.5c-2.3,-1.1 -9.3,-2.5 -21,-4.4c-4.4,-0.8 -11.4,-2 -15.5,-2.7c-5.4,-1 -17,-1.4 -41.5,-1.4l-34.1,0l1.2,-4c4.5,-15.1 7.7,-29.3 7,-31.1c-0.7,-1.9 -27.8,-2.1 -29.4,-0.2"/></svg></a><div class="theme-switch"><span class="theme-switch-label">Thème</span><div class="theme-switch-btns"><button type="button" class="icon-btn" id="themeLightBtn" aria-pressed="true" aria-label="Thème clair"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M12 2V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 20V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 12L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M22 12L20 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M19.7778 4.22266L17.5558 6.25424" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.22217 4.22266L6.44418 6.25424" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.44434 17.5557L4.22211 19.7779" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M19.7778 19.7773L17.5558 17.5551" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><button type="button" class="icon-btn" id="themeDarkBtn" aria-pressed="false" aria-label="Thème sombre"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M21.0672 11.8568L20.4253 11.469L21.0672 11.8568ZM12.1432 2.93276L11.7553 2.29085V2.29085L12.1432 2.93276ZM21.25 12C21.25 17.1086 17.1086 21.25 12 21.25V22.75C17.9371 22.75 22.75 17.9371 22.75 12H21.25ZM12 21.25C6.89137 21.25 2.75 17.1086 2.75 12H1.25C1.25 17.9371 6.06294 22.75 12 22.75V21.25ZM2.75 12C2.75 6.89137 6.89137 2.75 12 2.75V1.25C6.06294 1.25 1.25 6.06294 1.25 12H2.75ZM15.5 14.25C12.3244 14.25 9.75 11.6756 9.75 8.5H8.25C8.25 12.5041 11.4959 15.75 15.5 15.75V14.25ZM20.4253 11.469C19.4172 13.1373 17.5882 14.25 15.5 14.25V15.75C18.1349 15.75 20.4407 14.3439 21.7092 12.2447L20.4253 11.469ZM9.75 8.5C9.75 6.41182 10.8627 4.5828 12.531 3.57467L11.7553 2.29085C9.65609 3.5593 8.25 5.86509 8.25 8.5H9.75ZM12 2.75C11.9115 2.75 11.8077 2.71008 11.7324 2.63168C11.6686 2.56527 11.6538 2.50244 11.6503 2.47703C11.6461 2.44587 11.6482 2.35557 11.7553 2.29085L12.531 3.57467C13.0342 3.27065 13.196 2.71398 13.1368 2.27627C13.0754 1.82126 12.7166 1.25 12 1.25V2.75ZM21.7092 12.2447C21.6444 12.3518 21.5541 12.3539 21.523 12.3497C21.4976 12.3462 21.4347 12.3314 21.3683 12.2676C21.2899 12.1923 21.25 12.0885 21.25 12H22.75C22.75 11.2834 22.1787 10.9246 21.7237 10.8632C21.286 10.804 20.7293 10.9658 20.4253 11.469L21.7092 12.2447Z" fill="currentColor"/></svg></button></div></div></div>
+
+<div class="head-meta">
+<h1>Charte de divulgation sur l’IA</h1>
+<p>Vesper Lab</p>
+</div>
+</header>
+<main>
+
+<p>Dans un souci de transparence vis-à-vis de ses clients et utilisateurs, et avec les questionnements écologiques et éthiques que soulève l’utilisation de l’intelligence artificielle, Vesper Lab fait le choix d’afficher publiquement les sphères où cette intelligence intervient, et les limites de son utilisation dans la pratique du Lab.</p>
+<p>Pour ce faire, le Lab suit <a href="https://library.concordia.ca/help/ai/acknowledging-ai.php">les recommandations de l’Université Concordia</a>. Cette déclaration est soumise à des mises à jour ultérieures de la part de Vesper Lab, en fonction de l’évolution de son utilisation.</p>
+<p class="muted">Dernière mise à jour : <time datetime="2026-12-16">16 décembre 2026</time></p>
+
+<ul>
+<li>L’utilisation de l’intelligence artificielle, même correcte et mesurée, ne remplace pas une vérification humaine manuelle sur une page web.</li>
+<li>L’IA doit être utilisée avec parcimonie et soulève des questionnements éthiques, sociaux et écologiques.</li>
+<li>Vesper Lab n’est pas une IA, et un agent IA ne remplace pas le travail de Vesper Lab.</li>
+</ul>
+
+<h2>Où intervient l’IA</h2>
+<p>Vesper Lab utilise l’IA dans certaines sphères très précises de sa pratique. Ces sphères ne permettent pas l’accès à des données en dehors de son cadre, notamment les données relatives à la clientèle, des données financières, ou des données qui pourraient être utilisées à des fins d’entrainement. Cette option est par ailleurs désactivée, et des mesures supplémentaires de sécurité ont été mises en place sur la machine Vesper Lab pour que toutes les données entrantes et sortantes soient privées et sécurisées. Vesper Lab utilise un VPN et des outils open source hors ligne.</p>
+<p>Vesper Lab utilise Claude Code, par Anthropic, pour aider à coder ses outils open source. L’IA utilise des langages connus de Vesper Lab pour permettre une vérification et correction humaine. Cela permet aussi au Lab d’intervenir sans la nécessité de faire appel à un assistant IA pour apporter des modifications à son code.</p>
+
+<h3>Vesper Lab n’utilise pas l’IA dans ses prestations professionnelles.</h3>
+<ul>
+<li>Les outils Vesper utilisés reposent sur des scripts et des automatisations qui n’utilisent <strong>pas</strong> l’intelligence artificielle au moment de leur utilisation. En priorité, le Lab utilise des outils qui lui sont propres.</li>
+<li>Les outils codés par Vesper pour Vesper sont disponibles en code libre et réutilisables sur le <a href="https://github.com/VesperLab-A11Y">profil GitHub de Vesper Lab</a>.</li>
+<li>Les outils et ressources externes sont sélectionnés par le Lab. Le Lab sélectionne ses ressources manuellement et essaye d’éviter la promotion d’outils IA quand c’est possible. Néanmoins il est possible que les outils évoluent et les ressources sont donc proposées à titre pédagogique.</li>
+<li>L’écriture du rapport s’effectue sur un logiciel interne, aucune donnée ne quitte la machine et l’IA n’intervient jamais dans la fenêtre dudit logiciel.</li>
+</ul>
+
+<h3>Vesper Lab fait parfois appel à l’IA pour aider à la rédaction de ses contenus.</h3>
+<ul>
+<li>La prose est humaine. Les textes, articles et éléments d’interface sont écrits par le Lab.</li>
+<li>Les idées d’outils, d’articles et de contenus sont <strong>originales</strong>.</li>
+<li>L’IA peut être utilisée <strong>occasionnellement</strong> pour une vérification orthographique avant livraison, ou pour une aide à la traduction.</li>
+<li>L’IA peut intervenir <strong>parfois</strong> pour aider à structurer un texte long, notamment pour cette page, ou pour l’organisation des idées.</li>
+<li>Les sources et ressources ont été recherchées et lues par un être humain avant d’être intégrées aux articles et publications. Aucune publication n’est mise en ligne sans une vérification totale des faits présentés (fact-checking).</li>
+<li>L’IA intervient <strong>occasionnellement</strong> pour aider à la simplification d’un texte, ou pour vérifier sa neutralité de genre ; cette fonction a pour vocation de ne plus être nécessaire à mesure que le Lab gagne en expérience. Elle n’est pas non plus utilisée en anglais, où la grammaire est plus épicène qu’en français.</li>
+<li>Le Lab utilise les recommandations françaises de <a href="https://www.oqlf.gouv.qc.ca/">l’Office québécois de la langue française</a>.</li>
+</ul>
+
+<h3>Vesper Lab n’utilise pas l’IA dans la conception de ses designs et éléments visuels.</h3>
+<ul>
+<li>Les interfaces web et graphiques du Lab sont <strong>originales</strong>.</li>
+<li>Les éléments graphiques sont le produit d’éléments existants en ligne, utilisés tels quels, ou modifiés par le Lab. Les sources principales utilisées sont <a href="https://www.svgrepo.com/">SVGRepo</a> pour les icônes vectorisées, Google Fonts pour les polices, et les références du <a href="https://m3.material.io/">Material Design</a> pour les composants.</li>
+<li>Pour s’assurer de l’accessibilité de ses produits, le Lab fait appel à des guidelines, aux WCAG et aux ressources à sa disposition.</li>
+<li>Les éléments graphiques propres au Lab, comme les logos, favicons et autres, ont été produits par le Lab et vectorisés par ses soins. Le Lab utilise principalement : Infinite Painter (Android), <a href="https://www.pngtosvg.com/">PNGtoSVG</a>, Illustrator...</li>
+<li>Les images utilisées en dehors de ce cadre sont produites par le Lab (mock-ups, captures d’écran, vidéos explicatives...) ou libres de droits (fond du site).</li>
+<li><strong>Aucune image créée par IA ne sera publiée sur/dans un produit Vesper</strong>.</li>
+<li>L’IA intervient <strong>parfois</strong> au moment de la production pour modifier le visuel avant l’implémentation ou pour créer un prototype local.</li>
+<li>L’IA intervient <strong>parfois</strong> pour modifier le format d’un élément ou le recadrer, lorsque le code le nécessite et après l’accord explicite du Lab. C’est notamment le cas avec le favicon du site qui a été recadré à la demande du Lab au moment de son implémentation.</li>
+</ul>
+
+<h2>Plus de détails</h2>
+<p>Lors de la création du site, l’IA est intervenue comme vérificateur d’orthographe, aide à la traduction des contenus d’interface bilingues et code du site. La création, la conception des interfaces, la recherche des icônes, l’écriture des contenus... ont été réalisées uniquement par le Lab.</p>
+<p>Lors de la création d’un outil Vesper (<a href="/le-lab/outils/">page des outils</a>), l’IA intervient comme vérificateur d’orthographe, aide à la traduction des contenus d’interface bilingues et code. La création, la conception des interfaces, la recherche des icônes, l’écriture des contenus informatifs, la recherche des scripts, les rattachements aux différents domaines, le partage libre, la création des mock-ups... sont réalisés uniquement par le Lab grâce à des logiciels tiers, souvent libres ou connus du grand public.</p>
+<p>Lors de l’écriture d’un contenu de blog ou d’un contenu visant à être partagé comme un post LinkedIn, l’IA intervient comme aide à la vérification orthographique et pour la mise en forme de la liste des ressources. Toutes les sources et ressources proposées par le Lab ont été vérifiées humainement et manuellement pour s’assurer de leur validité. L’IA ne propose pas de source pour appuyer un article et n’altère jamais le sens. L’IA <strong>n’intervient pas</strong> comme un moteur de recherche et n’est pas utilisée pour vérifier des sources. L’IA intervient <strong>occasionnellement</strong> lors des phases de traduction des articles, comme aide au vocabulaire et correcteur de grammaire.</p>
+<p>Pour Vesper Auditor, l’outil de diagnostic et d’écriture de rapports de Vesper Lab, l’IA intervient dans : l’adaptation du logiciel aux besoins professionnels et personnels de Vesper Lab grâce à la mémoire de Claude Code, l’élaboration de raccourcis clavier, l’intégration d’outils secondaires et de scripts externes (intégration de <a href="https://github.com/VesperLab-A11Y/Vesper-Compass">Sonar</a>, éditeur HTML, intégration d’une base de données de testing...), la tenue d’un changelog et d’un journal de mises à jour et l’assemblage du code. Ce logiciel n’est pas destiné à être publié et est donc strictement interne au Lab, néanmoins il se tient aux mêmes engagements éthiques que les autres produits Vesper, notamment relatifs à l’accessibilité et l’utilisation de l’IA dans sa conception.</p>
+<p>Pour les projets personnels du Lab, l’IA peut intervenir en fonction des besoins mais son utilisation reste liée à plusieurs facteurs : la potentielle utilisation du projet par une personne tierce, la dimension créative du projet et les compétences réelles du Lab.</p>
+<ul>
+<li>Dans le cas de l’application BR?AN par exemple, Vesper Lab n’a pas les compétences pour intervenir dans le code et donc, est plus limité dans la conception. De ce fait, pour proposer l’application à d’autres personnes, le Lab devrait utiliser Claude Code plus qu’il ne le souhaite, ce qui a mis le projet en pause pour l’instant.</li>
+<li>A contrario, pour le jeu « La dernière tasse de Caroline », l’IA n’a été utilisée qu’à des fins de correction orthographique afin de garder intactes la dimension créative du jeu et la prose de l’autrice. Afin de ne pas altérer la prose dans sa partie anglaise, le Lab fait appel à une relecture extérieure, ce qui a également mis en pause le projet pour le moment.</li>
+</ul>
+<p>Lors de l’apprentissage et de la formation de l’évaluatrice Vesper Lab, l’IA est uniquement intervenue pour proposer des exercices d’entrainement ciblés. Elle n’est aucunement intervenue dans la mise en pratique de ces apprentissages.</p>
+<p>L’IA n’intervient pas pour écrire des textes alternatifs.</p>
+<p>Vesper Lab utilise sa voix et sa prose. L’IA n’intervient pour remanier des phrases, déplacer des mots ou changer une formulation que lorsqu’elle y est invitée, après une vérification éclairée et si l’autrice n’a pas d’alternative humaine efficace. Elle intervient <strong>parfois</strong> pour l’orthographe et/ou la grammaire, en fonction de la langue utilisée. La similarité de prose entre le français et l’anglais est humaine et est liée au niveau de langue de l’autrice.</p>
+
+<h2>Intelligence artificielle et accessibilité web</h2>
+<p>Si l’utilisation de l’IA se démocratise dans toutes les sphères de notre quotidien, il est néanmoins nécessaire de garder une certaine mesure quant à son utilisation en accessibilité web. En effet, en tant qu’outil, l’intelligence artificielle propose un énorme gain de temps comparé à une vérification manuelle. Mais l’IA ne voit pas tout et c’est le propre de l’accessibilité en ligne : si un élément de votre site est invisible pour un lecteur d’écran, il y a fort à parier qu’il l’est tout autant pour votre assistant IA. Aussi, il est important de rappeler que l’IA est un robot : elle n’a ni empathie, ni sentiments, ni la capacité de lire entre les lignes. Là où une vérification humaine permet de se placer dans la peau des utilisatrices et utilisateurs pour lesquels on travaille, l’intelligence artificielle n’a qu’une compréhension théorique du handicap.</p>
+<p>Deux problèmes se soulèvent alors. D’un côté, ce qui est invisible pour une population en situation de handicap l’est tout autant pour votre IA dans une majorité des cas. De ce fait, vous n’avez aucune idée de ce qui ne se voit pas et vous risquez d’omettre des informations importantes, voire essentielles. Dans un second temps, si votre page est dépendante de l’avis et des retours d’un robot, vous produisez <strong>pour un robot</strong>. C’est vrai qu’aujourd’hui, ce sont aussi les intelligences artificielles qui décident de la mise en avant de votre produit dans un moteur de recherche, il est donc important de vous rendre visible auprès des robots (ce qui est réalisable, en étant accessible justement). Mais ce qui est visible et lisible pour un algorithme ne l’est pas forcément pour un lecteur d’écran ou un logiciel de synthèse vocale. Ainsi, petit à petit, ce n’est plus aux humains que vous parlez.</p>
+<p>Il est difficile de refuser complètement l’utilisation de l’intelligence artificielle dans un processus de conception et de testing. Les outils et fonctions proposés par les agents IA peuvent faire gagner un temps précieux et permettre à beaucoup l’accès à des savoirs qu’ils et elles ne possédaient pas (comme Vesper Lab et les applications mobiles). Mais il est important de placer ses limites, et surtout, de les afficher. Un site web codé entièrement par intelligence artificielle <strong>peut</strong> être un site efficace et accessible, mais l’IA ne <strong>peut pas</strong> en être le seul décideur, ni le seul lecteur.</p>
+
+<h2>Vesper Lab et l’intelligence artificielle</h2>
+<p>Vesper Lab s’engage à une utilisation <strong>raisonnée</strong> de l’intelligence artificielle, en accord avec ses positionnements éthiques, personnels et professionnels.</p>
+<ul>
+<li>Aucune donnée relative à une tierce personne n’est jamais partagée avec une intelligence artificielle. Si besoin en est, le <strong>consentement éclairé</strong> de la personne concernée sera demandé. <strong>Aucune image qui n’est pas la propriété du Lab n’est soumise à l’IA</strong>.</li>
+<li>Lorsque le Lab fait appel à l’IA pour aider à la correction ou la traduction d’un contenu, les éléments qui lui sont donnés ne contiennent pas de données sensibles, financières ou reconnaissables.</li>
+<li>Les données partagées avec l’agent IA du Lab ne <strong>servent pas aux entrainements</strong>. Le Lab vous recommande de redoubler de prudence quant à la récupération de vos données de conversation à des fins d’entrainement. Plus d’informations : <a href="https://theslowai.substack.com/p/stop-ai-training-on-your-data">arrêter l’entrainement des IA sur vos données</a> (article en anglais).</li>
+<li>Les produits qui sont codés grâce à Claude Code ont vocation à être <strong>libres</strong>. Vesper Lab considère que l’utilisation d’un savoir commun (qui a servi à entrainer les intelligences artificielles) doit être rendue à la communauté.</li>
+<li>Lors de son utilisation d’un agent IA, le Lab s’efforce <strong>d’économiser les ressources</strong> en optimisant ses prompts, en utilisant des compétences personnalisées pour éviter le gaspillage et en limitant ses sessions au strict nécessaire. L’IA intervient lorsque l’humain ne suffit pas, pas pour le remplacer. Elle n’est pas utilisée comme un moteur de recherche ou pour une utilisation qu’on pourrait qualifier de « légère ». Le Lab vous recommande d’utiliser l’IA avec parcimonie et de ne pas en dépendre.</li>
+<li>Vesper Lab ne se positionne pas contre l’utilisation de l’IA, mais <strong>contre une utilisation déraisonnable</strong> gourmande en ressources qui porterait préjudice à la société dans sa globalité. L’IA ne <strong>devrait pas</strong> remplacer les compétences acquises des travailleuses et travailleurs, mais devrait pouvoir les assister dans leurs tâches sans empiéter sur leur travail. L’IA ne devrait pas non plus <strong>voler</strong> le travail des artistes, le recopier, le modifier ou l’altérer. Vesper Lab <strong>encourage à refuser les produits et contenus qui se basent sur le vol du travail d’autrui</strong>, et vous recommande de redoubler de prudence lors de vos achats et de votre consultation du web.</li>
+<li>Vesper Lab s’engage à la sensibilisation de son public et se positionne <strong>contre une imposition</strong> de l’intelligence artificielle dans le quotidien de la population, <strong>pour une éducation à l’IA</strong> auprès des jeunes gens, <strong>contre la production d’images et visuels</strong> par intelligence artificielle, <strong>pour la répression immédiate</strong> de la production et diffusion de <a href="https://www.deeptrustalliance.org/">deep fakes</a>, pour l’obligation de signaler clairement <strong>l’utilisation de l’IA dans un produit</strong> et <strong>pour un ralentissement des expérimentations</strong> des nouveaux modèles. Le Lab prend également en considération les impacts sociaux et écologiques actuels et futurs de l’intelligence artificielle et se positionne <strong>pour l’élaboration d’une réglementation claire</strong> relative à l’entrainement des modèles, leur inclusivité, leurs impacts et leur accès.</li>
+</ul>
+<p>Par cette déclaration, Vesper Lab s’engage à faire preuve de transparence sur son utilisation de l’intelligence artificielle et met en avant ses engagements actuels et futurs. Le Lab se positionne <strong>pour démocratiser l’usage d’une charte d’utilisation de l’IA</strong> pour permettre plus de transparence et afficher clairement où elle intervient dans un processus.</p>
+
+<h2>Signature</h2>
+<p>Pauline Cvt : gérante, autrice de la charte</p>
+</main>
+<footer>Vesper Lab</footer>
+<script>
+(function(){function vlTheme(){var v=null;try{v=localStorage.getItem("vl-theme");}catch(e){}var sys=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(v==="dark"||v==="light")return v;if(v==="system")return sys;var d=document.documentElement.getAttribute("data-default-theme");return(d==="dark"||d==="light")?d:sys;}function vlApply(t){var r=document.documentElement;if(t==="dark"){r.setAttribute("data-theme","dark");}else{r.removeAttribute("data-theme");}}var lb=document.getElementById("themeLightBtn");var db=document.getElementById("themeDarkBtn");function sync(){var dark=vlTheme()==="dark";lb.setAttribute("aria-pressed",String(!dark));db.setAttribute("aria-pressed",String(dark));}function setTheme(m){try{localStorage.setItem("vl-theme",m);}catch(e){}vlApply(m);sync();}lb.addEventListener("click",function(){setTheme("light");});db.addEventListener("click",function(){setTheme("dark");});sync();})();
+</script>
+</body>
+</html>
