@@ -6,6 +6,20 @@
   <description>Articles sur l'accessibilité numérique.</description>
   <language>fr-CA</language>
   <item>
+    <title>Vesper Transcript, la lecture d'écran en texte</title>
+    <link>https://vesperlab.dev/blog/#transcript-en-ligne</link>
+    <guid isPermaLink="false">vesperlab-transcript-en-ligne</guid>
+    <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Une adresse en entrée, la transcription d'un lecteur d'écran virtuel en sortie, avec les points à vérifier. Bilingue.</description>
+  </item>
+  <item>
+    <title>Vesper Board, un tableau de bord Notion</title>
+    <link>https://vesperlab.dev/blog/#vesper-board</link>
+    <guid isPermaLink="false">vesperlab-vesper-board</guid>
+    <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Un modèle Notion pour les esprits qui s'éparpillent, avec un exercice de sémantique. Gratuit et ouvert.</description>
+  </item>
+  <item>
     <title>Les outils sont à jour</title>
     <link>https://vesperlab.dev/blog/#outils-a-jour</link>
     <guid isPermaLink="false">vesperlab-outils-a-jour</guid>
